@@ -23,27 +23,42 @@ class ReportTests(unittest.TestCase):
         cfg = json.loads((ROOT.parent / "classic_sp500/config.json").read_text())
         state = run.initialize(cfg, "2026-12-29", {}, {})
         state["first_session"] = "2026-10-12"
-        state["books"][ichimoku.BOOK] = run.new_book(100000.)
+        for name in ichimoku.BOOKS:
+            state["books"][name] = run.new_book(100000.)
         weekly = json.loads((ROOT.parent / "weekly_ml/config.json").read_text())
         legacy = json.loads((ROOT.parent / "weekly_ml_state/ledger.json").read_text())
 
-        def row():
+        def row(name=ichimoku.BOOK):
             doc = build(self.registry, self.config, now=self.now,
                         weekly_config=weekly, weekly_state=legacy,
                         classic_sp500_config=cfg, classic_sp500_state=state)
-            self.assertEqual(len(doc["tracks"]), 64)
-            return next(t for t in doc["tracks"] if t["id"] == "classic_sp500_" + ichimoku.BOOK)
+            self.assertEqual(len(doc["tracks"]), 65)
+            return next(t for t in doc["tracks"] if t["id"] == "classic_sp500_" + name)
         waiting = row()
+        self.assertIsNone(row(ichimoku.WEEKLY_BOOK)["first_session"])
         self.assertIsNone(waiting["first_session"])
         self.assertFalse(waiting["comparison_eligible"])
         self.assertIsNone(waiting["return_pct"])
-        for day, nav in (("2026-12-30", 100000.), ("2026-12-31", 100200.)):
+        for day, nav in (("2026-12-30", 100000.), ("2026-12-31", 100200.), ("2027-01-04", 100200.)):
             state["last_session"] = day
             state["coverage"].append({"date": day, "eligible": 485, "total": 503,
                                       ichimoku.BOOK: {"eligible": 489, "total": 503}})
-            for b in state["books"].values():
-                b["nav"] = nav
-                b["equity"].append({"date": day, "nav": nav})
+            if day == "2026-12-31":
+                state["coverage"][-1][ichimoku.WEEKLY_BOOK] = {"eligible": 480, "total": 503}
+            for name, b in state["books"].items():
+                value = 100000. if name == ichimoku.WEEKLY_BOOK else nav
+                b["nav"] = value
+                b["equity"].append({"date": day, "nav": value})
+            w = row(ichimoku.WEEKLY_BOOK)
+            self.assertEqual(w["last_session"], day)
+            self.assertEqual(w["first_session"], "2026-12-30")
+            if day == "2026-12-30":
+                self.assertIsNone(w["evaluated_universe_symbols"])
+                self.assertIsNone(w["return_pct"])
+            else:
+                self.assertEqual(w["evaluated_universe_symbols"], 480)
+                self.assertIn("2026-12-31", w["note"])
+                self.assertEqual(w["return_pct"], 0.)
             r = row()
             self.assertEqual(r["first_session"], "2026-12-30")
             self.assertEqual(r["evaluated_universe_symbols"], 489)

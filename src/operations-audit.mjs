@@ -35,9 +35,13 @@ const weeklyProxySources=new Set(["weekly_ml_daily_state/ledger.json","weekly_ml
 const dailyProxySources=new Set(["timesfm_daily_state/ledger.json","tfm_state/ledger.json"]);
 export function verifyOperationsAudit(doc){
  if(doc?.schema!=="midas_operations_audit_v1"||doc.purpose!=="read_only_paper_decision_evidence"||
-    !doc.tracks||Object.keys(doc.tracks).length!==64||!day(doc.asof))
+    !doc.tracks||![64,65].includes(Object.keys(doc.tracks).length)||!day(doc.asof))
   throw Error("Contrato de historial de operaciones incorrecto");
- for(let n=1;n<=64;n++){
+ const count=Object.keys(doc.tracks).length;
+ if(count===65&&doc.tracks["IL-068"]?.source_id!=="classic_sp500_ichimoku_weekly_9_26_52")
+  throw Error("Identidad semanal no verificable");
+ for(let i=1;i<=count;i++){
+  const n=i===65?68:i;
   const id="IL-"+String(n).padStart(3,"0"),t=doc.tracks[id];
   if(!t||!["partial_executions_documented","nav_only_or_no_actions","no_executed_actions_documented"].includes(t.status)||
       !Array.isArray(t.sessions)||!t.prices||!safePath(t.source_path)||
@@ -111,7 +115,7 @@ export function verifyOperationsAudit(doc){
       !/^[a-f0-9]{64}$/.test(q.snapshot_sha256))throw Error("Cotización sin prueba");
   }
  }
- return {count:64,withExecution:Object.values(doc.tracks).filter(t=>t.status==="partial_executions_documented").length};
+ return {count,withExecution:Object.values(doc.tracks).filter(t=>t.status==="partial_executions_documented").length};
 }
 // A bounded label budget keeps the plot readable. All observations remain
 // exact, individually identifiable, and available in the expandable data table.

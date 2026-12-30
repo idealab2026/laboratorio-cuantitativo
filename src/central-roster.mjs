@@ -28,7 +28,7 @@ async function getBytes(url, fetcher){
 function parse(bytes){
  const text=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
  const doc=JSON.parse(text);
- verifyFullRoster(doc);
+ if(verifyFullRoster(doc).count!==64)throw Error("El catálogo base requiere 64 registros");
  return {doc,text};
 }
 

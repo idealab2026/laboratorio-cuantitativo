@@ -403,13 +403,23 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
         if name == ichimoku.BOOK:
             row["note"] = ("IL-057 analiza las 503 referencias del universo común al cierre. "
                            "Cartera independiente sin operaciones heredadas del ensayo sobre Apple.")
+        if name == ichimoku.WEEKLY_BOOK:
+            row["note"] = ("IL-068 · valoración y protecciones diarias, señales al último cierre "
+                           "XNYS de cada semana sobre las 503 referencias. Cartera independiente.")
         if classic_sp500_state is not None and classic_sp500_state["books"][name]["equity"]:
             book = classic_sp500_state["books"][name]
             hist = book["equity"]
             nav = _equity(book["nav"], item["id"])
             quarantined = book.get("paused_missing_quotes")
             coverage = (classic_sp500_state.get("coverage") or [{}])[-1]
-            if name == ichimoku.BOOK:
+            if name in ichimoku.BOOKS:
+                if name == ichimoku.WEEKLY_BOOK:
+                    coverage = next((r for r in reversed(classic_sp500_state.get("coverage", []))
+                                     if name in r), {})
+                    if coverage:
+                        row["note"] += " Último análisis semanal del " + coverage["date"] + "."
+                    else:
+                        row["note"] += " Pendiente del primer cierre semanal."
                 coverage = coverage.get(name, {})
                 if coverage.get("entries_allowed") is False:
                     row["note"] += " Compras suspendidas por cobertura inferior al 90 %."
@@ -853,7 +863,7 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
         else:
             eligible = False
             reason = "Campaña archivada o todavía no normalizada al universo S&P 500"
-        if row["id"] == "classic_sp500_ichimoku_9_26_52" and len(row["equity_history"]) < 2:
+        if row["id"] in {"classic_sp500_" + k for k in ichimoku.BOOKS} and len(row["equity_history"]) < 2:
             eligible = False
             reason = "Se necesitan dos cierres propios para medir rentabilidad"
         if row.get("data_quality_status") in {"held_quote_unavailable", "session_reconciliation_required"}:

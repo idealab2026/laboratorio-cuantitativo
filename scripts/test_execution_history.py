@@ -30,10 +30,11 @@ class ExecutionHistoryTests(unittest.TestCase):
         self.schedules = h.workflow_schedule()
         self.now = dt.datetime(2026, 11, 5, 10, 0, tzinfo=U)
 
-    def test_explicit_27_tracked_slots_and_original_64_inventory(self):
+    def test_explicit_28_tracked_slots_and_extended_inventory(self):
         actual = {h.slot(x) for slots in h.WORKFLOWS.values() for x in slots}
-        self.assertEqual(len(actual), 27)
+        self.assertEqual(len(actual), 28)
         self.assertIn("IL-057", actual)
+        self.assertIn("IL-068", actual)
         self.assertNotIn("IL-001", actual)
         self.assertNotIn("IL-064", actual)
         self.assertIn("IL-039", actual)
@@ -159,6 +160,7 @@ class ExecutionHistoryTests(unittest.TestCase):
         for date, expected in (("2026-12-29", False), ("2026-12-30", True)):
             scheduled = [s for lane in plan["days"][date]["lanes"] for s in lane["slots"]]
             self.assertEqual("IL-057" in scheduled, expected)
+            self.assertEqual("IL-068" in scheduled, expected)
 
     def test_weekly_slots_are_scheduled_on_friday_session_only(self):
         date = dt.date(2026, 11, 6)

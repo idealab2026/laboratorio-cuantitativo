@@ -30,7 +30,7 @@ def line(x,y,x2,y2,c=GREY,dash=False):
     return f'<path d="M{x:.5f} {y:.5f}L{x2:.5f} {y2:.5f}" stroke="{c}" stroke-width="1.5"'+(' stroke-dasharray="4 4"' if dash else '')+'/>'
 def currency(spec):
     unit=spec.get('currency','USD')
-    require(unit in ('USD','JPY'),'Divisa de flujos no admitida')
+    require(unit in ('USD','JPY','EUR'),'Divisa de flujos no admitida')
     return unit
 
 def ribbon(x1,y1,x2,y2,amount,scale,color,label,unit):

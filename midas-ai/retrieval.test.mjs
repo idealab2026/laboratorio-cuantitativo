@@ -145,7 +145,8 @@ test('reconoce la pregunta del usuario y distingue las peticiones de rentabilida
 test('describe exactamente la cohorte vigente y separa GS Quant', async () => {
   const roster=await json('../data/competition-roster.json'),gs=await json('../data/gs-quant-paper.json');
   const answer=competitionAnswer(roster,null,gs);
-  assert.match(answer,/27 estrategias y referencias/);
+  assert.match(answer,/28 estrategias y referencias/);
+  assert.match(answer,/IL-068 Ichimoku semanal/);
   assert.match(answer,/IL-057 Ichimoku diario/);
   assert.match(answer,/IL-010 Equiponderación 503/);
   assert.match(answer,/IL-044 Algoritmo genético/);
@@ -275,6 +276,11 @@ test('benchmark determinista de contexto y fichas: 36 preguntas, sin generación
 });
 test('la ficha técnica comparte el registro de metodología y distingue dos genéticos',()=>{
  const query=(q,id)=>selectSources(q,mappedCorpus,id);
+ const weekly=query('qué hace IL-068','IL-057');
+ assert.match(technicalAnswer(weekly.exact,'qué hace IL-068'),/79 semanas/);
+ assert.equal(weekly.exact.technical.sourceId,'classic_sp500_ichimoku_weekly_9_26_52');
+ const daily=query('qué hace IL-057','IL-068');
+ assert.match(technicalAnswer(daily.exact,'qué hace IL-057'),/79 sesiones/);
  const x=query('cual es la formula de ese algoritmo?','IL-012');
  const a=technicalAnswer(x.exact,'cual es la formula de ese algoritmo?');
  assert.match(a,/IL-012/);assert.match(a,/Fitness/);assert.match(a,/Formulación teórica de referencia/);

@@ -1,4 +1,4 @@
-import {paperLeaderboard,economicRecordFor} from '../src/algorithm-detail.mjs?v=81fce5f6db30';
+import {paperLeaderboard,economicRecordFor} from '../src/algorithm-detail.mjs?v=106e66e44b0d';
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
 import {verifyPaperFeed} from '../src/paper-feed.mjs';
 import {parseLocalPaperResults,parseLocalPaperCurves} from '../src/private-paper.mjs';

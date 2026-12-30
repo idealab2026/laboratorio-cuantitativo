@@ -1,20 +1,20 @@
 import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=5acc306e6d91";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, debateHistoryTrack, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=e837554b556f";
-import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=ecda14a5e03f";
+import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, firstSessionActivity, debateHistoryTrack, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=0b5c75784a36";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=245e21308ffe";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
-import {verifyOriginalPaper} from "./original-paper.mjs?v=05dd49822313";
-import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=83563f8e353f";
+import {verifyOriginalPaper} from "./original-paper.mjs?v=b3bc3e329391";
+import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=156531966ffc";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
-import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalOperationsTable,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory,gsHistoryTrack} from "./operations-audit.mjs?v=4b353ebb39e4";
+import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalOperationsTable,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory,gsHistoryTrack} from "./operations-audit.mjs?v=927e6d6b4b5b";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=6ebeb57dcec1";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=3e7a44554e01";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
-import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
+import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=692576b4e962";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
-import {verifyFullRoster,currentRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,gsSuspended,debatePaperRecord,debateCompetitionRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=07fa380215b3";
+import {verifyFullRoster,currentRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,gsSuspended,debatePaperRecord,debateCompetitionRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=31bb32c7c9a6";
 import {verifyPaperFeed} from "./paper-feed.mjs";
 import {verify,simulate,rank,valuation,thesisRank,formatPct,money,finite,verifyIssuerCatalog,filterIssuers,syntheticBarsFromDemo,nextOpenPaper,evaluateIssuerScreen,competitionReadModel,publicIssuerReadModel,verifyOfficialFx,summarizeFxForecastLedger,verifySecFilings,verifyOfficialYield} from "./metrics.mjs";
 const $=id=>document.getElementById(id);
@@ -248,6 +248,12 @@ function thesisView(){
   location.replace(url);
   return '<p><a href="./reports/NET/index.html">Abrir la tesis de Cloudflare</a></p>';
  }
+ if(ticker==="ZEG.L"&&state.fullReports.get(ticker)?.version==="ZEG.L · 2026-12-30 · 9.4.7"){
+  const url=new URL("./reports/ZEG.L/index.html",location.href);
+  url.hash=location.hash==="#cash-94"?"#sub-9-4":location.hash;
+  location.replace(url);
+  return '<p><a href="./reports/ZEG.L/index.html">Abrir la tesis de Zegona</a></p>';
+ }
  if(ticker==="MP"&&state.fullReports.get(ticker)?.version==="MP · 2026-12-30 · 9.4.7"){
   const url=new URL("./reports/MP/index.html",location.href);
   url.hash=location.hash==="#cash-94"?"#sub-9-4":location.hash;
@@ -470,7 +476,7 @@ function verifyLiveSignals(doc){
    (o.estimated_budget===undefined||Number.isFinite(o.estimated_budget)&&o.estimated_budget>0);
  const validCash=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<1e8;
  if(doc?.schema!=="midas_execution_signals_v1"||!Number.isFinite(Date.parse(doc.published_at_utc))||
-    !doc.tracks||Object.keys(doc.tracks).length!==36||!doc.tracks["IL-057"])throw Error("Registro de señales incompleto");
+    !doc.tracks||Object.keys(doc.tracks).length!==37||!doc.tracks["IL-057"]||!doc.tracks["IL-068"])throw Error("Registro de señales incompleto");
  for(const [id,track] of Object.entries(doc.tracks)){
   // The transport still includes the nine archived books for historical
   // compatibility. They are never exposed to the current trading workspace.
@@ -956,7 +962,8 @@ function operationalClockHTML(day){
    '<summary><strong>'+esc(slot)+' · '+esc(label)+'</strong><span>'+
    esc(weeklyClosed.length?(weeklyRemaining.length?
     "Ventas semanales parciales · quedan posiciones abiertas":"Ventas semanales completadas"):
-    exitAwaiting?"Salida semanal paper pendiente · no liquidada":labels[lane.status]||lane.status)+
+    exitAwaiting?"Salida semanal paper pendiente · no liquidada":
+    firstSessionActivity(slot,doc,state.originalPaper)?.state||labels[lane.status]||lane.status)+
    '</span><small>'+(weeklyClosed.length?
     weeklyClosed.length+' ventas · '+weeklyRemaining.length+' pendientes':
     exitAwaiting?esc(String(weeklyExit.required_count))+' posiciones por cerrar':
@@ -1910,7 +1917,7 @@ const terminalFamilies=[
  {id:"timesfm",label:"TimesFM",note:"Modelos de series temporales",first:40,last:43},
  {id:"genetic",label:"Genético",note:"Estrategia de referencia",first:44,last:44}
 ];
-const mapFamily=slot=>slot==="IL-057"?terminalFamilies[0]:terminalFamilies.find(family=>Number(slot.slice(3))>=family.first&&Number(slot.slice(3))<=family.last);
+const mapFamily=slot=>["IL-057","IL-068"].includes(slot)?terminalFamilies[0]:terminalFamilies.find(family=>Number(slot.slice(3))>=family.first&&Number(slot.slice(3))<=family.last);
 let expandedFamily=null;
 
 function terminalMapHTML(){
@@ -2373,7 +2380,7 @@ function liveSessionHTML(){
    .map(entry=>({slot:entry.slot,name:originalStrategyName(entry),group:entry.group})):null;
  return renderLiveSession(currentSession(),liveSessionData,Date.now(),
   state.executionHistoryStatus==="pending",roster?.length??null,
-  {clock:operationClock,clockError:operationClockError,roster,debate:state.debatePaper,gs:state.gsQuantPaper,signals:signalFeed,audit:state.operationsAudit});
+  {clock:operationClock,clockError:operationClockError,roster,originalPaper:state.originalPaper,debate:state.debatePaper,gs:state.gsQuantPaper,signals:signalFeed,audit:state.operationsAudit});
 }
 function paintLiveSession(){
  const panel=$("monitoring-live-status");
@@ -2432,18 +2439,20 @@ function verifyExecutionHistory(doc){
   if(doc.days.length)throw Error("Fuente caída con recuentos ficticios");
   return doc;
  }
- if(doc.slot_count!==64||doc.automated_slots!==27||doc.days.length>500)
+ if(doc.slot_count!==65||doc.automated_slots!==28||doc.days.length>500)
   throw Error("Inventario diario inesperado");
  let previous="9999-99-99";
  for(const d of doc.days){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||d.date>=previous)
    throw Error("Fecha diaria inválida");
   previous=d.date;
+  const total=d.date>="2026-12-30"?65:64;
+  const validId=id=>/^IL-\d{3}$/.test(id)&&((Number(id.slice(3))>=1&&Number(id.slice(3))<=64)||(id==="IL-068"&&total===65));
   if(!Array.isArray(d.journals)||d.journals.length>128)throw Error("Sin evidencia contable válida");
   const journalKeys=new Set(), recovered=new Set(), journalSlots=new Set();
   for(const j of d.journals){
    const key=j.slot+"/"+j.cohort;
-   if(!/^IL-\d{3}$/.test(j.slot)||Number(j.slot.slice(3))<1||Number(j.slot.slice(3))>64||journalKeys.has(key)||
+   if(!validId(j.slot)||journalKeys.has(key)||
       !Number.isFinite(j.nav)||j.nav<0||!/^[A-Z]{3}$/.test(j.currency)||
       typeof j.cohort!=="string"||typeof j.inactive!=="boolean"||typeof j.recovered!=="boolean"||
       !/^[a-f0-9]{64}$/.test(j.source_sha256)||
@@ -2463,7 +2472,7 @@ function verifyExecutionHistory(doc){
     throw Error("Archivo histórico con programación inventada");
    const ids=new Set();
    for(const item of d.details){
-    if(!/^IL-\d{3}$/.test(item.slot)||Number(item.slot.slice(3))<1||Number(item.slot.slice(3))>64||ids.has(item.slot)||
+    if(!validId(item.slot)||ids.has(item.slot)||
        !["success","failure","unverified"].includes(item.status)||!Array.isArray(item.workflows)||!item.workflows.length)
      throw Error("Resultado archivado inválido");
     ids.add(item.slot);
@@ -2487,7 +2496,7 @@ function verifyExecutionHistory(doc){
   if(!["verified","partially_verified"].includes(d.data_status))
    throw Error("Cobertura diaria desconocida");
   if(!Number.isInteger(d.expected)||!Number.isInteger(d.not_scheduled)||
-     d.expected+d.not_scheduled!==64||!Array.isArray(d.details)||d.details.length!==d.expected)
+     d.expected+d.not_scheduled!==total||!Array.isArray(d.details)||d.details.length!==d.expected)
    throw Error("Inventario diario no conciliado");
   let sum=0;const ids=new Set();
   for(const key of ["success","failure","not_run","pending","unverified"]){
@@ -2496,7 +2505,7 @@ function verifyExecutionHistory(doc){
   }
   if(sum!==d.expected)throw Error("Resultados de ejecución no conciliados");
   for(const item of d.details){
-   if(!/^IL-\d{3}$/.test(item.slot)||ids.has(item.slot)||
+   if(!validId(item.slot)||ids.has(item.slot)||
       !["success","failure","not_run","pending","unverified"].includes(item.status)||
       !Array.isArray(item.workflows)||!item.workflows.length)
     throw Error("Algoritmo duplicado o sin trazabilidad");
@@ -2587,7 +2596,7 @@ function renderDailyExecutionTable(doc,status,roster){
   '<p class="monitoring-caveat">Los diarios acreditan valoraciones conservadas, no una ejecución automática puntual ni compraventas. '+
    'Una sesión recuperada sin operaciones mantiene las posiciones y no inventa órdenes pasadas. Los fallos originales siguen visibles junto a su recuperación. '+
    'El archivo recuperado acredita los resultados observados; no permite inferir ejecuciones ausentes ni reconstruir toda la programación histórica. '+
-   'Los recuentos de automatización institucional cubren 27 de los 64 algoritmos del catálogo. IL-057 se incorpora al recuento desde el 30/12/2026. '+
+   'Los recuentos de automatización institucional cubren 28 de las 65 fichas del catálogo. IL-057 e IL-068 se incorporan al recuento desde el 30/12/2026. '+
    'Un workflow compartido cuenta por cada algoritmo asociado, pero su éxito no acredita independientemente todos los libros. '+
    'Los reintentos de madrugada corresponden a la sesión estadounidense anterior. «No ejecutados» solo cuenta ejecuciones vencidas sin registro; las futuras permanecen pendientes. '+
    '«Sin programación» incluye archivos, propuestas y algoritmos no previstos ese día. Las fechas históricas se conservan tal como constan en sus diarios.</p>';
@@ -2837,7 +2846,7 @@ function fullRosterRows(){
    compactCell("Drawdown","N/D","number")+
    compactCell("Comparabilidad","Investigación","comparison-cell","Sin operaciones ni NAV; no comparable")+
    more+'</tr>';
-  const activity=record?.activity??(id==="IL-057"?"Pendiente de primer cierre":"Sin diario institucional");
+  const activity=record?.activity??(["IL-057","IL-068"].includes(id)?"Pendiente de primer cierre":"Sin diario institucional");
   const risk=record?.risk||{},last=record?.last_session||"";
   const compare=benchmark||GENERAL_BENCHMARKS.has(id)?"Referencia":record?.historical?"Archivo":record?.comparison?.eligible?"Mismo grupo":"No comparable";
   const compareExplanation=record?.historical?"Corte histórico · grupos de comparación separados":
@@ -3098,7 +3107,7 @@ function algorithmFiche(){
  const name=candidate?.name||originalStrategyName(item);
  const group=candidate?.group||item.group;
  const record=item?economicPaperRecord(id):id==="IL-R002"?state.debatePaper:null;
- const sourceId=record?.sourceId||state.originalPaper?.bySlot.get(id)?.sourceId||(id==="IL-057"?"classic_sp500_ichimoku_9_26_52":"");
+ const sourceId=record?.sourceId||state.originalPaper?.bySlot.get(id)?.sourceId||(id==="IL-057"?"classic_sp500_ichimoku_9_26_52":id==="IL-068"?"classic_sp500_ichimoku_weekly_9_26_52":"");
  const method=algorithmTheory(sourceId,group);
  const history=record?.history||[];
  const sessions=record?.session_count??(history.length||null);
@@ -3168,7 +3177,11 @@ function algorithmFiche(){
   '<h4>Formulación matemática de referencia</h4><div class="algorithm-formula">'+esc(method.equation)+'</div>'+
   '<p class="algorithm-caveat">'+esc(method.scope)+'</p>'+
   '<h4>Reglas y señales</h4><p>'+esc(method.signal)+'</p></section>';
- const progress=id==="IL-057"?
+ const progress=id==="IL-068"?
+  '<p>Cartera semanal independiente desde el 30/12/2026. Se valora cada día y necesita dos cierres propios para medir rentabilidad. El historial comienza en efectivo, sin incorporar operaciones de IL-057 ni del ensayo histórico.</p>'+
+  '<p>'+esc(record?.activity||"En espera de datos del diario")+'</p>'+
+  '<p>'+esc(method.validation)+'</p><p><a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/classic_sp500/ichimoku.py" target="_blank" rel="noopener noreferrer">Código de IL-068</a></p>':
+  id==="IL-057"?
   '<p>La cartera de Ichimoku tiene su propio diario a partir del primer cierre válido desde el 30/12/2026. La antigua prueba con Apple se conserva como antecedente. La rentabilidad se calcula tras dos cierres propios.</p>'+
   '<p>'+esc(record?.activity||"En espera de datos del diario")+'</p>'+
   '<p>'+esc(method.validation)+'</p><p><a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/classic_sp500/ichimoku.py" target="_blank" rel="noopener noreferrer">Código de IL-057</a></p>':
@@ -4080,7 +4093,7 @@ $("app").addEventListener("click",e=>{
  }
  else if(action==="full-export"){
   if(state.fullRoster){
-   download("midas-competicion-64-y-propuestas.csv",[
+   download("midas-competicion-65-y-propuestas.csv",[
     ["ID","Nombre","Familia","Fase técnica","Estado económico","Actividad","Rentabilidad","Riesgo","Comparabilidad"],
     ...sortedFullRosterRows().map(({id,name,group,record,candidate,gs})=>candidate?
      [candidate.id,candidate.name,candidate.group,"Investigación sin feed satelital","No iniciado",candidate.status,"N/D","N/D","no comparable"]:
@@ -4299,7 +4312,7 @@ function readViewFromURL(){
   terminalState.mode=new URLSearchParams(location.search).get("panel")==="terminal"?"terminal":"signals";
   resetTerminal();terminalState.useLatest=false;expandedFamily=null;
   const slot=Number(id.slice(3));
-  tradingFilter.slot=(/^IL-\d{3}$/.test(id)&&slot>=10&&slot<=64&&strategyCompetitionPhase(id)==="active")||gsSlot(id)?id:"";
+  tradingFilter.slot=(/^IL-\d{3}$/.test(id)&&slot>=10&&(slot<=64||slot===68)&&strategyCompetitionPhase(id)==="active")||gsSlot(id)?id:"";
   tradingDesk.slots=new Set(tradingFilter.slot&&terminalState.mode!=="terminal"?[tradingFilter.slot]:[]);
  }
 }

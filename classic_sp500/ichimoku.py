@@ -1,7 +1,7 @@
-"""IL-057. Daily long-only Ichimoku on the frozen classic universe.
+"""IL-057 and IL-068: independent daily and weekly Ichimoku portfolios.
 
-Only the last 78 completed XNYS sessions and the published current bar enter
-the decision. The chart displacement is a lag, never a future observation.
+Use 79 consecutive XNYS bars, ending with the published current session.
+The chart displacement is a lag, never a future observation.
 """
 from __future__ import annotations
 
@@ -10,14 +10,16 @@ from datetime import date, timedelta
 from functools import lru_cache
 
 BOOK = "ichimoku_9_26_52"
+WEEKLY_BOOK = "ichimoku_weekly_9_26_52"
+BOOKS = (BOOK, WEEKLY_BOOK)
 FIRST_CLOSE = "2026-12-30"
 FAST, BASE, SPAN, LAG = 9, 26, 52, 26
-WINDOW = SPAN + LAG + 1  # includes the prior day's fully formed cloud
+WINDOW = SPAN + LAG + 1  # includes the prior bar's fully formed cloud
 
 
 def before_first_close(name, book, last_session, capital):
-    """The one admitted, funded, yet entirely unmarked book at deployment."""
-    return (name == BOOK and last_session == "2026-12-29" and capital == 100000
+    """Allow only the two exact, unmarked launch books on the preceding session."""
+    return (name in BOOKS and last_session == "2026-12-29" and capital == 100000
             and book == {"cash": capital, "nav": capital, "positions": {}, "pending": {},
                          "equity": [], "trades": [], "events": [], "signal_counts": []})
 
@@ -62,15 +64,57 @@ def sessions(day):
     return result
 
 
+@lru_cache(maxsize=16)
+def weekly_window(day):
+    """Exactly 79 trading weeks through the last XNYS session, holidays included.
+
+    Future calendar dates establish the scheduled week end. Never inspect a
+    future price or treat a missing Friday quote as an early week close.
+    """
+    import pandas_market_calendars as calendars
+    current = date.fromisoformat(day)
+    monday = current - timedelta(days=current.weekday())
+    dates = calendars.get_calendar("XNYS").valid_days(
+        start_date=monday - timedelta(weeks=WINDOW + 2),
+        end_date=monday + timedelta(days=6))
+    if not len(dates) or dates[-1].date() != current:
+        return ()
+    weeks = {}
+    for value in dates:
+        session = value.date()
+        weeks.setdefault(session.isocalendar()[:2], []).append(session.isoformat())
+    result = tuple(tuple(w) for w in weeks.values())[-WINDOW:]
+    if len(result) != WINDOW:
+        raise ValueError("Incomplete XNYS calendar for weekly Ichimoku")
+    return result
+
+
+def weekly_bars(rows, weeks):
+    """Aggregate only after the caller has verified every expected daily bar."""
+    if len(weeks) != WINDOW or len(rows) != sum(map(len, weeks)):
+        raise ValueError("Incomplete weekly Ichimoku history")
+    bars, start = [], 0
+    for week in weeks:
+        end = start + len(week)
+        group = rows[start:end]
+        bars.append({"open": group[0]["open"], "high": max(row["high"] for row in group),
+                     "low": min(row["low"] for row in group), "close": group[-1]["close"]})
+        start = end
+    return bars
+
+
 def _valid(bar):
     o, h, low, c = (bar[k] for k in ("open", "high", "low", "close"))
     return (all(type(v) in (float, int) and math.isfinite(v) and v > 0 for v in (o, h, low, c))
             and low <= min(o, c) <= max(o, c) <= h)
 
 
-def scan(universe, panel, day, today, minimum):
+def scan(universe, panel, day, today, minimum, *, weekly=False):
     """Do not reduce the denominator, fill gaps or use future/stale prices."""
-    dates = sessions(day)
+    weeks = weekly_window(day) if weekly else ()
+    if weekly and not weeks:
+        raise ValueError("Not the last XNYS session of the week")
+    dates = tuple(d for w in weeks for d in w) if weekly else sessions(day)
     missing, ranked = {}, []
     for ticker in universe:
         current = today.get(ticker)
@@ -97,7 +141,9 @@ def scan(universe, panel, day, today, minimum):
         except (ValueError, KeyError, TypeError, OverflowError):
             missing[ticker] = "invalid_ohlc"
             continue
-        action = signal(rows)
+        # As in the comparison run, only the indicator changes frequency.
+        # Ranking of surplus opportunities uses the same 21 daily sessions.
+        action = signal(weekly_bars(rows, weeks) if weekly else rows)
         if action != "hold":
             ranked.append((ticker, action, rows[-1]["close"] / rows[-22]["close"] - 1))
     count = len(universe) - len(missing)
@@ -107,6 +153,9 @@ def scan(universe, panel, day, today, minimum):
              "evaluated": sorted(set(universe) - missing.keys()),
              "window_start": dates[0], "minimum": minimum, "entries_allowed": count >= minimum,
              "hits": {t: side for t, side, _ in ranked}}
+    if weekly:
+        trace.update(frequency="weekly", weeks=WINDOW, sessions=len(dates),
+                     ranking_sessions=21, decision_session=day)
     if count < minimum:
         ranked = [hit for hit in ranked if hit[1] == "sell"]
     return ranked, trace

@@ -286,23 +286,23 @@ test("Competition startup cannot wait for the four independently published thesi
 
 test("The single table includes all active portfolio cadences without hiding any",async()=>{
  const {readFileSync}=await import("node:fs");
- const {strategyCompetitionPhase}=await import("../src/competition-roster.mjs");
- const roster=JSON.parse(readFileSync(new URL("../data/competition-roster.json",import.meta.url),"utf8"))
+ const {strategyCompetitionPhase,currentRoster}=await import("../src/competition-roster.mjs");
+ const roster=currentRoster(JSON.parse(readFileSync(new URL("../data/competition-roster.json",import.meta.url),"utf8")))
   .entries.filter(e=>strategyCompetitionPhase(e.slot)==="active");
  const gs=["GS-01","GS-02","GS-03","GS-04","GS-05","GS-SPY"];
  const ids=[...roster.map(e=>e.slot),...gs,"IL-R002"];
- assert.equal(ids.length,34);
+ assert.equal(ids.length,35);
  assert.deepEqual(ids.filter(id=>sessionFrequency(id)==="daily"),
   ["IL-010","IL-011","IL-012","IL-013","IL-014","IL-015","IL-016","IL-017","IL-018","IL-042","IL-043","IL-044","IL-057",...gs]);
  assert.deepEqual(ids.filter(id=>sessionFrequency(id)==="weekly"),
-  ["IL-019","IL-020","IL-021","IL-022","IL-023","IL-024","IL-025","IL-026","IL-027","IL-037","IL-040","IL-041","IL-R002"]);
+  ["IL-019","IL-020","IL-021","IL-022","IL-023","IL-024","IL-025","IL-026","IL-027","IL-037","IL-040","IL-041","IL-068","IL-R002"]);
  assert.deepEqual(ids.filter(id=>sessionFrequency(id)==="other"),["IL-038","IL-039"]);
  const now=Date.parse(date+"T14:37:00Z");
  const session=sessionToday(plan,now),live={date,status:"ok",checked:now,attempts:[],partial:false};
  const context={roster,gs:{books:Object.fromEntries(gs.map(id=>[id,{name:id}]))},debate:{last_session:date}};
- const html=renderLiveSession(session,live,now,false,27,context);
+ const html=renderLiveSession(session,live,now,false,28,context);
  const all=[...html.matchAll(/data-session-algorithm="([^"]+)"/g)];
- assert.equal(all.length,34);
+ assert.equal(all.length,35);
  assert.deepEqual(new Set(all.map(m=>m[1])),new Set(ids));
  assert.match(html,/<td>Diario<\/td>/);
  assert.match(html,/<td>Semanal<\/td>/);
@@ -491,6 +491,35 @@ test("GS long sales and short openings do not share an invented acquisition cost
  assert.deepEqual(read({ticker:"SHORT",price:30,quantity:2}),{notRealized:true});
  const inconsistent=sessionSaleReader(row,session,{gs:{books:{"GS-04":{...book,positions:{ABC:5,SHORT:-2}}}}});
  assert.equal(inconsistent({ticker:"ABC",price:110,quantity:2}),null);
+});
+
+test("Only a verified first close explains an empty opening on Ichimoku admission day",()=>{
+ const day="2026-12-30",previous="2026-12-29",now=Date.parse(day+"T12:00:00Z");
+ const dayPlan={from:day,through:day,days:{[day]:{open:day+"T14:30:00Z",close:day+"T21:00:00Z",
+  lanes:[{workflow:classic,slots:["IL-057","IL-068"],due:[day+"T23:47:00Z"]}]}}};
+ const session=sessionToday(dayPlan,now);
+ const ids=["IL-057","IL-068"];
+ const empty={status:"source_stale_or_unavailable",planned:0,observed:0,orders:[],
+  holdings_count:0,source_session:null,exit_only_ready:false};
+ const clock={schema:"midas.operational_clock.v1",session:day,previous_session:previous,
+  checked_at_utc:day+"T11:36:11Z",slots:Object.fromEntries(ids.map(id=>[id,empty]))};
+ const awaiting=new Map(ids.map(id=>[id,{awaiting:true,session_count:0,initial_capital:100000}]));
+ const render=(paper,doc=clock)=>renderLiveSession(session,{date:day,status:"ok",checked:now,attempts:[]},
+  now,false,2,{clock:doc,originalPaper:paper});
+ const html=render({awaiting});
+ assert.equal((html.match(/session-flat-status waiting">Primer cierre pendiente/g)||[]).length,2);
+ assert.doesNotMatch(html,/Libro no vigente|data-session-record="fill"/);
+ const marked={bySlot:new Map(ids.map(id=>[id,{first_session:day,last_session:day,history:[{date:day,nav:100000}]}]))};
+ assert.equal((render(marked).match(/session-flat-status success">Primer cierre registrado/g)||[]).length,2);
+ assert.match(render(null),/Libro no vigente/);
+ for(const conflict of [{holdings_count:1},{observed:1},{planned:1},{source_session:previous},{fills_count:1}]){
+  const failed=render({awaiting},{...clock,slots:{"IL-068":{...empty,...conflict}}});
+  assert.match(failed,/Libro no vigente/);
+  assert.doesNotMatch(failed,/Primer cierre pendiente/);
+ }
+ const later={...clock,session:"2026-12-31",previous_session:day};
+ const rows=buildIndividualTimelineRows({...session,date:later.session},[],{clock:later,originalPaper:{awaiting}},now+86400000);
+ assert.ok(rows.every(r=>r.activity.tone==="failure"));
 });
 
 test("Only matching dated evidence explains an inactive TFG or genetic lane",()=>{
