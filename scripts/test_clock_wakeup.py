@@ -103,6 +103,64 @@ class ClockWakeupTest(unittest.TestCase):
                 self.assertEqual(result["status"], "source_current")
                 sent.assert_called_once()
 
+    def test_failed_recheck_of_identical_snapshot_preserves_proof_and_live_guards(self):
+        now = datetime(2026, 12, 30, 22, 40, tzinfo=timezone.utc)
+        push = {"id": 91, "workflow_id": 42, "event": "push", "head_sha": "a" * 40,
+                "path": ".github/workflows/" + wakeup.CAPTURE, "head_branch": "main",
+                "status": "queued", "conclusion": None, "run_attempt": 1,
+                "created_at": "2026-12-07T19:13:03Z", "updated_at": "2026-12-07T19:13:03Z"}
+        good = {**push, "id": 92, "event": "schedule", "status": "completed",
+                "created_at": "2026-12-30T07:50:12Z", "updated_at": "2026-12-30T07:55:35Z",
+                "conclusion": "success"}
+        failed = {**good, "id": 93, "conclusion": "failure", "head_sha": "b" * 40,
+                  "created_at": "2026-12-30T14:26:00Z", "updated_at": "2026-12-30T14:32:15Z"}
+        prior = {"schema": "midas.xnys_source_health.v1", "expected_session": "2026-12-29",
+                 "captured_at_utc": "2026-12-29T22:51:40+00:00", "status": "snapshot_verified",
+                 "sha256": "a" * 64, "effective_sha256": "b" * 64, "view_sha256": "c" * 64,
+                 "run_id": "92"}
+        health = {**prior, "run_id": "93", "consumers": {"timesfm": {"workflow_outcome": "failure"}}}
+        records = {"actions/runs/93": failed, "actions/runs/92": good, "actions/runs/91": push,
+                   "actions/runs/91/jobs?filter=all&per_page=1": {"total_count": 0, "jobs": []}}
+
+        def inventory(path):
+            if path in records:
+                return records[path]
+            queued = "status=queued&" in path
+            return {"total_count": int(queued), "workflow_runs": [push] if queued else []}
+
+        with patch.object(wakeup, "api", side_effect=inventory), \
+                patch.object(wakeup, "remote_file", side_effect=[health, prior]) as remote, \
+                patch.object(wakeup, "dispatch", return_value={"status": "sent"}) as sent:
+            result = wakeup.tick({}, Path("unused"), clock=lambda: now)
+            remote.assert_called_with("market_data/source_health.json", failed["head_sha"])
+            self.assertEqual(result, {"status": "sent", "superseded_push_run_id": 91,
+                                      "verified_capture_run_id": 92, "failed_recheck_run_id": 93})
+            sent.assert_called_once()
+            self.assertEqual(sent.call_args.args[2:4], ("2026-12-30:capture", wakeup.CAPTURE))
+            self.assertEqual(health["consumers"]["timesfm"]["workflow_outcome"], "failure")
+
+        def blocked(previous=prior, **overrides):
+            with patch.dict(records, overrides), patch.object(wakeup, "api", side_effect=inventory), \
+                    patch.object(wakeup, "remote_file", side_effect=[health, previous]), \
+                    patch.object(wakeup, "dispatch") as sent:
+                result = wakeup.tick({}, Path("unused"), clock=lambda: now)
+                self.assertEqual(result["status"], "capture_active")
+                self.assertEqual(result["blocking_run_id"], 91)
+                self.assertNotIn("verified_capture_run_id", result)
+                sent.assert_not_called()
+
+        for field in ("status", "schema", "expected_session", "captured_at_utc",
+                      "sha256", "effective_sha256", "view_sha256"):
+            with self.subTest(field=field):
+                blocked({**prior, field: "d" * 64})
+        blocked(health)  # cyclic receipt
+        for change in ({"head_branch": "other"}, {"workflow_id": 99}, {"status": "in_progress"},
+                       {"conclusion": "cancelled"}, {"updated_at": "2026-12-30T14:27:00Z"}):
+            blocked(**{"actions/runs/92": {**good, **change}})
+        blocked(**{"actions/runs/93": {**failed, "head_sha": "main"}})
+        blocked(**{"actions/runs/91": {**push, "status": "in_progress"}})
+        blocked(**{"actions/runs/91/jobs?filter=all&per_page=1": {"total_count": 1, "jobs": [{}]}})
+
     def test_recent_or_unverified_push_and_other_workflows_still_block(self):
         now = datetime(2026, 12, 13, 11, 0, tzinfo=timezone.utc)
         push = {"id": 20, "workflow_id": 42, "event": "push", "head_sha": "a" * 40,

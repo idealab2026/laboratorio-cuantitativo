@@ -40,12 +40,53 @@ def api(path):
     return json.loads(command("gh", "api", API + "/" + path))
 
 
-def remote_file(path):
-    record = api("contents/" + path + "?ref=main")
+def remote_file(path, ref="main"):
+    record = api("contents/" + path + "?ref=" + ref)
     return json.loads(base64.b64decode(record["content"], validate=False))
 
 
-def superseded_recovery(run, health, now):
+def verified_publisher(run, health, created, now):
+    """Prove supersession only. Never replace current health or consumer outcomes."""
+    deadline = now
+    seen = set()
+    for _ in range(4):
+        run_id = str(health.get("run_id", ""))
+        if not re.fullmatch(r"[1-9][0-9]*", run_id) or run_id in seen:
+            return None
+        seen.add(run_id)
+        publisher = api("actions/runs/" + run_id)
+        if (publisher.get("id") != int(run_id) or
+                publisher.get("workflow_id") != run["workflow_id"] or
+                publisher.get("path") != run["path"] or publisher.get("head_branch") != "main" or
+                publisher.get("event") not in ("schedule", "workflow_dispatch", "workflow_run") or
+                publisher.get("status") != "completed"):
+            return None
+        started = datetime.fromisoformat(publisher["created_at"].replace("Z", "+00:00"))
+        ended = datetime.fromisoformat(publisher["updated_at"].replace("Z", "+00:00"))
+        if not created < started <= ended <= deadline:
+            return None
+        if publisher.get("conclusion") == "success":
+            return int(run_id)
+        # A failed consumer can republish the same verified snapshot. Follow
+        # only this run's immutable input, never a moving branch or a new date.
+        ref = publisher.get("head_sha")
+        if (publisher.get("conclusion") != "failure" or
+                not isinstance(ref, str) or not re.fullmatch(r"[0-9a-f]{40}", ref) or
+                health.get("schema") != "midas.xnys_source_health.v1" or
+                not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(health.get("expected_session"))) or
+                any(not re.fullmatch(r"[0-9a-f]{64}", str(health.get(k)))
+                    for k in ("sha256", "effective_sha256", "view_sha256"))):
+            return None
+        prior = remote_file("market_data/source_health.json", ref)
+        identity = ("schema", "status", "expected_session", "captured_at_utc",
+                    "sha256", "effective_sha256", "view_sha256")
+        if any(prior.get(k) != health[k] for k in identity):
+            return None
+        health, deadline = prior, started
+    return None
+
+
+def superseded_recovery(run, health, now, evidence=None):
     """Recognize only an unstarted source-only push superseded by a real capture."""
     path = ".github/workflows/" + CAPTURE
     if (run.get("event") != "push" or run.get("path") != path or
@@ -67,13 +108,8 @@ def superseded_recovery(run, health, now):
 
     # A clock age alone is not evidence. Verify the later health publisher
     # independently, then check all attempts and re-read the queued push.
-    publisher = api("actions/runs/" + str(health["run_id"]))
-    if (publisher.get("id") != int(health["run_id"]) or
-            publisher.get("workflow_id") != run["workflow_id"] or
-            publisher.get("path") != path or publisher.get("head_branch") != "main" or
-            publisher.get("event") not in ("schedule", "workflow_dispatch", "workflow_run") or
-            publisher.get("status") != "completed" or publisher.get("conclusion") != "success" or
-            not created < stamp(publisher["created_at"]) <= stamp(publisher["updated_at"]) <= now):
+    verified = verified_publisher(run, health, created, now)
+    if verified is None:
         return False
     endpoint = "actions/runs/" + str(run["id"])
     jobs = api(endpoint + "/jobs?filter=all&per_page=1")
@@ -82,7 +118,13 @@ def superseded_recovery(run, health, now):
     current = api(endpoint)
     fields = ("id", "workflow_id", "head_sha", "path", "head_branch", "event",
               "status", "conclusion", "run_attempt", "created_at", "updated_at")
-    return bool(run.get("head_sha")) and all(current.get(k) == run.get(k) for k in fields)
+    if not run.get("head_sha") or any(current.get(k) != run.get(k) for k in fields):
+        return False
+    if evidence is not None:
+        evidence.update(superseded_push_run_id=run["id"], verified_capture_run_id=verified)
+        if verified != int(health["run_id"]):
+            evidence["failed_recheck_run_id"] = int(health["run_id"])
+    return True
 
 
 def active(workflow, *, health=None, now=None, evidence=None):
@@ -99,10 +141,11 @@ def active(workflow, *, health=None, now=None, evidence=None):
             continue
         if (workflow == CAPTURE and status == "queued" and total == 1 and
                 health is not None and now is not None and evidence is not None and
-                superseded_recovery(rows[0], health, now)):
-            evidence["superseded_push_run_id"] = rows[0]["id"]
-            evidence["verified_capture_run_id"] = int(health["run_id"])
+                superseded_recovery(rows[0], health, now, evidence)):
             continue
+        if workflow == CAPTURE and evidence is not None:
+            evidence.update(blocking_run_id=rows[0].get("id"), blocking_status=status,
+                            blocking_count=total)
         return True
     return False
 
