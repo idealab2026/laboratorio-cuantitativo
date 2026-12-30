@@ -11,11 +11,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE_ORIGIN = ROOT / "research/pltr/2026-12-21-947"
 ARCHIVE_REVIEW = ROOT / "research/pltr/2026-12-21-947-archivo"
-PRIOR = ROOT / "research/pltr/2026-12-29-continuidad"
-EDITION = ROOT / "research/pltr/2026-12-30-capital"
+PRIOR = ROOT / "research/pltr/2026-12-30-capital"
+EDITION = ROOT / "research/pltr/2026-12-30-metodo"
 ARTICLES = ("index.html", "calculos.html", "calculos.json")
 FILES = (*ARTICLES, "entrega.json")
-VERSION = "PLTR · 2026-12-30 · 9.4.7 · Capital y madurez"
+VERSION = "PLTR · 2026-12-30 · 9.4.7 · Contraste y método"
 
 
 def check(ok, label):
@@ -49,7 +49,8 @@ def check_operating_case(data, record):
     for row in base["path"]:
         year = row["year"]
         check(same(row["cust"] - prev["cust"], 179) and
-              same(row["unit"] - prev["unit"], 7288.260/1090 - 3896.163/911) and
+              (same(row["sales"], {2027: 13261., 2028: 19472.}[year]) if year<=2028 else
+               same(row["unit"] - prev["unit"], 7288.260/1090 - 3896.163/911)) and
               same(row["sales"], row["cust"]*row["unit"]) and
               same(row["ebit"], row["sales"]*row["margin"]) and
               same(levels["eps"][year], row["ebit"]*.77/base["shares"]), "actividad por título")
@@ -62,7 +63,7 @@ def check_operating_case(data, record):
         rate = (levels["eps"][2026+x["years"]]/start)**(1/x["years"])-1
         check(same(rate, x["growth"]) and same(x["peg26"], record["referencePrice"]/start/(100*rate)),
               "PEG operativo")
-    exit_case = sector["exit"]["base"]
+    exit_case = dict(sector["exit"]["base"], **sector["methodResult"]["methods"]["dcf"])
     check(all(same(exit_case[k], value) for k, value in (
         ("multiple", base["mebit"]), ("basis", prev["ebit"]), ("bridge", base["net"]),
         ("shares", base["shares"]), ("price", record["baseTarget"]))), "puente al central")
@@ -97,8 +98,11 @@ def verify():
     selected = snapshot["record"]
     check(selected["ticker"] == snapshot["report"]["ticker"] == "PLTR" and
           snapshot["report"]["version"] == VERSION and 'id="e9.10.1"' in article, "identidad")
-    check(selected["referencePrice"] == 175.89 and selected["referenceDate"] == "2026-12-14" and
+    check(selected["referencePrice"] == 208.53 and selected["referenceDate"] == "2026-12-29" and
           selected["targetDate"] == "2031-12-31", "corte")
+    check(selected["recordedPrice"] == selected["currentClose"] == selected["referencePrice"] and
+          selected["currentCloseDate"] == selected["priceDate"] == selected["referenceDate"] and
+          selected["priceReviewedDate"] == selected["lastReview"], "cotización y ficha de seguimiento")
     check(dossier["motor"]["forecast"] is None and "suspendida" in selected["valuationStatus"]
           and dossier["growth"]["status"] == "conditional" and "Ensayo condicionado" in article, "previsión suspendida")
     years = dossier["motor"]["días"] / 365.25
@@ -169,6 +173,10 @@ def install(target, snapshot):
     for prior, current in [(before, after), (archived["pdf"]["id"], snapshot["downloads"]["pdf"]["id"])]:
         check(data.count(prior) == 1, "destino de ficha ambiguo")
         data = data.replace(prior, current)
+    archived_cutoff = 'v.ticker==="PLTR" && v.record?.referenceDate==="2026-12-14"'
+    check(data.count(archived_cutoff) == 1, "identificación de la edición en la tabla")
+    data = data.replace(archived_cutoff, 'v.ticker==="PLTR" && v.record?.referenceDate===' +
+                        json.dumps(snapshot["record"]["referenceDate"]))
     standalone = 'ticker==="MSFT"||ticker==="META"'
     check(data.count(standalone) == 1, "archivo documental ambiguo")
     data = data.replace(standalone, standalone+'||ticker==="PLTR"')
@@ -194,6 +202,10 @@ const pltr=records.get('PLTR');
 const html=publicThesisTableRows([{issuer:pltr}],records,new Map(),null,new Map(),docs,{standaloneArchives:true});
 const [csvHeaders,csvRow]=publicThesisCsv([{issuer:pltr}],records,new Map());
 for(const [column,field] of [
+  ["ultimo_cierre_verificado","currentClose"],
+  ["fecha_cierre_verificado","currentCloseDate"],
+  ["precio_registrado","recordedPrice"],
+  ["fecha_precio","priceDate"],
   ["precio_referencia_estudio","referencePrice"],
   ["bear_2031_cagr","bearCagr"],
   ["central_2031_cagr","baseCagr"],
@@ -210,8 +222,8 @@ const links=renderThesisDownloads('PLTR');
 const expected=JSON.parse(process.argv[1]);
 if (!Object.values(expected).every(file=>html.includes(file.id) && links.includes(file.id)) ||
     !html.includes('#gid='+expected.sheets.gid)) throw Error('PLTR · vínculos de descarga antiguos');
-if(full.get('PLTR').version!=='PLTR · 2026-12-30 · 9.4.7 · Capital y madurez' || !links.includes('spreadsheets/d/') || links.includes('Excel') ||
-   !['Ensayo condicionado','PLTR/index.html#e9.10.1','202,60','100,09','483,69','22,20','2,84','18,76','11,95'].every(v=>html.includes(v))) throw Error('PLTR · promoción no conciliada');
+if(full.get('PLTR').version!=='PLTR · 2026-12-30 · 9.4.7 · Contraste y método' || !links.includes('spreadsheets/d/') || links.includes('Excel') ||
+   !['Ensayo condicionado','PLTR/index.html#e9.10.1','208,53','297,25','692,34','27,10','-16,48','7,34','16,24','147,69'].every(v=>html.includes(v))) throw Error('PLTR · promoción no conciliada');
 """,json.dumps(snapshot["downloads"])],cwd=target,check=True)
     print("PLTR · 389 posiciones · cuatro escenarios · lectura y ficha conciliadas")
 
