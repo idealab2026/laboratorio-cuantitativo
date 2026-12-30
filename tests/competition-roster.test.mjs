@@ -133,6 +133,14 @@ test("Satellite Alternative Data registers as research-only 65th candidate, not 
  assert.equal(candidate.candidates[2].id,"IL-R003");
  assert.equal(candidate.candidates[2].return_pct,null);
  assert.equal(filterStrategyCandidates(candidate,{query:"Global Cyclical Value"}).length,1);
+ assert.deepEqual(filterStrategyCandidates(candidate,{query:"capital cycle"}).map(c=>c.id),["IL-R003"]);
+ assert.match(candidate.candidates[2].status,/investigación/i);
+ assert.doesNotMatch(candidate.candidates[2].limitations,/sin implementación/i);
+ for(const field of ["first_signal_at","last_session","positions","return_pct","day_return_pct"]){
+  const fake=structuredClone(candidate);
+  fake.candidates[2][field]=0;
+  assert.throws(()=>verifyStrategyCandidates(fake));
+ }
  const legacy=structuredClone(candidate);legacy.candidates.pop();
  assert.equal(verifyStrategyCandidates(legacy).candidates,2);
  const invalid=structuredClone(candidate);invalid.candidates[2].source="https://example.com";

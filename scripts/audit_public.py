@@ -62,6 +62,12 @@ if (ROOT / "forward_open_state/il039-lock.json").is_file():
     REPOSITORY.add("forward_open_state/il039-lock.json")
 if (ROOT / "forward_open_state/global-lock.json").is_file():
     REPOSITORY.add("forward_open_state/global-lock.json")
+# IL-R003 offline research only. Never include journals, fixtures or input files in Pages.
+REPOSITORY.update("buy_the_dip_global_cycle_v1/" + name for name in (
+    "__main__.py", "inputs.py", "model.py", "paper.py", "steo.py", "evidence.py",
+    "example.py", "requirements.txt", "README.md",
+))
+REPOSITORY.add("scripts/test_global_cycle.py")
 # Review-scoped institutional Debate Alpha code. None enters static Pages RELEASE.
 REPOSITORY |= {
     "multi_agent/run.py",

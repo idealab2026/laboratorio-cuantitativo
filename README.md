@@ -184,6 +184,10 @@ El motor de la campaña clásica ampliada pasa de señales a **nueve libros pape
 Las once cuentas quedan bajo **un único writer GitHub Actions y una única fuente Yahoo/NYSE**. El flujo genera primero todos los resultados de sesión y valida HMAC, NAV e información derivada; solo después publica ambos libros y un resumen institucional de once filas en un único commit. Las velas brutas e históricos descargados no se envían al repositorio ni al dashboard. La ejecución bursátil permanece **desactivada** mientras no haya acreditación efectiva de derechos institucionales para Yahoo y configuración del secreto. Por tanto no son once carteras ya operando ni se ha reconstruido el historial original. La cobertura de las demás familias de MIDAS y sus tesis sigue pendiente.
 
 
+## IL-R003 · Buy The Dip v1 · Global Cyclical Value
+
+El [simulador de investigación del ciclo de capital](buy_the_dip_global_cycle_v1/README.md) contrasta la selección de empresas pequeñas y medianas con y sin filtro industrial. Incluye una prueba de revisiones de datos de refino de la EIA y un ejemplo ficticio en seis bolsas. La propuesta permanece en desarrollo, sin posiciones ni resultados de competición. Mantiene separados los libros de IL-038 e IL-039.
+
 ## Capital Cycle y Buy The Dip · selección mensual independiente
 
 Se añade `scripts/monthly_selection.py` con los contratos de **dos estrategias distintas**, identificadas institucionalmente como `IL-038` y `IL-039`. Conserva el universo congelado de 503 valores y las reglas propias de la cartera cíclica (hasta 12 posiciones, cuatro por sector, entrada máxima 10 %, escasez/solvencia/tendencia, 3 meses de histéresis, exposición del 95 %) y de la estrategia de oportunidades (máximo diez posiciones, tres por sector, peso máximo 15 %, límite sectorial del 30 %, peso combinado valoración/calidad/asignación/dislocación/catalizador del 30/20/15/20/15 %, exposiciones 0/50/70/90/95 % y rotación ante deterioro o rerating).

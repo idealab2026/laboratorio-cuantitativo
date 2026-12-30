@@ -1,7 +1,7 @@
 {
   "schema": "idea_lab_research_candidate_register_v1",
   "data_class": "research_proposals_without_market_results",
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-30",
   "candidates": [
     {
       "id": "IL-R001",
@@ -59,8 +59,8 @@
       "ordinal": 67,
       "name": "Buy The Dip v1 · Global Cyclical Value",
       "group": "Ciclos sectoriales · valor contrarian",
-      "subject": "Evaluar empresas cíclicas y fase real del ciclo sectorial: oferta, demanda, inventarios, capacidad y precios.",
-      "status": "Planificado · evolutivo #219 tras la PR en curso; fuentes point-in-time y motor pendientes",
+      "subject": "¿Mejora la selección de empresas pequeñas y medianas si se exige que el ciclo de capital (Capital Cycle) de su industria esté tocando suelo o recuperándose?",
+      "status": "Motor de investigación probado con datos ficticios. Piloto de refino con dos informes de la EIA. Sin cartera en competición.",
       "universe": [
         "Global small/mid caps (pendiente)"
       ],
@@ -69,11 +69,11 @@
       "return_pct": null,
       "day_return_pct": null,
       "positions": null,
-      "method": "Combinar indicadores sectoriales de oferta/demanda, inventarios, capacidad instalada y utilización, inversión, precios de materias primas y costes marginales con valoración normalizada al ciclo, solvencia, asignación de capital y catalizadores. Consolidar reglas del corpus Buy The Dip mediante evidencia contrastada.",
-      "rule": "Definir fases de contracción, suelo, recuperación y expansión; abstenerse sin evidencia suficiente. Congelar scoring, entradas, salidas, sizing, universo global y política causal antes de la primera señal. Campaña paper nueva e independiente de IL-038 e IL-039.",
-      "research_requirements": "Datos sectoriales y fundamentales point-in-time con fecha de disponibilidad, revisiones y licencias; universo global líquido, divisas, calendarios y costes. Validación cruzada de los episodios del pódcast con timestamps.",
-      "validation": "Validar walk-forward si existen históricos point-in-time, o forward-only. Comparar contra Buy The Dip v0, Capital Cycle y referencias equivalentes; ablación de la capa sectorial. Sin cambios en diarios existentes.",
-      "limitations": "Propuesta sin implementación, señales, posiciones ni rentabilidad. Cobertura de datos sectoriales y reglas definitivas aún no demostradas.",
+      "method": "Compara dos trimestres con los mismos periodos del año anterior. Mide cuánto se vende y se produce, los días de inventario, el uso de las instalaciones, los precios y los márgenes. Contrasta esas señales con la inversión y los proyectos previstos. Para cada empresa usa cinco ejercicios de cuentas y comprueba su capacidad para atender las deudas del próximo año.",
+      "rule": "Revisa la selección al final de cada mes y simula la operación en la siguiente apertura de cada bolsa. Exige solvencia, descuento y señales de mejora. Reserva un 5 % por empresa en fase de suelo y un 9,5 % en recuperación, con un máximo de diez empresas y tres por industria. Sale ante deterioro o pérdida del descuento. Si faltan datos de una posición, suspende el rebalanceo.",
+      "research_requirements": "Falta verificar la lista internacional de empresas, las fechas de disponibilidad y los permisos de uso de las series de costes, proyectos, mercados y cuentas. También queda contrastar el audio original del pódcast.",
+      "validation": "La prueba usa seis bolsas y dos revisiones mensuales. Repite la simulación sin el filtro industrial para aislar su efecto. Las referencias previstas son VT, Capital Cycle (IL-038) y Buy The Dip v0 (IL-039) en fechas comunes y en dólares.",
+      "limitations": "El piloto de refino estadounidense detectó una revisión de inventarios entre dos ediciones del informe energético. Se abstuvo porque faltaban datos de inversión y costes. Los ensayos con datos ficticios no acreditan rentabilidad. IL-R003 sigue fuera de la clasificación activa.",
       "source": "https://www.youtube.com/@Buy_The_Dip",
       "source_name": "Buy The Dip · canal oficial; inspiración y corpus metodológico",
       "data_reference": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/buy_the_dip_strategy/README.md"

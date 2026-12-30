@@ -409,8 +409,8 @@ const INTRODUCTIONS = {
   "Las acciones que superan las comprobaciones pueden entrar en la cartera. Elige hasta cinco y deja en efectivo el dinero para el que no encuentra una compra."
  ],
  "IL-R003": [
-  "Busca empresas cíclicas que estén baratas cuando su sector empieza a recuperarse. No se limita a mirar cuánto ha caído la acción: estudiará si cambian la oferta, la demanda, los inventarios, la capacidad productiva y los precios de los productos.",
-  "Por ejemplo, si una industria reduce su producción durante años y luego aumenta la demanda, estudiará qué empresas pueden beneficiarse sin problemas de solvencia. Es una propuesta en desarrollo, sin operaciones ni resultados; falta validar las fuentes y las reglas."
+  "Busca empresas pequeñas y medianas que sigan baratas cuando su industria empieza a recuperarse. Por ejemplo, si los clientes vuelven a comprar y se vacían los almacenes, comprueba si las fábricas están ampliando su capacidad tan deprisa que podría volver a sobrar producto.",
+  "Después calcula cuánto ganaría cada empresa en un año normal y si podría pagar sus deudas durante la espera. La R de IL-R003 significa Research, investigación. Es la tercera propuesta de esa lista y tiene un simulador independiente."
  ],
  "GS-01": [
   "Busca acciones que hayan subido con cierta regularidad. Primero comprueba que hayan ganado valor en el periodo que estudia. Luego compara esa ganancia con lo bruscos que suelen ser sus cambios de precio.",

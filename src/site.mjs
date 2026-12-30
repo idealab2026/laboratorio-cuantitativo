@@ -4,7 +4,7 @@ import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, debateHistoryTr
 import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=ecda14a5e03f";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=05dd49822313";
-import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=83ac1564da9a";
+import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=83563f8e353f";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
 import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalOperationsTable,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory,gsHistoryTrack} from "./operations-audit.mjs?v=4b353ebb39e4";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
@@ -2824,7 +2824,7 @@ function fullRosterRows(){
    '<strong class="full-strategy-name" title="'+esc(name)+'">'+esc(name)+'</strong>'+
    '<small class="smallline">'+esc(id)+(candidate?' · Investigación':provisional?' · Paper provisional':'')+'</small>');
   const familyCell=compactCell("Familia",
-   '<span class="clamped-cell">'+esc(compactGroup(group))+'</span>',"family-cell",group);
+   '<span class="clamped-cell">'+esc(id==="IL-R003"?"Capital Cycle global":compactGroup(group))+'</span>',"family-cell",group);
   const more=compactCell("Detalle",gs?button("Ver detalle","gs-detail",id,"outline-btn"):
    button("Ver detalle","full-detail",id,"outline-btn"),"detail-cell");
   if(candidate)return '<tr class="competition-row">'+identity+familyCell+
@@ -3103,14 +3103,17 @@ function algorithmFiche(){
  const history=record?.history||[];
  const sessions=record?.session_count??(history.length||null);
  const fmtMoney=n=>finite(n)?fmt(n)+" "+esc(record?.currency||""):"N/D";
- const stats='<div class="algorithm-stat-grid">'+[
+ const globalCycle=candidate?.id==="IL-R003";
+ const stats='<div class="algorithm-stat-grid">'+(globalCycle?[
+  ["Fase","Investigación"],["Revisión","Mensual"],["Cartera de competición","Sin iniciar"]
+ ]:[
   ["Rentabilidad acumulada",record?pctText(record.return_pct):"N/D"],
   ["Primera sesión",esc(shortPaperDate(record?.first_session))],
   ["Sesiones registradas",Number.isInteger(sessions)&&sessions>0?esc(sessions):"N/D"],
   ["Último cierre",esc(shortPaperDate(record?.last_session))],
   ["Capital inicial",fmtMoney(record?.initial_capital)],
   ["NAV final",fmtMoney(record?.last_equity)]
- ].map(([label,value])=>'<div><small>'+label+'</small><strong>'+value+'</strong></div>').join("")+'</div>';
+ ]).map(([label,value])=>'<div><small>'+label+'</small><strong>'+value+'</strong></div>').join("")+'</div>';
  // NAV observations and audited actions are different sources; align ONLY by date.
  // A NAV observation never implies that a buy, sale or hold took place.
  const auditTrack=state.operationsAudit?.tracks?.[id]||null;
@@ -3157,7 +3160,10 @@ function algorithmFiche(){
   '<section class="algorithm-section"><h3>Teoría e hipótesis</h3><p>'+esc(candidate.subject)+'</p>'+
   '<h4>Diseño metodológico</h4><p>'+esc(candidate.method)+'</p>'+
   '<h4>Regla de investigación</h4><p>'+esc(candidate.rule)+'</p>'+
-  '<h4>Matemática</h4><p>La propuesta no dispone todavía de una formulación estimada ni de parámetros contrastados. No se sustituirán por fórmulas ilustrativas.</p></section>':
+  (globalCycle?
+   '<h4>Cómo puntúa las candidatas</h4><p>La empresa aporta el 80 % de la nota y el ciclo industrial, el 20 %. Dentro de la parte empresarial, la valoración pesa un 30 %, la solvencia un 20 %, el uso del capital un 15 %, la caída desde máximos un 20 % y las señales de mejora un 15 %.</p>'+
+   '<p>La entrada requiere al menos 65 puntos sobre 100 y superar los filtros financieros. Por debajo de 45 puntos se plantea la salida. Estos umbrales son hipótesis de MIDAS pendientes de validación.</p>':
+   '<h4>Matemática</h4><p>La propuesta no dispone todavía de una formulación estimada ni de parámetros contrastados. No se sustituirán por fórmulas ilustrativas.</p>')+'</section>':
   '<section class="algorithm-section"><h3>Teoría y fundamento</h3><p>'+esc(method.theory)+'</p>'+
   '<h4>Formulación matemática de referencia</h4><div class="algorithm-formula">'+esc(method.equation)+'</div>'+
   '<p class="algorithm-caveat">'+esc(method.scope)+'</p>'+
@@ -3166,6 +3172,13 @@ function algorithmFiche(){
   '<p>La cartera de Ichimoku tiene su propio diario a partir del primer cierre válido desde el 30/12/2026. La antigua prueba con Apple se conserva como antecedente. La rentabilidad se calcula tras dos cierres propios.</p>'+
   '<p>'+esc(record?.activity||"En espera de datos del diario")+'</p>'+
   '<p>'+esc(method.validation)+'</p><p><a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/classic_sp500/ichimoku.py" target="_blank" rel="noopener noreferrer">Código de IL-057</a></p>':
+  globalCycle?
+  '<p>'+esc(candidate.status)+'</p><h4>Qué se ha probado</h4><p>'+esc(candidate.validation)+'</p>'+
+  '<h4>Qué falta para empezar</h4><p>'+esc(candidate.research_requirements)+'</p>'+
+  '<p>'+esc(candidate.limitations)+'</p>'+
+  '<p><a href="'+esc(candidate.source)+'" target="_blank" rel="noopener noreferrer">Pódcast Buy The Dip</a> · '+
+  '<a href="'+esc(candidate.data_reference)+'" target="_blank" rel="noopener noreferrer">Método anterior de IL-039</a> · '+
+  '<a href="https://www.eia.gov/outlooks/steo/outlook.php" target="_blank" rel="noopener noreferrer">EIA · Informes de noviembre y diciembre de 2026</a></p>':
   candidate?
   '<p><strong>Fase:</strong> '+esc(candidate.status)+'</p>'+
   '<p><strong>Datos necesarios:</strong> '+esc(candidate.research_requirements)+'</p>'+
@@ -3190,11 +3203,12 @@ function algorithmFiche(){
   ' · información disponible, no rentabilidad futura garantizada</p></header>'+
   stats+theory+
   '<section class="algorithm-section"><h3>Desarrollo, cambios y validación</h3>'+progress+
+  (globalCycle?'</section>':
   '<p class="algorithm-caveat">Las fechas indicadas corresponden a las sesiones NAV, no necesariamente a la fecha de creación del algoritmo. Una cronología técnica completa exige commits y versiones acreditados.</p></section>'+
   measured+(state.operationsAudit?renderOperationsAudit(state.operationsAudit,id,state.auditTicker,{tab:state.auditTab,sort:state.auditSort,desc:state.auditDesc}):
    '<section class="algorithm-section"><h3>Operaciones por sesión y motivos</h3><p>'+
    (state.operationsAuditStatus==="pending"?"Comprobando el registro de órdenes…":"Libro de operaciones individuales no disponible; no se reconstruyen operaciones sin evidencia.")+
-   '</p></section>')+'</div>';
+   '</p></section>'))+'</div>';
 }
 
 function glossaryRows(query=""){
