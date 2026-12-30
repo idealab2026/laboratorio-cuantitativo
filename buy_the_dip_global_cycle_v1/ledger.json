@@ -1,0 +1,129 @@
+{
+  "admitted_at": "2026-12-30T12:01:49Z",
+  "books": {
+    "company_only": {
+      "cash": 100000.0,
+      "decisions": [],
+      "events": [],
+      "history": [],
+      "industries": {
+        "XASX.ALD.AX": "PACIFIC_REFINING",
+        "XASX.VEA.AX": "PACIFIC_REFINING",
+        "XNYS.CVI": "US_REFINING",
+        "XNYS.DK": "US_REFINING",
+        "XNYS.PARR": "US_REFINING",
+        "XNYS.PBF": "US_REFINING",
+        "XTKS.5019.T": "PACIFIC_REFINING",
+        "XTKS.5021.T": "PACIFIC_REFINING"
+      },
+      "pending": {},
+      "positions": {},
+      "trades": []
+    },
+    "full": {
+      "cash": 100000.0,
+      "decisions": [],
+      "events": [],
+      "history": [],
+      "industries": {
+        "XASX.ALD.AX": "PACIFIC_REFINING",
+        "XASX.VEA.AX": "PACIFIC_REFINING",
+        "XNYS.CVI": "US_REFINING",
+        "XNYS.DK": "US_REFINING",
+        "XNYS.PARR": "US_REFINING",
+        "XNYS.PBF": "US_REFINING",
+        "XTKS.5019.T": "PACIFIC_REFINING",
+        "XTKS.5021.T": "PACIFIC_REFINING"
+      },
+      "pending": {},
+      "positions": {},
+      "trades": []
+    }
+  },
+  "campaign": "a9c2d4d9fa43c0d2409eaa04ef656d5318276c0e0cf9585eb8cb665ec2af93bc",
+  "closes": [],
+  "flow": {
+    "available_at": "2026-12-30T11:53:36Z",
+    "data": {
+      "quarters": [
+        {
+          "capacity": 18.159717,
+          "demand": 13.087248666666667,
+          "end": "2025-08-31",
+          "price": 94.85776302473334,
+          "spread": 26.811096358066678,
+          "stocks": 343.95952266666666,
+          "supply": 13.597975333333332,
+          "unit": "million_bbl_per_day,million_bbl,USD_per_bbl",
+          "utilization": 0.9557425371766667
+        },
+        {
+          "capacity": 18.11448366666667,
+          "demand": 12.867421666666667,
+          "end": "2025-11-30",
+          "price": 93.21298503206667,
+          "spread": 30.119651698733342,
+          "stocks": 336.78718733333335,
+          "supply": 13.040850333333333,
+          "unit": "million_bbl_per_day,million_bbl,USD_per_bbl",
+          "utilization": 0.9156853891833333
+        },
+        {
+          "capacity": 18.027841000000002,
+          "demand": 12.680930333333334,
+          "end": "2026-08-31",
+          "price": 146.19845850960002,
+          "spread": 61.02845850960001,
+          "stocks": 322.69352933333334,
+          "supply": 12.984119666666667,
+          "unit": "million_bbl_per_day,million_bbl,USD_per_bbl",
+          "utilization": 0.9687488028266666
+        },
+        {
+          "capacity": 18.033438333333333,
+          "demand": 12.679703982066666,
+          "end": "2026-11-30",
+          "price": 156.87095784779999,
+          "spread": 60.74762451446666,
+          "stocks": 315.90373186666665,
+          "supply": 12.81154147912,
+          "unit": "million_bbl_per_day,million_bbl,USD_per_bbl",
+          "utilization": 0.9478401192433333
+        }
+      ]
+    },
+    "license": "public_domain",
+    "period": "2026-11-30",
+    "published_at": "2026-12-09T00:00:00Z",
+    "revision": 0,
+    "sha256": "301dcb145c3eab85192ce824da4a31a0049ab3a97a6d5d0b7dff1b53a6e0dac0",
+    "source": "https://www.eia.gov/outlooks/steo/archives/dec26_base.xlsx",
+    "subject": "US_REFINING"
+  },
+  "id": "IL-R003",
+  "inspections": [
+    {
+      "at": "2026-12-30T12:01:49Z",
+      "blockers": [
+        "universe_coverage"
+      ],
+      "company_only": "abstain",
+      "evidence_digest": "a94b0657ff63c168c2a1babc1361fabd754ee8b99b4bfc80f4d8b1c0a3954aa3",
+      "full": "abstain",
+      "issues": {},
+      "market_digest": "814fb1a43a540f9ecdbfcdf3032d316f30abb0b8a0aa78f574a546c88b865c95",
+      "phases": {
+        "PACIFIC_REFINING": "insufficient",
+        "US_REFINING": "insufficient"
+      },
+      "physical": "2026-11-30",
+      "quotes": 8,
+      "ranked": 0,
+      "statements": 0
+    }
+  ],
+  "mode": "paper",
+  "schema": "midas.il-r003.prospective.v1",
+  "sha256": "7cd19079209c049ad744f84090aeaab176c772a0eb055a52a06f7754f199961c",
+  "stage": null
+}

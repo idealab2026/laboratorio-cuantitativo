@@ -26,6 +26,7 @@ on:
       - MIDAS TimesFM 2.5 EUR weekly signal
       - MIDAS capital cycle paper
       - MIDAS Buy The Dip paper
+      - MIDAS IL-R003 Global Cyclical Value
       - MIDAS shared market execution clock
       - MIDAS weekly ML paper
       - MIDAS TFG corrected paper
@@ -57,6 +58,7 @@ jobs:
       (github.event.workflow_run.name == 'MIDAS original SP500 genetic agent' && github.event.workflow_run.event == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
       (github.event.workflow_run.name == 'MIDAS GS Quant inspired paper' && github.event.workflow_run.conclusion == 'success') ||
       (github.event.workflow_run.name == 'MIDAS Debate Alpha deterministic paper (zero external inference cost)' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event.workflow_run.name == 'MIDAS IL-R003 Global Cyclical Value' && github.event.workflow_run.conclusion == 'success') ||
       (github.event.workflow_run.name == 'MIDAS Buy The Dip paper' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
@@ -212,6 +214,8 @@ jobs:
           cp data/demo.json data/public-theses.json data/thesis-reports.json data/provisional-thesis-reports.json data/financial-sankeys.json data/public-closes.json data/fx-forecast-ledger.json data/sec-filings.json data/competition-roster.json data/strategy-candidates.json data/institutional-paper-feed.json dist/data/
           cp data/operational-clock.json dist/data/
           python3 multi_agent/run.py --public-report > dist/data/debate-alpha-paper.json
+          python3 -B -m buy_the_dip_global_cycle_v1.forward report > dist/data/il-r003-paper.json
+          node --input-type=module -e 'import {globalCycleRecord} from "./src/competition-roster.mjs"; import {readFileSync} from "node:fs"; globalCycleRecord(JSON.parse(readFileSync("dist/data/il-r003-paper.json","utf8")));'
           python3 scripts/refresh_sec.py --validate dist/data/sec-filings.json
           python3 scripts/build_operations_audit.py --output dist/data/operations-audit.json --signals-output dist/data/execution-signals.json --opening-plans
           test -s dist/data/operations-audit.json

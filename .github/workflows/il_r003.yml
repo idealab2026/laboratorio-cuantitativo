@@ -1,0 +1,62 @@
+name: MIDAS IL-R003 Global Cyclical Value
+on:
+  workflow_dispatch:
+  schedule:
+    # Observe after the US close. Confirm only after the fixed 22:00 UTC cutoff.
+    - cron: '21 21 * * 1-5'
+    - cron: '19 22 * * 1-5'
+permissions:
+  contents: read
+concurrency:
+  group: midas-il-r003
+  cancel-in-progress: false
+jobs:
+  paper:
+    if: >-
+      github.repository == 'idealab2026/laboratorio-cuantitativo' &&
+      github.ref == 'refs/heads/main' && vars.MIDAS_YAHOO_RIGHTS_CONFIRMED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the independent model and ledger
+        run: |
+          python -m pip install -r buy_the_dip_global_cycle_v1/requirements.txt
+          python -B -m unittest discover -s scripts -p 'test_global_*.py'
+          python -B -m buy_the_dip_global_cycle_v1.forward check
+      - name: Observe markets and apply the monthly decision clock
+        env:
+          MIDAS_YAHOO_RIGHTS_CONFIRMED: ${{ vars.MIDAS_YAHOO_RIGHTS_CONFIRMED }}
+        run: python -B -m buy_the_dip_global_cycle_v1.forward advance
+      - name: Record only this campaign if its base has not changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -B -m buy_the_dip_global_cycle_v1.forward check
+          file=buy_the_dip_global_cycle_v1/ledger.json
+          git add -- "$file"
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(git diff --cached --name-only)" = "$file"
+          git config user.name "Idea Lab"
+          git config user.email "350414243+idealab2026@users.noreply.github.com"
+          base=$(git rev-parse HEAD)
+          git commit -m "MIDAS · Registrar control prospectivo de IL-R003"
+          for attempt in 1 2 3 4; do
+            git -c credential.helper='!gh auth git-credential' fetch origin main
+            git diff --quiet "$base" FETCH_HEAD -- buy_the_dip_global_cycle_v1 .github/workflows/il_r003.yml
+            git rebase --onto FETCH_HEAD "$base" HEAD
+            base=$(git rev-parse HEAD^)
+            if git -c credential.helper='!gh auth git-credential' push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1

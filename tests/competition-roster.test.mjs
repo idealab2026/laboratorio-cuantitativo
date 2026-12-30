@@ -204,7 +204,7 @@ test("Competition uses accessible sortable headers, shares ordering with export 
  }
  assert.ok(s.includes('data-action="full-column"'));
  assert.ok(s.includes('aria-sort="'));
- assert.ok(s.includes('sortFullCompetitionRows([...existing,...gs,...debateRows,...proposals]'));
+ assert.ok(s.includes('sortFullCompetitionRows([...existing,...gs,...debateRows,...cycleRows,...proposals]'));
  assert.ok(s.includes('...sortedFullRosterRows().map('));
  assert.ok(s.includes('document.querySelector("#full-rows")?.closest(".table-scroll")'));
  assert.ok(s.includes('if(e.target.id==="full-query")'));
@@ -362,4 +362,35 @@ test('Debate waits for a verified forward close and never ranks historical cash 
  assert.equal(paperLeaderboard([active]).id,'IL-R002');
  assert.throws(()=>debatePaperRecord({...actual,forward_competition:{...proof,history:[{...proof.history[0],nav:100001}]}}));
  assert.throws(()=>debatePaperRecord({...actual,forward_competition:{...proof,history:[{...proof.history[0],recovered_close_only:true}]}}));
+});
+
+test("IL-R003 admits one provisional row only with its dated independent report",async()=>{
+ const {globalCycleRecord,globalCycleRow}=await import("../src/competition-roster.mjs");
+ const candidate=JSON.parse(readFileSync(new URL("../data/strategy-candidates.json",import.meta.url))).candidates[2];
+ const ledger=JSON.parse(readFileSync(new URL("../buy_the_dip_global_cycle_v1/ledger.json",import.meta.url)));
+ const doc={schema:ledger.schema,id:ledger.id,mode:"paper",campaign:ledger.campaign,ledger_sha256:ledger.sha256,
+  admitted_at:ledger.admitted_at,first_review:"2026-12-31",currency:"USD",initial_capital:100000,
+  checks:1,eligible:8,positions:0,pending:0,fills:0,history:[],trades:[],funded_closes:0,
+  last_decision:null,last_control:null,last_check:ledger.inspections[0]};
+ assert.equal(globalCycleRow(candidate,null),null);
+ const record=globalCycleRecord(doc),row=globalCycleRow(candidate,record);
+ assert.equal(row.id,"IL-R003");
+ assert.equal(row.provisional,true);
+ assert.equal(record.return_pct,null);
+ assert.equal(record.first_session,null);
+ assert.equal(paperLeaderboard([row]),null);
+ assert.equal(globalCycleRow({id:"IL-038"},record),null);
+ for(const patch of [{id:"IL-039"},{mode:"synthetic"},{return_pct:100},{positions:1},{fills:1},
+  {history:[{date:"2026-11-30",nav:1e6}]},{last_check:{...doc.last_check,quotes:9}},
+  {last_check:{...doc.last_check,full:"targets",ranked:0}}]){
+   assert.throws(()=>globalCycleRecord({...doc,...patch}));
+ }
+ const idle={...doc,funded_closes:1,last_control:doc.first_review,last_decision:"abstain"};
+ assert.equal(globalCycleRecord(idle).day_return_pct,null);
+ const trade={decision:"2026-12-31T22:00:00Z",at:"2027-01-04T14:30:00Z",id:"XNYS.PBF",units:10,price_usd:50,cost_usd:.75};
+ const active={...doc,funded_closes:2,last_control:"2027-01-04",last_decision:"targets",positions:1,
+  history:[{date:doc.first_review,nav:100000},{date:"2027-01-04",nav:99900}],trades:[trade],fills:1};
+ assert.ok(Math.abs(globalCycleRecord(active).return_pct+.1)<1e-8);
+ assert.throws(()=>globalCycleRecord({...active,trades:[{...trade,at:trade.decision}]}));
+ assert.throws(()=>globalCycleRecord({...active,trades:[{...trade,id:"XNYS.DINO"}]}));
 });

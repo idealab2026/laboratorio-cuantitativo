@@ -1,4 +1,4 @@
-"""Offline tests of the distinct, unadmitted IL-R003 research account."""
+"""Offline tests of the independent IL-R003 research simulator."""
 
 import json
 import tempfile

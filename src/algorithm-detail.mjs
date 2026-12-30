@@ -420,7 +420,7 @@ const INTRODUCTIONS = {
  ],
  "IL-R003": [
   "Busca empresas pequeñas y medianas que sigan baratas cuando su industria empieza a recuperarse. Por ejemplo, si los clientes vuelven a comprar y se vacían los almacenes, comprueba si las fábricas están ampliando su capacidad tan deprisa que podría volver a sobrar producto.",
-  "Después calcula cuánto ganaría cada empresa en un año normal y si podría pagar sus deudas durante la espera. La R de IL-R003 significa Research, investigación. Es la tercera propuesta de esa lista y tiene un simulador independiente."
+  "Después calcula cuánto ganaría cada empresa en un año normal y si podría pagar sus deudas durante la espera. La R de IL-R003 significa Research, investigación. Fue la tercera propuesta de la lista y participa con un diario de simulación independiente."
  ],
  "GS-01": [
   "Busca acciones que hayan subido con cierta regularidad. Primero comprueba que hayan ganado valor en el periodo que estudia. Luego compara esa ganancia con lo bruscos que suelen ser sus cambios de precio.",

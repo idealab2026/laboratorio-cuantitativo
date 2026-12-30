@@ -131,7 +131,7 @@ export function verifyStrategyCandidates(doc){
    c.id!==`IL-R00${index+1}`||c.ordinal!==65+index||typeof c.name!=="string"||c.name.length<3||c.name.length>100||
    typeof c.group!=="string"||c.group.length<3||c.group.length>100||
    !Array.isArray(c.universe)||c.universe.length<1||c.universe.length>8||
-   !c.universe.every(t=>/^[A-Z]{1,5}$/.test(t)||(c.id==="IL-R002"&&["S&P-derived 503","SPY (benchmark)"].includes(t))||(c.id==="IL-R003"&&t==="Global small/mid caps (pendiente)"))||
+   !c.universe.every(t=>/^[A-Z]{1,5}$/.test(t)||(c.id==="IL-R002"&&["S&P-derived 503","SPY (benchmark)"].includes(t))||(c.id==="IL-R003"&&["Global small/mid caps (pendiente)","Refino · EE. UU., Japón y Australia"].includes(t)))||
    c.first_signal_at!==null||c.last_session!==null||
    c.return_pct!==null||c.day_return_pct!==null||c.positions!==null)
    throw Error("Candidate cannot be declared as an executed investment strategy");
@@ -360,4 +360,55 @@ export function debateCompetitionRow(candidate,doc){
    return_pct:active?f.return_pct:null,day_return_pct:active?f.day_return_pct:null,
    risk:{max_drawdown_pct:active?drawdown:null},history,comparison:{eligible:false},
    comparison_note:"Participación experimental; la rentabilidad arranca con el primer cierre prospectivo. Sin comparabilidad ni ventaja estadística certificada."}};
+}
+/** IL-R003 competes prospectively, separately from the original 65 books. */
+export function globalCycleRecord(doc){
+ const count=(v,max=1000000)=>Number.isInteger(v)&&v>=0&&v<=max;
+ const utc=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&Number.isFinite(Date.parse(s));
+ const day=s=>DAY.test(s||"")&&optionalDay(s);
+ const p=doc?.last_check;
+ if(doc?.schema!=="midas.il-r003.prospective.v1"||doc.id!=="IL-R003"||doc.mode!=="paper"||
+    doc.campaign!=="a9c2d4d9fa43c0d2409eaa04ef656d5318276c0e0cf9585eb8cb665ec2af93bc"||
+    !HEX.test(doc.ledger_sha256||"")||!utc(doc.admitted_at)||doc.admitted_at!=="2026-12-30T12:01:49Z"||
+    doc.first_review!=="2026-12-31"||doc.currency!=="USD"||doc.initial_capital!==100000||doc.eligible!==8||
+    !count(doc.checks)||!doc.checks||!count(doc.funded_closes)||!count(doc.positions,8)||!count(doc.pending,8)||
+    !utc(p?.at)||p.at<doc.admitted_at||!HEX.test(p.market_digest||"")||!HEX.test(p.evidence_digest||"")||
+    !count(p.quotes,8)||!count(p.statements,p.quotes)||!count(p.ranked,p.statements)||
+    !["abstain","cash","targets"].includes(p.full)||!["abstain","cash","targets"].includes(p.company_only)||
+    (p.ranked<7&&p.full!=="abstain")||![null,"abstain","cash","targets"].includes(doc.last_decision)||
+    !Array.isArray(doc.history)||!Array.isArray(doc.trades)||doc.fills!==doc.trades.length||
+    doc.history.length>doc.funded_closes||doc.trades.length>doc.funded_closes*16||
+    (doc.funded_closes?(!day(doc.last_control)||doc.last_control<doc.first_review):doc.last_control!==null)||
+    (!doc.funded_closes&&(doc.last_decision!==null||doc.pending))||
+    Object.hasOwn(doc,"return_pct")||Object.hasOwn(doc,"day_return_pct"))
+   throw Error("Invalid global cycle journal");
+ const h=doc.history;
+ if(doc.fills===0?(h.length||doc.positions):h.length<2||h[0].nav!==doc.initial_capital||h.at(-1).date!==doc.last_control)
+  throw Error("Unsupported global cycle exposure");
+ let peak=doc.initial_capital,dd=0;
+ for(const [i,row] of h.entries()){
+   if(!day(row.date)||row.date<doc.first_review||(i&&row.date<=h[i-1].date)||!Number.isFinite(row.nav)||row.nav<=0)
+    throw Error("Invalid global cycle NAV");
+   peak=Math.max(peak,row.nav);dd=Math.min(dd,100*(row.nav/peak-1));
+ }
+ const ids=new Set(["XNYS.PBF","XNYS.DK","XNYS.PARR","XNYS.CVI","XTKS.5021.T","XTKS.5019.T","XASX.ALD.AX","XASX.VEA.AX"]);
+ for(const [i,t] of doc.trades.entries()){
+  if(!ids.has(t.id)||!utc(t.at)||!utc(t.decision)||t.at<=t.decision||(i&&t.at<doc.trades[i-1].at)||
+     !h.some(r=>r.date+"T22:00:00Z"===t.decision)||t.at>doc.last_control+"T22:00:00Z"||
+     !Number.isInteger(t.units)||!t.units||!Number.isFinite(t.price_usd)||t.price_usd<=0||
+     !Number.isFinite(t.cost_usd)||t.cost_usd<=0)throw Error("Invalid global cycle fill");
+ }
+ const last=h.at(-1);
+ return {currency:"USD",initial_capital:doc.initial_capital,first_session:h[0]?.date??null,last_session:last?.date??null,
+   last_equity:last?.nav??null,session_count:h.length,history:h,positions:doc.positions,pending_orders:doc.pending,
+   activity:doc.pending?"Objetivos pendientes":doc.positions?"Cartera invertida":p.full==="abstain"?"Abstención por datos":"En efectivo",
+   return_pct:last?100*(last.nav/doc.initial_capital-1):null,day_return_pct:last?100*(last.nav/h.at(-2).nav-1):null,
+   risk:{max_drawdown_pct:last?dd:null},comparison:{eligible:false},comparison_note:"Seguimiento prospectivo desde la primera operación simulada.",
+   fills:doc.fills,trades:doc.trades,check:p,admission:doc.admitted_at,review:doc.first_review,controls:doc.funded_closes,
+   last_control:doc.last_control,decision:doc.last_decision};
+}
+
+export function globalCycleRow(candidate,record){
+ if(candidate?.id!=="IL-R003"||!record)return null;
+ return {id:candidate.id,name:candidate.name,group:candidate.group,record,item:null,candidate:null,provisional:true};
 }

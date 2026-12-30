@@ -186,7 +186,7 @@ Las once cuentas quedan bajo **un único writer GitHub Actions y una única fuen
 
 ## IL-R003 · Buy The Dip v1 · Global Cyclical Value
 
-El [simulador de investigación del ciclo de capital](buy_the_dip_global_cycle_v1/README.md) contrasta la selección de empresas pequeñas y medianas con y sin filtro industrial. Incluye una prueba de revisiones de datos de refino de la EIA y un ejemplo ficticio en seis bolsas. La propuesta permanece en desarrollo, sin posiciones ni resultados de competición. Mantiene separados los libros de IL-038 e IL-039.
+El [simulador de investigación del ciclo de capital](buy_the_dip_global_cycle_v1/README.md) contrasta la selección de empresas pequeñas y medianas con y sin filtro industrial. Incluye una prueba de revisiones de datos de refino de la EIA y un ejemplo ficticio en seis bolsas. Desde el 30/12/2026 participa de forma prospectiva con 100.000 USD virtuales y un [diario independiente](buy_the_dip_global_cycle_v1/ledger.json). La [validación internacional](buy_the_dip_global_cycle_v1/VALIDACION.md) mide componentes por separado. La competición excluye cualquier resultado retrospectivo. Mantiene separados los libros de IL-038 e IL-039.
 
 ## Capital Cycle y Buy The Dip · selección mensual independiente
 
