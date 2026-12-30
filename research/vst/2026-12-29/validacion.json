@@ -1,12 +1,12 @@
 {
   "version": "VST · 2026-12-29 · 9.4.7",
   "scope": "Publicación autorizada en MIDAS. Seguimiento condicionado con reservas. El caso extraordinario solo sirve como prueba de estrés. Acceso restringido al PDF y la hoja.",
-  "web": "748d78d9a5bfb6f8956d6a18f20b8c1ee370c24cc5768ff4a84a99e5027ba268",
-  "pdf": "13a0f658b87bfb859de2a0033560848377802489a08a85f8308918134a46a40d",
+  "web": "80273e14c8379374a81548efa57d5282fc00f7b4cc9e3460a44c1c01dff071fc",
+  "pdf": "457f93e41be82eba58cd35676e4d5e63fc896591df0d36b538b0feb19cd8b84c",
   "files": {
-    "index.html": "748d78d9a5bfb6f8956d6a18f20b8c1ee370c24cc5768ff4a84a99e5027ba268",
-    "entrega.json": "688a6901327d8e4440ef3e1eec1c2c4a01a58f3d45bde92bc66b14f86e026aae",
-    "calculos.json": "b8bd722b6a8caf802c6afb512c1e10e200346e5e0c1d0e9201dcd90588ea188f"
+    "index.html": "80273e14c8379374a81548efa57d5282fc00f7b4cc9e3460a44c1c01dff071fc",
+    "entrega.json": "d0a0c527b044f632038a3e45dc2c8be52a77db6b67326a2382630c7d53c5e7d1",
+    "calculos.json": "247f7b71fffdc8d1be2430e9f9336f773198b9d18f62b920816d83bc6c798588"
   },
   "previous_record": "9bf7a0cf3616f1fc80d2de6a5e898d477b2c84fe293e9d6ad24b5129b7751221",
   "reviews": [
@@ -17,22 +17,22 @@
     },
     {
       "gate": "G02",
-      "sha256": "8c92de341c2028f3c24267564ce4bebc19c585de034117537a9ed8f25c8ad335",
+      "sha256": "337a76d2e5153bd0a758b1d02a66423b5e5c87c314cb084da77588b9dda91ce6",
       "status": "PASS_WITH_RESERVATIONS"
     },
     {
       "gate": "G03",
-      "sha256": "bea2aed323bf94ba2123934f7b46cc7f68f775dbbd68a76629721c9910b0731a",
+      "sha256": "21891827c0a96a2033bc7a173f4ea2aa073aecbbf7635d404110220cacf90561",
       "status": "PASS_WITH_RESERVATIONS"
     },
     {
       "gate": "G04",
-      "sha256": "df30adf5f870a3ad6ddd73cfc0ff7385a17e44a80136a749b640dca579fbc2bd",
+      "sha256": "3d032b6f580d8142805fd4e1a70ceee215fb5494e97cecde1d07c002a6f88f32",
       "status": "PASS_WITH_RESERVATIONS"
     },
     {
       "gate": "G05",
-      "sha256": "b3063ec7693a8592d01319a9b7e2b8296a9ee089afda37e8c48f11712458c968",
+      "sha256": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
       "status": "PASS_WITH_RESERVATIONS"
     }
   ],
@@ -41,7 +41,7 @@
     "ticker": "VST",
     "sankey_template": "HIMS-SANKEY-2026-12-16.3",
     "sankey_inputs": "a9b49f6e85b5442f69c666c5cdac475f3cb6ee70dacf9e347ae89444a3c11423",
-    "web": "748d78d9a5bfb6f8956d6a18f20b8c1ee370c24cc5768ff4a84a99e5027ba268",
+    "web": "80273e14c8379374a81548efa57d5282fc00f7b4cc9e3460a44c1c01dff071fc",
     "reader": {
       "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
       "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
@@ -49,14 +49,14 @@
     "positions": 389,
     "chapters": 13,
     "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
-    "sector": "d822436821c3194404890a3e531204161be9f012a1547eb55e758e06c52d15a6",
-    "pdf": "13a0f658b87bfb859de2a0033560848377802489a08a85f8308918134a46a40d",
+    "sector": "0158f56abc5b8fc5ad4c73021991e7e16f7d7379fc28ec30fbf09be98af70096",
+    "pdf": "457f93e41be82eba58cd35676e4d5e63fc896591df0d36b538b0feb19cd8b84c",
     "pages": 114,
     "anchors": {
       "6.6": 44,
       "9.1": 57,
       "9.5": 82,
-      "9.10.1": 90,
+      "9.10.1": 91,
       "11.4": 103
     },
     "two_column_chapters": 13,
@@ -65,16 +65,16 @@
     "archive": {
       "index": {
         "contract": "G05.04/documentos/2026-12-21.1",
-        "references": 100,
+        "references": 101,
         "supplement": 0,
-        "documents": 100,
+        "documents": 101,
         "groups": 5,
-        "digest": "0b946148afeea92b3352726dcdae3e96d367fabc1cf2466dffbdf4790769cdef"
+        "digest": "41e829977e011de3275a2ea91fd402d01169fdaeb0124d3de51c74bb94ab5e1a"
       },
       "print": {
         "first_page": 112,
         "last_page": 114,
-        "destinations": 100
+        "destinations": 101
       }
     },
     "figure_pages": {
@@ -106,10 +106,10 @@
       "chart:came": 52,
       "chart:operating_kpis": 56,
       "chart:direction_path": 60,
-      "chart:scenario_fundamentals": 64,
+      "chart:scenario_fundamentals": 65,
       "chart:scenario_margin": 65,
-      "chart:scenario_fcff": 65,
-      "chart:sales_price_indexed": 68,
+      "chart:scenario_fcff": 66,
+      "chart:sales_price_indexed": 69,
       "chart:operating_scale": 69,
       "chart:sales_multiple_overlay": 70,
       "chart:operating_market": 71,
@@ -119,59 +119,59 @@
       "chart:cash_price_divergence": 74,
       "chart:historical_multiples": 76,
       "chart:scenario_targets": 88,
-      "chart:scenario_total_return": 88,
+      "chart:scenario_total_return": 89,
       "chart:scenario_paths": 89,
       "chart:entry_price": 90,
-      "chart:reinvestment_sensitivity": 93,
+      "chart:reinvestment_sensitivity": 94,
       "chart:valuation_sensitivity": 95,
-      "chart:relative_total_return": 96,
+      "chart:relative_total_return": 97,
       "chart:rolling_alpha_beta": 97
     },
-    "pdf_inventory": "de78bdfdf0d74d5823c668c02c73ab8025a192c0b8bb11ee221d8ef09a7a3476",
-    "independent_review": "b3063ec7693a8592d01319a9b7e2b8296a9ee089afda37e8c48f11712458c968",
-    "receipt": "b98aab01514a38e24816187d6051ead7db0baa250017804efde2d9374f254998",
-    "record": "08c92a39f0f4100b04c7db4cee12149389462a927a136e94e4ac7c47242a5044"
+    "pdf_inventory": "81e62feab86bcadd282f729c1a15bba99f2b40431ce8ec6596e3b48101db60d8",
+    "independent_review": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
+    "receipt": "83a670026bf0198e6626505a5bf36bd465d6d1b7240cd149182baf888af21015",
+    "record": "17642637265a7a07ce44e41a6101f83af118a1a86a155730508ad4cfbf21992b"
   },
   "extraction": {
-    "web": "748d78d9a5bfb6f8956d6a18f20b8c1ee370c24cc5768ff4a84a99e5027ba268",
-    "pdf": "13a0f658b87bfb859de2a0033560848377802489a08a85f8308918134a46a40d",
+    "web": "80273e14c8379374a81548efa57d5282fc00f7b4cc9e3460a44c1c01dff071fc",
+    "pdf": "457f93e41be82eba58cd35676e4d5e63fc896591df0d36b538b0feb19cd8b84c",
     "pages": 114,
-    "pdf_inventory": "de78bdfdf0d74d5823c668c02c73ab8025a192c0b8bb11ee221d8ef09a7a3476",
-    "sha256": "b98aab01514a38e24816187d6051ead7db0baa250017804efde2d9374f254998"
+    "pdf_inventory": "81e62feab86bcadd282f729c1a15bba99f2b40431ce8ec6596e3b48101db60d8",
+    "sha256": "83a670026bf0198e6626505a5bf36bd465d6d1b7240cd149182baf888af21015"
   },
   "archive_review": {
     "status": "PASS",
-    "review": "b3063ec7693a8592d01319a9b7e2b8296a9ee089afda37e8c48f11712458c968",
-    "index": "0b946148afeea92b3352726dcdae3e96d367fabc1cf2466dffbdf4790769cdef",
-    "web": "748d78d9a5bfb6f8956d6a18f20b8c1ee370c24cc5768ff4a84a99e5027ba268",
-    "pdf": "13a0f658b87bfb859de2a0033560848377802489a08a85f8308918134a46a40d",
+    "review": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
+    "index": "41e829977e011de3275a2ea91fd402d01169fdaeb0124d3de51c74bb94ab5e1a",
+    "web": "80273e14c8379374a81548efa57d5282fc00f7b4cc9e3460a44c1c01dff071fc",
+    "pdf": "457f93e41be82eba58cd35676e4d5e63fc896591df0d36b538b0feb19cd8b84c",
     "evidence": {
-      "hims": "b502f8c490fae96e356a916cac77844ad4130b79c0aacf04921ed435e8582dc1",
-      "desktop": "5d2b7e9a542c76e5bfe18515226102f4ea96578082d2ffa58710da0445d82322",
-      "mobile": "7961ae3f951fcf4528f68346271e4a02cfec037dd4e5e727d00457dd753dcee6",
-      "search": "d8f10c200baeba7e9197f03122eb4213a265037e02077ccb0dd6b1808926d5ff",
-      "index": "22dccb22f123ef15b59c049c871cbfbd44755e61a4ef211bdc109848db33a6cc",
-      "print": "62e412b34165797e9f52b736b337087db13b9d17210fcb5ffad4509cc3eebb15",
-      "permissions": "aace35df5b0532209ebae5c1fcec320f70d928e9b914f2c9c3fbf85d67034b37"
+      "hims": "5304f2b432b0ab42e7a1743c28423c2303dfd9ee5a2f4528724779b141a860c9",
+      "desktop": "35a5556fe038806de5d2854763af4abb773f2486c50a7e9fec84372543978d54",
+      "mobile": "065df9349f638fcfd3c45cf8ca31dde2d3b084cff47ab0057117629cbddd9bd7",
+      "search": "f90eec78c6ff289a7a5ee6f46a189efa36e230a0d7d54c48674a704b65d40f3b",
+      "index": "d004e2b5671fd115fe64f29b437b18e92d37337eaff21156af06cd8d4a2a3f07",
+      "print": "2ce00422b1188003a3f008e5a8e5375c2e32067b101ce912c0efdee3f6f24e19",
+      "permissions": "8025fbe900181d18c3695fbb4a21fef28074ead577cd6622a226bd49f9e2cc19"
     }
   },
   "sector_review": {
     "status": "PASS",
-    "sector": "d822436821c3194404890a3e531204161be9f012a1547eb55e758e06c52d15a6",
-    "G02": "8c92de341c2028f3c24267564ce4bebc19c585de034117537a9ed8f25c8ad335",
-    "G03": "bea2aed323bf94ba2123934f7b46cc7f68f775dbbd68a76629721c9910b0731a",
-    "G04": "df30adf5f870a3ad6ddd73cfc0ff7385a17e44a80136a749b640dca579fbc2bd",
-    "G05": "b3063ec7693a8592d01319a9b7e2b8296a9ee089afda37e8c48f11712458c968",
+    "sector": "0158f56abc5b8fc5ad4c73021991e7e16f7d7379fc28ec30fbf09be98af70096",
+    "G02": "337a76d2e5153bd0a758b1d02a66423b5e5c87c314cb084da77588b9dda91ce6",
+    "G03": "21891827c0a96a2033bc7a173f4ea2aa073aecbbf7635d404110220cacf90561",
+    "G04": "3d032b6f580d8142805fd4e1a70ceee215fb5494e97cecde1d07c002a6f88f32",
+    "G05": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
     "challenge": "Se contrastaron por separado el volumen y la tarifa del negocio minorista, las ventas mayoristas y la disponibilidad de caja después de invertir. Se sometieron a prueba el coste de renovar deuda y las recompras.",
     "evidence": "La revisión reconstruyó 16 ventanas de comparables, las 20 anualidades y el efecto de las dos referencias de mercado sobre la transición. A cierre de 2031 el caso central da 278,55 USD por múltiplos y 138,83 USD por flujos.",
     "limits": "Solo dos pares. El margen combinado, las garantías, Pulaski y la financiación tras Cogentrix siguen abiertos. El caso extraordinario carece de peso en la decisión. Se mantiene suspendida la previsión autónoma.",
     "continuity": {
       "status": "PASS",
-      "decision": "52d56b24c3af3908bbde46a4df1ebac86964ad080378801beeb585de432a1c77",
-      "G02": "8c92de341c2028f3c24267564ce4bebc19c585de034117537a9ed8f25c8ad335",
-      "G03": "bea2aed323bf94ba2123934f7b46cc7f68f775dbbd68a76629721c9910b0731a",
-      "G04": "df30adf5f870a3ad6ddd73cfc0ff7385a17e44a80136a749b640dca579fbc2bd",
-      "G05": "b3063ec7693a8592d01319a9b7e2b8296a9ee089afda37e8c48f11712458c968",
+      "decision": "e96d5dba27e5cb39d3a54815454e3ab532f7351032003c7e009cbf1565eee9cc",
+      "G02": "337a76d2e5153bd0a758b1d02a66423b5e5c87c314cb084da77588b9dda91ce6",
+      "G03": "21891827c0a96a2033bc7a173f4ea2aa073aecbbf7635d404110220cacf90561",
+      "G04": "3d032b6f580d8142805fd4e1a70ceee215fb5494e97cecde1d07c002a6f88f32",
+      "G05": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
       "version": "G02.02/2026-12-29.1",
       "tests": "e6388ab00c87d3a3ad4f8959373ad5753f375f0ccb536351cba1d59e784d8739",
       "counter": "A igual ancla histórica, reducir la transición a cero o dos años y ampliarla a ocho da 273,10, 275,40 y 281,32 USD por acción. La referencia contemporánea mueve estos resultados entre 0,57 y 0,59 USD.",
@@ -182,11 +182,11 @@
     },
     "maturity": {
       "status": "PASS",
-      "decision": "52d56b24c3af3908bbde46a4df1ebac86964ad080378801beeb585de432a1c77",
-      "G02": "8c92de341c2028f3c24267564ce4bebc19c585de034117537a9ed8f25c8ad335",
-      "G03": "bea2aed323bf94ba2123934f7b46cc7f68f775dbbd68a76629721c9910b0731a",
-      "G04": "df30adf5f870a3ad6ddd73cfc0ff7385a17e44a80136a749b640dca579fbc2bd",
-      "G05": "b3063ec7693a8592d01319a9b7e2b8296a9ee089afda37e8c48f11712458c968",
+      "decision": "e96d5dba27e5cb39d3a54815454e3ab532f7351032003c7e009cbf1565eee9cc",
+      "G02": "337a76d2e5153bd0a758b1d02a66423b5e5c87c314cb084da77588b9dda91ce6",
+      "G03": "21891827c0a96a2033bc7a173f4ea2aa073aecbbf7635d404110220cacf90561",
+      "G04": "3d032b6f580d8142805fd4e1a70ceee215fb5494e97cecde1d07c002a6f88f32",
+      "G05": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
       "version": "G02.02/2026-12-30.1",
       "tests": "493f073e384b48a5dbf372ba30a87ce0b464d7d60ad7fd7371d11127b51dd52d",
       "capital": "Se distinguen mantenimiento, expansión y circulante. Restringir el rendimiento del capital nuevo al 9,6 % cambia el valor central por flujos a 133,23 USD, frente a 116,99 USD al 6 %.",
@@ -198,7 +198,23 @@
       "limits": "El bajista carece de cobertura para el accionista por flujos. El calendario de vencimientos es parcial. El coste de capital, el retorno incremental y el margen estable son supuestos."
     }
   },
-  "growth_sha256": "40ae1c23a7299a78ac59440f6a79ce2140a4b39c8d4144a13225a796fcf37f57",
-  "private_review": "cd26f4e3458ec2b1369d8a243326c463dc91330d022e3340c80e97c8343856fe",
-  "privacy_review": "aace35df5b0532209ebae5c1fcec320f70d928e9b914f2c9c3fbf85d67034b37"
+  "growth_sha256": "e99f0ae4507b8283800dea62541f242d1e07c96ce273481478c1d0d86cf46e4e",
+  "private_review": "3c2b6be3ba30dfdc01a8d1981dcc8c831303e15aa5c8b55f59c39df28be24966",
+  "privacy_review": "8025fbe900181d18c3695fbb4a21fef28074ead577cd6622a226bd49f9e2cc19",
+  "method_review": {
+    "version": "G02.02/2026-12-30.2",
+    "status": "PASS",
+    "plan": "e96d5dba27e5cb39d3a54815454e3ab532f7351032003c7e009cbf1565eee9cc",
+    "result": "1ff3e52118f9fa92d5b14ef09d2cbeea84804140f5da56598d14d94d6919ce8a",
+    "G02": "337a76d2e5153bd0a758b1d02a66423b5e5c87c314cb084da77588b9dda91ce6",
+    "G03": "21891827c0a96a2033bc7a173f4ea2aa073aecbbf7635d404110220cacf90561",
+    "G04": "3d032b6f580d8142805fd4e1a70ceee215fb5494e97cecde1d07c002a6f88f32",
+    "G05": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
+    "sources": "FinKut aporta ventas y BPA de 2027 con doce y diez estimaciones. El equipo de Penmark aporta un análisis separado. Se documenta el neteo mayorista y se separa su objetivo a doce meses del valor descontado al 24 de diciembre.",
+    "economics": "La elección de EV sobre EBIT para la hipótesis de cotización parte de la escasez local de flota conectada. La prueba por caja ofrece una medida económica independiente del precio que podrían pagar los inversores.",
+    "challenge": "La revisión reconoce los resultados anteriores. Se replicó el cambio aislado de método, el cambio de EBITDA y caja del caso externo, las dos transiciones, el descuento y los derechos. La divergencia limita la confianza en el precio.",
+    "sheet": "Se verificó en la hoja nativa el efecto de los centros externos de EBITDA y caja, el descuento aislado y la restauración de los cuatro casos en la pestaña de valoración.",
+    "pdf": "Se identifican los dos métodos a la misma fecha, la elección y su invalidación, las ocho observaciones y el caso externo. El cálculo del precio y la conclusión distinguen la cotización condicionada de los flujos.",
+    "delivery": "La ficha, el lector y la exportación utilizan la misma hipótesis condicionada. La previsión autónoma queda suspendida y el extremo se reserva para pruebas de estrés."
+  }
 }

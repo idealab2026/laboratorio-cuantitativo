@@ -127,6 +127,62 @@ def verify_model(motor, row):
 
 
 
+    # Rebuild the external assumptions and the maturity and discount controls.
+    base = motor["models"][1]
+    result = motor["sector"]["methodResult"]
+    rule = plan["methodReview"]
+    require(rule["selected"] == result["selected"] == "market" and
+            "suspendida" in row["valuationStatus"].lower(), "VST · objeto de la valoración")
+    observed = {x["metric"]: x["value"] for x in rule["observations"] if x["action"] == "test"}
+    require(observed == {"ebitda":8241,"fcfbg":4782}, "VST · contraste independiente")
+    central = group["cases"]["central"]
+    end = base["rows"][-1]
+    last = base["rows"][-2]
+    for label, span, delta in (("ref",5,0), ("external",5,0), ("short",2,0), ("long",8,0),
+                               ("discountDown",5,-.01), ("discountUp",5,.01)):
+        sample = result["scenarios"][label]
+        before = observed["fcfbg"] if label == "external" else 4700
+        e0 = observed["ebitda"] if label == "external" else 8100
+        debt, shares = 25117, 341.833926
+        for j, r in enumerate(base["rows"]):
+            extra = (e0-8100) / 23606 * r["sales"] * (1-[0,.18,.44,.74,1][j])
+            ebit = r["ebit"] + extra
+            interest = 1353 if not j else debt*.057
+            tax = r["tax"] if j<4 else max(0, ebit-interest)*.24
+            common = (r["common"]+before-4700 if not j else
+                      ebit+r["da"]-interest-tax-r["gross"]-r["wc"]-pref-300)
+            buy = min(max(0, common), 1200 if j<2 else 1000)
+            debt += buy-common
+            shares -= buy/price
+            verify(sample["rows"][j], dict(year=2027+j, sales=r["sales"], ebit=ebit, ebitda=r["ebitda"]+extra,
+                   tax=tax, int=interest, common=common, buy=buy, debt=debt, shares=shares,
+                   funds=ebit*.76-r["invest"]), label)
+        bridge = -debt-633.066
+        rate = central["cost"]+delta
+        verify(sample,dict(transition=span, r=rate, bridge=bridge, shares=shares),label)
+        curves = {k:paired(plan,group,central["growth"],end[k]/last[k]-1,central["years"],
+                           central["cost"],.02,extra=span,anchor=group["historyMedian"]) for k in ("retail","wh")}
+        levels = {k:end[k] for k in curves}
+        relative = sum(end[k]/end["sales"]*curve["multiple"] for k,curve in curves.items())
+        n = central["years"]+span
+        pv = 0
+        require(len(sample["rows"])==6+n, "VST · periodo del control")
+        for j in range(1,n+2):
+            prior = sum(levels.values())
+            for k,curve in curves.items():
+                levels[k] *= 1+(curve["issuerPath"]+[.02])[j-1]
+            sales = sum(levels.values())
+            flow = sales*(.25*.76-.03) - .04*(sales-prior)
+            verify(sample["rows"][4+j], dict(year=2031+j, sales=sales, ebit=.25*sales, funds=flow,
+                                             growth=sales/prior-1, **levels), label)
+            pv += flow/(1+rate)**j if j<=n else flow/(rate-.02)/(1+rate)**n
+        for key, value in [("flujos",pv),("mercado",relative*end["ebit"])]:
+            px = (value+bridge)/shares
+            verify(sample["methods"][key], dict(price=px,ev=value,mult=value/end["ebit"],
+                                                cagr=(px/price)**(1/years)-1),label)
+
+
+
 def install(dist):
     require(dist.is_dir() and dist != ROOT and (dist/"data").is_dir(), "VST · destino")
     doc = read(EDITION/"entrega.json")
@@ -140,7 +196,7 @@ def install(dist):
     require(seal["files"] == {f:sha(EDITION/f) for f in ("index.html","calculos.json","entrega.json")},
             "VST · expediente modificado")
     require(links["sheets"]["mime"] == "application/vnd.google-apps.spreadsheet"
-            and links["sheets"]["gid"] == 226671723 and links["pdf"]["bytes"] == 6742703, "VST · destinos")
+            and links["sheets"]["gid"] == 226671723 and links["pdf"]["bytes"] == 6768168, "VST · destinos")
     web = (EDITION/"index.html").read_text()
     check_evidence("VST", web, seal, row, links["pdf"], dist)
     thesis_archive.verify("VST", web, seal)

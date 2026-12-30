@@ -4,6 +4,7 @@ Run the input check before pricing, the calculation check after modelling, and
 the document check during G05 inspection and again on the final Pages files.
 """
 import argparse
+import thesis_method
 from datetime import date
 import hashlib
 import json
@@ -103,6 +104,9 @@ PRIOR_CONTINUITY = {
 }
 
 
+PRIOR_METHOD = {'PLTR': ('research/pltr/2026-12-30-capital/validacion.json', '6420c313a85342cdf7d4eb16d90617f67cfd23eb3d46b94af02caf30471bceb1')}
+
+
 def check(ok, label):
     if not ok:
         raise ValueError(f"{VERSION} · {label}")
@@ -194,6 +198,9 @@ def visible_capital(sector, tables, sections):
     def amount(raw,value):
         return abs(scalar(raw)-value)<=.0050001
     base=sector['exit']['base']
+    chosen=sector.get('methodResult')
+    if chosen:
+        base=dict(base,**chosen['methods'][plan['methodReview']['selected']])
     bridge=central('multiple_valuation')
     check(all(amount(bridge[i],expected) for i,expected in
               [(1,base['basis']),(2,base['multiple']),(3,base['basis']*base['multiple']),
@@ -212,14 +219,20 @@ def visible_capital(sector, tables, sections):
     for key in ('consensus','independent'):
         require_cell('sub-9-1',key,m['estimates'][key]['sales'])
     require_cell('sub-9-4','median',m['analogues']['summary'][2])
-    require_cell('sub-9-5','price',sector['exit']['base']['price'])
+    require_cell('sub-9-5','price',base['price'])
     require_cell('sub-9-6','dcf',series['dcf']['price'])
     require_cell('sub-9-10','weight',100*series['weight'])
     require_cell('sub-12-4','coverage',max(x['end'] for x in m['external'].values()))
-    require_cell('sub-13-2','return',100*sector['continuity']['tests']['central']['settled']['cagr'])
+    require_cell('sub-13-2','return',100*(base['cagr'] if chosen else sector['continuity']['tests']['central']['settled']['cagr']))
 
 
 def inputs(plan, ticker, cutoff, horizon):
+    digest = _capital_inputs(plan, ticker, cutoff, horizon)
+    thesis_method.validate(plan)
+    return digest
+
+
+def _capital_inputs(plan, ticker, cutoff, horizon):
     digest = _sector_inputs(plan, ticker, cutoff, horizon)
     validate_plan(plan)
     validate_capital_evidence(plan)
@@ -514,6 +527,12 @@ def sensitivity(exit_data, target):
 
 
 def calculate(data, ticker, record):
+    sector = _capital_calculation(data, ticker, record)
+    thesis_method.validate_results(sector, record)
+    return sector
+
+
+def _capital_calculation(data, ticker, record):
     sector = _sector_calculation(data, ticker, record)
     validate_plan(sector["plan"])
     validate_capital_evidence(sector["plan"])
@@ -566,7 +585,7 @@ def _sector_calculation(data, ticker, record):
               "ventas del múltiplo y ventas del grupo")
     else:
         words(exit_data, "conversion", "conciliación de la base de salida")
-    sensitivity(exit_data, record["baseTarget"])
+    sensitivity(exit_data, exit_data["base"]["price"] if "methodReview" in plan else record["baseTarget"])
     relative_value(sector, g)
     return sector
 
@@ -626,6 +645,8 @@ def document(sector, article):
     visible_benchmarks(sector, sections)
     if "maturity" in plan:
         visible_capital(sector,tables,sections)
+    if "methodReview" in plan:
+        thesis_method.visible(sector, sections)
     return schema_digest(sector)
 
 
@@ -681,7 +702,13 @@ def edition(root, ticker, receipt, folder, article, record):
         return "histórica · pendiente de revisión sectorial"
     before = PRIOR_CONTINUITY.get(ticker)
     unchanged = before and (root/before[0]).resolve() == receipt.resolve() and digest == before[1]
-    if unchanged:
+    old_rule = PRIOR_METHOD.get(ticker)
+    legacy_method = old_rule and receipt.resolve()==(root/old_rule[0]).resolve() and digest==old_rule[1]
+    if legacy_method:
+        sector = _capital_calculation(read(ledger),ticker,record)
+        previous_review(root,ticker,sector,folder)
+        identity = document(sector, article)
+    elif unchanged:
         sector = _sector_calculation(read(ledger),ticker,record)
         previous_review(root,ticker,sector,folder)
         identity = document(sector, article)
@@ -710,6 +737,15 @@ def edition(root, ticker, receipt, folder, article, record):
               and all(maturity.get(k) == gates[k] for k in ("G02", "G03", "G04", "G05")),
               "dictamen de capital sin controles vigentes")
         words(maturity, "capital maturity external history sheet publication limits", "madurez")
+        if not legacy_method:
+            method = seal.get("method_review",{})
+            check(method.get("version")==thesis_method.VERSION and method.get("status")=="PASS"
+                  and method.get("plan")==trace["plan_sha256"]
+                  and method.get("result")==schema_digest(trace["methodResult"])
+                  and len({gates[k] for k in ("G02","G03","G04","G05")})==4
+                  and all(method.get(k)==gates[k] for k in ("G02","G03","G04","G05")),
+                  "revisión independiente del método ausente o desactualizada")
+            words(method, "sources economics challenge sheet pdf delivery", "revisión de método")
     return "conciliada · " + identity + (" · histórica sin nueva aprobación de continuidad" if unchanged else "")
 
 

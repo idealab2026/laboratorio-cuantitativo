@@ -1,7 +1,7 @@
 import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=5acc306e6d91";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
 import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, debateHistoryTrack, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=e837554b556f";
-import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=bd14ea8717a4";
+import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=1b278819976b";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=05dd49822313";
 import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=83ac1564da9a";
@@ -10,7 +10,7 @@ import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
 import {signalResearchSummary,methodCatalog} from "./paper-methods.mjs";
 import {parseLocalCagr2031} from "./private-theses.mjs";
-import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=d5ad17004297";
+import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=4d5e216e5cf1";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=830c1cd10c4b";
 import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
@@ -247,6 +247,12 @@ function thesisView(){
   url.hash=location.hash==="#cash-94"?"#sub-9-4":location.hash;
   location.replace(url);
   return '<p><a href="./reports/NET/index.html">Abrir la tesis de Cloudflare</a></p>';
+ }
+ if(ticker==="MP"&&state.fullReports.get(ticker)?.version==="MP · 2026-12-30 · 9.4.7"){
+  const url=new URL("./reports/MP/index.html",location.href);
+  url.hash=location.hash==="#cash-94"?"#sub-9-4":location.hash;
+  location.replace(url);
+  return '<p><a href="./reports/MP/index.html">Abrir la tesis de MP Materials</a></p>';
  }
  if(ticker==="VST"&&state.fullReports.get(ticker)?.version==="VST · 2026-12-29 · 9.4.7"){
   const url=new URL("./reports/VST/index.html",location.href);
@@ -3623,7 +3629,7 @@ function methodology(){
   ["Constituir el corpus","Priorizar informes oficiales anuales y trimestrales, comunicaciones de resultados, transcripciones y documentación sectorial. Como referencia, revisar hasta cinco ejercicios y los trimestres recientes cuando estén disponibles."],
   ["Analizar el negocio","Descomponer ingresos por segmentos y geografías, crecimiento orgánico, recurrencia, márgenes, deuda, dilución, ROIC, riesgos y asignación de capital. Contrastar promesas históricas de la dirección con resultados."],
   ["Modelar los motores económicos","Proyectar ingresos, márgenes, impuestos, reinversión, CapEx de mantenimiento, flujo de caja, caja o deuda neta y acciones diluidas para cada uno de los próximos cinco años. Comparar tasas y aumentos en unidades e identificar cómo afectan al beneficio por acción."],
-  ["Valorar con escenarios","Construir escenarios pesimista, central y optimista. Para empresas operativas no financieras, la referencia habitual es FCF normalizado y múltiplo de salida EV/FCF, justificado con historia y comparables. Otros múltiplos y DCF sirven de contraste, no de sustitución automática."],
+  ["Valorar con escenarios","Construir escenarios bajista, central y alcista. Antes de calcular, elegir el método que mejor refleje cómo genera caja el negocio. Contrastar las previsiones externas y explicar las diferencias entre flujos, múltiplos y otros métodos aplicables. La rentabilidad resultante no decide la elección."],
   ["Traducir valor en rentabilidad","Calcular el precio objetivo a cinco años de cada escenario, su CAGR bursátil implícito y el precio de entrada compatible con una rentabilidad anual exigida. El retorno del precio no incluye dividendos ni impuestos."],
   ["Auditar, publicar y actualizar","Verificar aritmética, fechas, moneda, número de acciones y supuestos; someter la tesis a revisión crítica. Tras aprobar las cinco puertas, publicar el informe y revisarlo ante resultados o hechos materiales."]
  ];
@@ -3637,6 +3643,7 @@ function methodology(){
   '<p class="midas-method-status"><strong>G02.02 · Del mercado a las ventas</strong> ¿Cuánto crecería cada negocio si mantuviera su cuota? Separamos el efecto de la demanda, los precios y la cuota que tendría que ganar o perder. Si el mercado accesible es incierto, acotamos las ventas con pedidos, capacidad y tarifas. Probamos qué cambia por la ejecución y qué depende del múltiplo que pagaría un comprador. Toda tesis nueva o revisada debe conciliar los capítulos 3 y 9. Las ediciones anteriores conservan su dictamen original y quedan pendientes de este contraste.</p>'+
   '<p class="midas-method-status"><strong>3.8 y 9.4.6 · Múltiplo futuro del sector</strong> ¿Cuánto podría pagar el mercado por el sector al terminar los cinco años? Comparamos la historia y el nivel actual con tres estimaciones. Después explicamos qué prima o descuento merece la empresa. Mostramos cuánto valdría la acción si la prima fuese cero y si el sector conservase su múltiplo actual, manteniendo el negocio y la financiación constantes.</p>'+
   '<p class="midas-method-status"><strong>Después del horizonte · G02.02/2026-12-29.1</strong> Toda tesis nueva o revisada debe justificar por igual la aceleración, la persistencia y el descenso del crecimiento. Comparamos empresa y sector con la misma regla y duración. Si al recalcular la prima se anula la influencia del sector o del negocio, se bloquea la publicación. El revisor comprueba ambos sentidos, la hoja, la ficha y los documentos.</p>'+
+  '<p class="midas-method-status"><strong>Elección del método · G02.02/2026-12-30.2</strong> Antes de calcular, justificamos qué método representa mejor el negocio y qué evidencia lo invalidaría. Contrastamos las previsiones de analistas con nuestras cifras y comparamos flujos, múltiplos y sensibilidades a la misma fecha. Sin este contraste, la justificación y la revisión independiente se bloquea la publicación.</p>' +
   '<p class="midas-method-status"><strong>Madurez y reinversión · G02.02/2026-12-30.1</strong> Contrastamos la demanda de cada negocio, las estimaciones externas, el cumplimiento de las guías y los múltiplos de empresas comparables. Seguimos el capital y la caja año a año hasta la madurez. Se bloquea la publicación si faltan pruebas, si se duplica un coste o si las hipótesis visibles difieren del cálculo revisado.</p>'+
   '<p class="midas-method-status"><strong>9.4.7 · Simetría del crecimiento</strong> En cada tesis nueva o revisada exigimos la misma evidencia para acelerar, desacelerar o mantener el ritmo. Comparamos qué pasaría si se repitiera la tasa y si se repitiera el incremento en unidades. Antes de valorar, explicamos la causa, magnitud, duración y señal que invalidaría cada cambio. Probamos variaciones en ambos sentidos, también al pasar a la fase estable. Cuando solo se justifican escenarios, presentamos las condiciones y suspendemos el pronóstico puntual.</p>'+
   '<p class="midas-method-status"><strong>Correspondencia bidireccional:</strong> cada epígrafe tiene un paso responsable de crearlo. En cada paso se indican los epígrafes que rellena, completa, alimenta o revisa; en cada epígrafe aparecen los enlaces inversos. La relación define responsabilidades, no acredita que una tesis concreta esté completa.</p>'+
