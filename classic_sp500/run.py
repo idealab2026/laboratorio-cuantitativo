@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "paper_demo"))
 from market_data.consume import canonical as canonical_ohlc
 from strategies import signal
+from classic_sp500 import ichimoku
 from classic_sp500.corporate_actions import (apply_merger, portfolio_nav, required_claim_quotes,
     valuation_metadata, inactive_mark, settle_reviewed_claims)
 
@@ -75,7 +76,9 @@ def validate_state(state, config):
             or state.get("currency") != "USD" or set(state.get("books", {})) != expected
             or not state.get("first_session") or not state.get("last_session")):
         raise ValueError("Foreign classic S&P 500 portfolio ledger")
-    for book in state["books"].values():
+    for name, book in state["books"].items():
+        if ichimoku.before_first_close(name, book, state["last_session"], config["initial_capital"]):
+            continue
         if not book["equity"]:
             raise ValueError("Book lacks observed latest NAV")
         latest = book["equity"][-1]["date"]
@@ -125,6 +128,8 @@ def rank_signals(config, panel, session):
         raise ValueError(f"S&P500 insufficient dated data {len(eligible)}/{len(universe)}")
     orders = {}
     for name, strategy in config["strategies"].items():
+        if name == ichimoku.BOOK:
+            continue  # strict XNYS window and the verified current bar in close_decisions
         mode = strategy["kind"]
         ranked = []
         for count, (ticker, rows) in enumerate(eligible.items(), start=1):
@@ -147,6 +152,17 @@ def rank_signals(config, panel, session):
                     "rule_trace": {"evaluated": sorted(eligible), "hits": hits},
                     "missing": {t: reason for t, reason in coverage.items() if reason != "evaluated"},
                     "ticker_coverage_pct": round(len(eligible) / len(universe) * 100, 3)}
+
+
+def close_decisions(config, frames, day, today):
+    decisions, coverage = rank_signals(config, frames, day)
+    if ichimoku.BOOK in config["strategies"] and day >= ichimoku.FIRST_CLOSE:
+        universe = verify_config(config)
+        needed = math.ceil(len(universe) * config["execution"]["minimum_eligible_coverage"])
+        rows, trace = ichimoku.scan(universe, frames, day, today, needed)
+        decisions[ichimoku.BOOK] = rows
+        coverage[ichimoku.BOOK] = trace
+    return decisions, coverage
 
 
 def frozen_orders(config, name, signal_rows, positions, date):
@@ -701,7 +717,7 @@ def reconcile_invested_gap(config, state, day, previous, symbols):
         # unrelated portfolios from observing their exact historic session.
         # The unpriced portfolio is quarantined, retaining its last real NAV;
         # a later observed price never skips/replaces its missing old session.
-        decisions, coverage = rank_signals(config, frames, session)
+        decisions, coverage = close_decisions(config, frames, session, today)
         unfilled_buys = sorted({ticker for book in result["books"].values()
                                for ticker, order in book["pending"].items()
                                if order["side"] == "buy" and ticker not in today})
@@ -762,6 +778,15 @@ def fetch_live(config, session, previous, symbols, required=()):
     today, _common_diagnostic = canonical_ohlc(
         session, set(symbols) | set(required) | {config["benchmark_ticker"]},
         ROOT / "market_data/snapshots")
+    if ichimoku.BOOK in config.get("strategies", {}) and session >= ichimoku.FIRST_CLOSE:
+        # Keep the nine original historical panels intact. Only IL-057
+        # consumes these separately keyed series from verified ticker changes.
+        aliases = {bar["verified_price_source_symbol"] for ticker, bar in today.items()
+                   if ticker in symbols and "verified_price_source_symbol" in bar}
+        extra = sorted(aliases - set(symbols) - {config["benchmark_ticker"]})
+        if extra:
+            extra_frames = market._download(extra, start, end, allow_missing=True)
+            frames.update({key: extra_frames[key] for key in extra if key in extra_frames})
     return frames, today
 
 
@@ -797,13 +822,14 @@ def run(config_path, state_path):
             from market_data.close_marks import passive_marks
             return passive_marks(ROOT / "market_data/snapshots", session)
 
-        previous_valuations = {name: book["equity"][-1]["date"] for name, book in state["books"].items()}
+        previous_valuations = {name: book["equity"][-1]["date"] for name, book in state["books"].items()
+                               if book["equity"]}
         state, recovered, blocked = recover_passive_books(
             config, state, sessions_after, quotes,
             recorded_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
             reviews=market.read(ROOT / "market_data/corporate_action_reviews.json"))
         passive_progressed = [name for name, book in state["books"].items()
-                              if book["equity"][-1]["date"] > previous_valuations[name]]
+                              if name in previous_valuations and book["equity"][-1]["date"] > previous_valuations[name]]
         validate_state(state, config)
         if day <= state["last_session"]:
             active_recovered, active_blocked = [], {}
@@ -814,7 +840,7 @@ def run(config_path, state_path):
             if day == state["last_session"] and eligible:
                 frames, today = fetch_live(config, day, previous, symbols,
                                            required=required_live_quotes(state))
-                decisions, coverage = rank_signals(config, frames, day)
+                decisions, coverage = close_decisions(config, frames, day, today)
                 _bars, identity = quotes(day)
                 state, active_recovered, active_blocked = recover_one_session_books(
                     config, state, day, previous, today, decisions, coverage,
@@ -851,7 +877,7 @@ def run(config_path, state_path):
     needed = {ticker for book in state["books"].values()
               for ticker in set(book["positions"]) | set(book["pending"])} if state and not gap else set()
     frames, today = fetch_live(config, day, previous, symbols, required=needed)
-    decisions, coverage = rank_signals(config, frames, day)
+    decisions, coverage = close_decisions(config, frames, day, today)
     if gap:
         recovered, missed, expired = recover_flat_gap(
             config, state, day, previous, decisions, coverage)

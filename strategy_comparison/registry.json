@@ -35,7 +35,7 @@
     "midas_lgbm_combined": "MIDAS Python · filtro de los tres LightGBM",
     "genetic_single_asset_2026": "Agente genético · prototipo individual 2026",
     "rsi_itx_70_30": "Experimento histórico · trading",
-    "ichimoku_aapl": "Experimento histórico · trading",
+    "classic_sp500_ichimoku_9_26_52": "IL-057 · Ichimoku diario 9/26/52 · nueva cartera S&P 500 desde el cierre del 30/12/2026, sin importar la prueba de Apple",
     "gap_open_close": "Experimento histórico · trading intradía",
     "turtle_short_20_10": "Experimento histórico · trading en corto",
     "turtle_short_55_20": "Experimento histórico · trading en corto",
@@ -162,13 +162,6 @@
       "kind": "backtest de exposición larga/corta",
       "source": "fuente histórica privada, no publicada",
       "blocker": "El original usa posición -1/0/+1 sobre retornos al cierre; el motor actual es solo largo y no replica cortos/costes."
-    },
-    {
-      "id": "ichimoku_aapl",
-      "label": "Ichimoku original sobre AAPL",
-      "kind": "backtest experimental",
-      "source": "fuente histórica privada, no publicada",
-      "blocker": "La referencia a close(-26) puede mirar al futuro; corregir y marcar una versión nueva antes de ejecutarla."
     },
     {
       "id": "gap_open_close",
@@ -332,6 +325,10 @@
     "benchmark_spy": {
       "id": "classic_sp500_benchmark_spy",
       "label": "S&P 500 v2 · Referencia SPY · inicio clásicos S&P500"
+    },
+    "ichimoku_9_26_52": {
+      "id": "classic_sp500_ichimoku_9_26_52",
+      "label": "Ichimoku diario · S&P 500 (9/26/52)"
     }
   }
 }

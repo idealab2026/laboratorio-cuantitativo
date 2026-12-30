@@ -576,7 +576,7 @@ export function sessionFrequency(id){
   if(id==="IL-R002")return "weekly"; // Debate Alpha: weekly rebalance, daily valuation.
   if(!/^IL-\d{3}$/.test(id))return "other";
   const n=Number(id.slice(3));
-  if((n>=10&&n<=18)||[42,43,44].includes(n))return "daily";
+  if((n>=10&&n<=18)||[42,43,44,57].includes(n))return "daily";
   if((n>=19&&n<=36)||[37,40,41].includes(n))return "weekly";
   return "other"; // Monthly Capital Cycle/Buy The Dip and unclassified cadences.
 }

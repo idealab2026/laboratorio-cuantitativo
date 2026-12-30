@@ -1,4 +1,4 @@
-"""Prospective paper opening and observed stop/target events for IL-010..018.
+"""Prospective paper opening and observed stop/target events for IL-010..018 and IL-057.
 
 Executes only in the existing classic_sp500_state/ledger.json and never uses a
 completed daily OHLC bar to imply an intraday fill. A quote is a paper price
@@ -28,6 +28,7 @@ SLOTS = {
     "IL-016": "turtle_20_10_long",
     "IL-017": "turtle_55_20_long",
     "IL-018": "benchmark_spy",
+    "IL-057": "ichimoku_9_26_52",
 }
 OPEN_WINDOW = timedelta(minutes=30)
 
@@ -327,7 +328,7 @@ def settle_classic(lock, now, market, quotes, *, reader=read, frozen=_source_at,
         if not lane["execution_ready"] or lane["source_session"] != market["previous"]:
             evidence[slot] = {"status": "not_ready", "fills": 0}
             continue
-        if book["equity"][-1]["date"] != market["previous"] or book.get("paused_missing_quotes"):
+        if not book["equity"] or book["equity"][-1]["date"] != market["previous"] or book.get("paused_missing_quotes"):
             evidence[slot] = {"status": "paused_or_stale_book", "fills": 0}
             continue
         outage = book.get("outage_control")

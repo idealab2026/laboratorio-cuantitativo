@@ -145,7 +145,8 @@ test('reconoce la pregunta del usuario y distingue las peticiones de rentabilida
 test('describe exactamente la cohorte vigente y separa GS Quant', async () => {
   const roster=await json('../data/competition-roster.json'),gs=await json('../data/gs-quant-paper.json');
   const answer=competitionAnswer(roster,null,gs);
-  assert.match(answer,/26 estrategias y referencias/);
+  assert.match(answer,/27 estrategias y referencias/);
+  assert.match(answer,/IL-057 Ichimoku diario/);
   assert.match(answer,/IL-010 Equiponderación 503/);
   assert.match(answer,/IL-044 Algoritmo genético/);
   assert.doesNotMatch(answer,/IL-001|IL-028|IL-036|IL-045|IL-R001/);

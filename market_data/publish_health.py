@@ -34,6 +34,10 @@ def summarize(root, session, outcomes, *, now=None):
             books = state.get("books", state.get("strategies"))
             if books is None:
                 books = {name: state}
+            if name == "classic_sp500":
+                from classic_sp500.ichimoku import before_first_close
+                books = {k: b for k, b in books.items() if not before_first_close(
+                    k, b, state.get("last_session"), state.get("initial_capital"))}
             dates = {key: (book.get("equity") or [{}])[-1].get("date", state.get("last_session"))
                      for key, book in books.items()}
             paused = [key for key, book in books.items()

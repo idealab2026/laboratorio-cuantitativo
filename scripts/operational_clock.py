@@ -22,7 +22,8 @@ from forward_open_il039 import digest, market_window, quotes_yahoo, timestamp
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "midas.operational_clock.v1"
 UTC = timezone.utc
-ACTIVE = tuple(f"IL-{n:03d}" for n in (*range(10, 28), *range(37, 45)))
+ACTIVE = tuple(f"IL-{n:03d}" for n in (*range(10, 28), *range(37, 45), 57))
+TACTICAL_CLASSICS = tuple(f"IL-{n:03d}" for n in (*range(11, 18), 57))
 MAX_SECONDS = 180
 LIMIT = 250
 WEEKLY_OPEN_LAG = timedelta(minutes=30)
@@ -143,7 +144,7 @@ def clock_plan(now, market, tracks, commit, *, fx_reference=None, gs_lanes=None,
             "monitor_tickers": (
                 sorted(set(record.get("holdings", []))
                        | ({o["ticker"] for o in orders} if slot in ("IL-042", "IL-044") else set()))
-                if (eligible or exit_only_ready) and (slot in {f"IL-{n:03d}" for n in range(11, 18)}
+                if (eligible or exit_only_ready) and (slot in TACTICAL_CLASSICS
                                  or slot in {f"IL-{n:03d}" for n in range(19, 28)}
                                  or slot in ("IL-037", "IL-040", "IL-042", "IL-044"))
                 and isinstance(record, dict) else []),
@@ -516,7 +517,7 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
     priority = (
         ["IL-038", "IL-039"] +
         [f"IL-{i:03d}" for i in range(19, 28)] +
-        [f"IL-{i:03d}" for i in range(11, 18)] +
+        list(TACTICAL_CLASSICS) +
         ["IL-037", "IL-040", "IL-041", "IL-042", "IL-043", "IL-044"] +
         ["IL-010", "IL-018"]
     )
@@ -533,7 +534,7 @@ def budgeted_quote_targets(lock, prior=None, *, limit=LIMIT, now=None, market=No
         # previous close holdings frozen in the lock. Keep its protection
         # observable after the opening order is settled. Only reconciled
         # native fills under this same lock can establish such holdings.
-        if (slot in {f"IL-{n:03d}" for n in range(11, 18)}
+        if (slot in TACTICAL_CLASSICS
                 and prior and prior.get("session") == lock.get("session")
                 and prior.get("lock_sha256") == lock.get("lock_sha256")):
             lane_prior = settled.get(slot, {})
@@ -785,7 +786,7 @@ def preclose_target(now, market, lock):
         weekly = slot in {f"IL-{i:03d}" for i in range(19, 28)}
         # Tactical classic and original genetic positions need an actual
         # final monitoring quote even on midweek sessions. Passive books do not.
-        tactical = slot in {f"IL-{n:03d}" for n in range(11, 18)} | {"IL-044"}
+        tactical = slot in (*TACTICAL_CLASSICS, "IL-044")
         if (tactical or (weekly or slot == "IL-037") and friday
                 or weekly and lane.get("weekly_recovery_exit_due") is True or slot == "IL-042"
                 or slot == "IL-040" and (friday or lane.get("exit_only_due"))):
@@ -899,7 +900,7 @@ def _apply_evidence(report, evidence, lock, prior, now, market):
         if (slot in GROUPS["weekly"] and result["status"] == "settled_native_paper"
                 and "unfilled_open_quotes" in result and not result["unfilled_open_quotes"]):
             lane.pop("opening_quote_isolation", None)
-        if ((slot in {f"IL-{n:03d}" for n in range(11, 18)}
+        if ((slot in TACTICAL_CLASSICS
                 and result.get("sizing_reference"))
                 or (slot in ({f"IL-{n:03d}" for n in range(19, 28)}
                           | {f"IL-{n:03d}" for n in range(40, 44)})
@@ -917,7 +918,7 @@ def _apply_evidence(report, evidence, lock, prior, now, market):
                 "sizing_reference": result.get("sizing_reference", "frozen_order_budget"),
                 "scope": "paper_forward_open_only",
                 "checked_at_utc": timestamp(now)}
-        if slot in {f"IL-{n:03d}" for n in range(11, 18)}:
+        if slot in TACTICAL_CLASSICS:
             record_opening_quote_diagnostic(
                 lane, (prior or {}).get("slots", {}).get(slot, {}),
                 lock["slots"][slot], result, now, market)

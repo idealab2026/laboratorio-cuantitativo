@@ -99,14 +99,36 @@ test("Independent institutional campaign cannot override the original IL-012 or 
  // Do not display another campaign even temporarily while original data loads.
  assert.equal(economicRecordFor("IL-012",{feed:syntheticFeed}),null);
  const active=Array.from({length:35},(_,i)=>i+10).filter(n=>n<28||n>36).map(n=>"IL-"+String(n).padStart(3,"0"));
+ active.push("IL-057");
  const rows=active.map(id=>({id,record:economicRecordFor(id,{feed,original})}));
  const expected=paperLeaderboard(active.map(id=>({id,record:original.bySlot.get(id)||null})));
  assert.equal(paperLeaderboard(rows).id,expected.id);
  assert.equal(paperLeaderboard(rows).record.return_pct,expected.record.return_pct);
 });
 
+test("IL-057 is admitted with no returns and cannot break the other diaries on day one",()=>{
+ const replica=structuredClone(doc);
+ const row=replica.tracks.find(t=>mapping[t.id]==="IL-057");
+ assert.equal(row.id,"classic_sp500_ichimoku_9_26_52");
+ assert.equal(algorithmTheory(row.id).familyId,"ichimoku");
+ assert.doesNotMatch(algorithmIntroduction("IL-057").join(" "),/Apple|AAPL/);
+ Object.assign(row,{initial_capital:100000,currency:"USD",status:"programada_sin_diario",
+  equity_history:[],first_session:null,last_session:null,last_equity:null,return_pct:null,
+  day_return_pct:null,comparison_eligible:false,comparison_universe_id:null});
+ const waiting=verifyOriginalPaper(replica,mapping);
+ assert.equal(economicRecordFor("IL-057",{original:waiting}).session_count,0);
+ assert.equal(waiting.bySlot.size,48);
+ Object.assign(row,{status:"demo_con_diario",first_session:"2026-12-30",last_session:"2026-12-30",
+  last_equity:100000,equity_history:[{date:"2026-12-30",nav:100000}]});
+ const first=verifyOriginalPaper(replica,mapping);
+ assert.equal(first.bySlot.size,49);
+ assert.equal(first.bySlot.get("IL-057").return_pct,null);
+ assert.equal(paperLeaderboard([{id:"IL-057",record:first.bySlot.get("IL-057")}]),null);
+ row.last_equity=99999;
+ assert.throws(()=>verifyOriginalPaper(replica,mapping));
+});
 test("Original records preserve verified first dates and all sessions, not market calendar estimates",()=>{
- assert.equal(archive.bySlot.size,48);
+ assert.equal(archive.bySlot.size,48+Number(archive.bySlot.has("IL-057")));
  for(const record of archive.bySlot.values()){
   assert.match(record.first_session,/^\d{4}-\d{2}-\d{2}$/);
   assert.equal(record.session_count,record.history.length);
@@ -707,7 +729,7 @@ test("Session history renders preserved journals and subsequent recovery without
   unverified:0,not_scheduled:63,complete:true,journals:[journal],journal_count:1,recovered_count:1,recovered_failures:1,
   details:[{slot:"IL-010",status:"failure",reason:"Missing OHLC",workflows:[{workflow:"classic_sp500.yml",
    run_url:"https://github.com/idealab2026/laboratorio-cuantitativo/actions/runs/123"}]}]};
- const doc={schema:"midas_daily_execution_health_v1",status:"verified_github_actions",slot_count:64,automated_slots:26,
+ const doc={schema:"midas_daily_execution_health_v1",status:"verified_github_actions",slot_count:64,automated_slots:27,
   first_tracked_session:"2026-02-27",oldest_retained_run_session:"2026-11-02",as_of_utc:"2026-11-04T18:00:00Z",days:[current,old]};
  context.api.verifyExecutionHistory(doc);
  const html=context.api.renderDailyExecutionTable(doc,"verified",{entries:[{slot:"IL-010",name:"Equiponderación"}]});
@@ -746,7 +768,7 @@ test("Recovered execution archive shows real outcomes, institutional proof and u
   details:[{slot:"IL-044",status:"failure",reason:null,workflows:[{workflow:"genetic_sp500.yml",status:"failure",run_id:null,run_url:null,
    source_kind:"reviewed_archive",evidence_id:"ARCH-0001",attempts:2,evidence_sha256:"a".repeat(64),evidence_url:proof}]}]};
  const unknown={...structuredClone(day),date:"2026-09-30",data_status:"not_verifiable",details:[],expected:null,success:null,failure:null,unverified:null};
- const doc={schema:"midas_daily_execution_health_v1",status:"verified_github_actions",slot_count:64,automated_slots:26,
+ const doc={schema:"midas_daily_execution_health_v1",status:"verified_github_actions",slot_count:64,automated_slots:27,
   first_tracked_session:"2026-02-27",oldest_retained_run_session:"2026-11-02",as_of_utc:"2026-11-05T00:00:00Z",
   reviewed_archive:{first_session:"2026-10-01",last_session:"2026-10-30"},days:[day,unknown]};
  context.api.verifyExecutionHistory(doc);
@@ -771,19 +793,19 @@ test("Three lifecycle cohorts exhaust the 64 validated slots with no overlap",as
  verifyFullRoster(roster);
  const all=roster.entries.map(e=>({id:e.slot,record:null,group:e.group}));
  const parts=partitionCompetitionRows([...all,...candidates.candidates.map(e=>({id:e.id,candidate:e,group:e.group}))]);
- assert.equal(parts.active.length,26);
+ assert.equal(parts.active.length,27);
  assert.equal(parts.obsolete.length,22);
- assert.equal(parts.development.length,19);
+ assert.equal(parts.development.length,18);
  assert.equal(parts.development.filter(r=>r.candidate).length,3);
  assert.equal(parts.active.length+parts.obsolete.length+parts.development.length,67);
  assert.equal(parts.active[0].id,"IL-010");
- assert.equal(parts.active.at(-1).id,"IL-044");
+ assert.equal(parts.active.at(-1).id,"IL-057");
  assert.equal(parts.obsolete[0].id,"IL-001");
  assert.equal(parts.obsolete.at(-1).id,"IL-048");
  assert.equal(parts.development[0].id,"IL-049");
- assert.equal(parts.development[15].id,"IL-064");
- assert.equal(parts.development[16].id,"IL-R001");
- assert.equal(parts.development[18].id,"IL-R003");
+ assert.equal(parts.development[14].id,"IL-064");
+ assert.equal(parts.development[15].id,"IL-R001");
+ assert.equal(parts.development[17].id,"IL-R003");
  for(let n=28;n<=36;n++)assert.equal(strategyCompetitionPhase("IL-"+String(n).padStart(3,"0")),"obsolete");
  assert.equal(strategyCompetitionPhase("IL-027"),"active");
  assert.equal(strategyCompetitionPhase("IL-037"),"active");
@@ -853,7 +875,7 @@ test("live signals render a pending order separately from a simulated fill",asyn
  const track={label:"Capital Cycle",currency:"USD",session:"2026-11-06",decision_session:"2026-11-05",
   status:"recorded",signals:[pending],executions:[fill]};
  const feed={schema:"midas_execution_signals_v1",published_at_utc:"2026-11-07T00:07:00Z",
-  tracks:Object.fromEntries(Array.from({length:35},(_,i)=>["IL-"+String(i+10).padStart(3,"0"),track]))};
+  tracks:Object.fromEntries([...Array.from({length:35},(_,i)=>["IL-"+String(i+10).padStart(3,"0"),track]),["IL-057",track]])};
  assert.equal(context.signalAPI.verifyLiveSignals(feed),feed);
  const orderHtml=context.signalAPI.renderSignalRows([pending],"USD",false);
  const fillHtml=context.signalAPI.renderSignalRows([fill],"USD",true);
@@ -1640,10 +1662,10 @@ test("Deferred weekly archive is excluded from active signals and terminal witho
  runInNewContext(block+";this.filter=activeSignalsOnly;",ctx);
  const entries=Array.from({length:35},(_,i)=>["IL-"+String(i+10).padStart(3,"0"),{label:"Book"}]);
  const tracks=Object.fromEntries(entries);
- const raw={tracks,opening_plans:{"2026-12-08":{tracks}}};
+ const raw={tracks:{...tracks,"IL-057":{label:"Ichimoku"}},opening_plans:{"2026-12-08":{tracks}}};
  const current=ctx.filter(raw);
- assert.equal(Object.keys(raw.tracks).length,35);
- assert.equal(Object.keys(current.tracks).length,26);
+ assert.equal(Object.keys(raw.tracks).length,36);
+ assert.equal(Object.keys(current.tracks).length,27);
  assert.equal(Object.keys(current.opening_plans["2026-12-08"].tracks).length,26);
  for(let n=28;n<=36;n++){
   const id="IL-"+String(n).padStart(3,"0");

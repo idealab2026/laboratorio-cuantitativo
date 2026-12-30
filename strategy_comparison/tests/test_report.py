@@ -18,6 +18,42 @@ class ReportTests(unittest.TestCase):
         self.config = {"capital": 100000.0, "strategies": {name: {} for name in self.registry["paper_tracks"]}}
         self.now = datetime(2026, 9, 28, tzinfo=timezone.utc)
 
+    def test_ichimoku_uses_only_own_history_from_admission(self):
+        from classic_sp500 import ichimoku, run
+        cfg = json.loads((ROOT.parent / "classic_sp500/config.json").read_text())
+        state = run.initialize(cfg, "2026-12-29", {}, {})
+        state["first_session"] = "2026-10-12"
+        state["books"][ichimoku.BOOK] = run.new_book(100000.)
+        weekly = json.loads((ROOT.parent / "weekly_ml/config.json").read_text())
+        legacy = json.loads((ROOT.parent / "weekly_ml_state/ledger.json").read_text())
+
+        def row():
+            doc = build(self.registry, self.config, now=self.now,
+                        weekly_config=weekly, weekly_state=legacy,
+                        classic_sp500_config=cfg, classic_sp500_state=state)
+            self.assertEqual(len(doc["tracks"]), 64)
+            return next(t for t in doc["tracks"] if t["id"] == "classic_sp500_" + ichimoku.BOOK)
+        waiting = row()
+        self.assertIsNone(waiting["first_session"])
+        self.assertFalse(waiting["comparison_eligible"])
+        self.assertIsNone(waiting["return_pct"])
+        for day, nav in (("2026-12-30", 100000.), ("2026-12-31", 100200.)):
+            state["last_session"] = day
+            state["coverage"].append({"date": day, "eligible": 485, "total": 503,
+                                      ichimoku.BOOK: {"eligible": 489, "total": 503}})
+            for b in state["books"].values():
+                b["nav"] = nav
+                b["equity"].append({"date": day, "nav": nav})
+            r = row()
+            self.assertEqual(r["first_session"], "2026-12-30")
+            self.assertEqual(r["evaluated_universe_symbols"], 489)
+            if day == "2026-12-30":
+                self.assertIsNone(r["return_pct"])
+                self.assertFalse(r["comparison_eligible"])
+            else:
+                self.assertEqual(r["return_pct"], .2)
+                self.assertTrue(r["comparison_eligible"])
+
     def test_activity_uses_singular_for_one_pending_order_or_signal(self):
         order = _activity(None, [{"ticker": "ABC"}], pending_label="compras para próxima apertura")
         signal = _activity(None, [{"ticker": "XYZ"}], pending_label="señales congeladas · liquidación semanal pendiente")
@@ -173,7 +209,7 @@ class ReportTests(unittest.TestCase):
                        tfm_config=tfm_config, tfm_state=tfm)
         self.assertEqual(result["counts"]["tfm_with_diary"], 4)
         self.assertEqual(result["counts"]["paper_with_diary"], 0)
-        self.assertEqual(result["counts"]["historical_pending"], 16)
+        self.assertEqual(result["counts"]["historical_pending"], 15)
         self.assertIn("TimesFM 2.5", markdown(result))
         lstm = next(row for row in result["tracks"] if row["id"] == "tfm_lstm_2023")
         self.assertEqual((lstm["group"], lstm["return_pct"]), ("tfm_demo_adaptado", .25))
