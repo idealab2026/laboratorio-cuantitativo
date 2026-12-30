@@ -109,7 +109,7 @@ def _date(value):
     return date.fromisoformat(value).strftime("%d/%m/%Y")
 
 
-def _scenario_plot(rows, ref):
+def _scenario_plot(rows, ref, currency="USD"):
     """Prices share a zero origin. The line marks the dated reference."""
     scale = 258 / (math.ceil(max([ref]+[r[1] for r in rows])/5)*5)
     x0 = 138
@@ -118,7 +118,7 @@ def _scenario_plot(rows, ref):
               '<g fill="#4a667b" font-size="10.6" font-weight="700" letter-spacing="1">',
               '<text x="0" y="12">ESCENARIO</text>',
               f'<text x="{ref_x:.2f}" y="12" text-anchor="middle">REF. {_num(ref)}</text>',
-              '<text x="519" y="12" text-anchor="end">USD / ACCIÓN</text>',
+              f'<text x="519" y="12" text-anchor="end">{currency} / ACCIÓN</text>',
               '<text x="637" y="12" text-anchor="end">CAGR</text></g>',
               '<rect x="0" y="55" width="640" height="32" fill="#eaf4f2" rx="3"/>']
     colors = {"bear":"#9d573e","base":"#11695f","bull":"#204d72","plan":"#9a722c"}
@@ -196,7 +196,7 @@ def institutional_cover(root, ticker, company, profile, rows, detail):
       </div>
       <div class="mf-view"><strong>{escape(profile["decision"])}</strong><div>{escape(profile["summary"])}</div></div>
       <div class="mf-case"><div class="mf-heading">Escenarios de valoración</div><div class="mf-unit">Salida al {target}</div></div>
-      <div class="mf-plot">{_scenario_plot(rows,ref)}</div>
+      <div class="mf-plot">{_scenario_plot(rows,ref,currency)}</div>
 {detail}
       <div class="mf-index"><strong>En esta tesis</strong>{links}</div>
     </div>"""

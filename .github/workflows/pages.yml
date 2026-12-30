@@ -356,6 +356,7 @@ jobs:
           python3 -B scripts/package_asts.py dist
           python3 -B scripts/package_6268.py dist
           python3 -B scripts/package_mp.py dist
+          python3 -B scripts/package_zeg.py dist
           python3 -B scripts/g05_editorial.py --dist dist
       - uses: actions/upload-artifact@v4
         with:
