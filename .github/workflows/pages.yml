@@ -251,7 +251,8 @@ jobs:
           import {buildOperationLots} from './dist/src/operation-lots.mjs';
           const doc=JSON.parse(readFileSync('dist/data/operations-audit.json','utf8'));
           const stats=verifyOperationsAudit(doc);
-          assert.equal(stats.count,64);
+          assert.equal(stats.count,65);
+          assert.equal(doc.tracks['IL-068'].source_id,'classic_sp500_ichimoku_weekly_9_26_52');
           const genetic=doc.tracks['IL-012'];
           assert.equal(genetic.source_id,'classic_sp500_genetic_frozen');
           const actions=buildSessionActionColumns(genetic);

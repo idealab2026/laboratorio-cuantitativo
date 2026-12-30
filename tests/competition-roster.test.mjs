@@ -34,8 +34,13 @@ test("Institutional full-coverage manifest has exactly 64 independent functional
 test("IL-057 is a daily classic with a dedicated identity and no duplicate research row",()=>{
  const view=currentRoster(doc);
  const group=view.entries.find(x=>x.slot==="IL-011").group;
- assert.equal(filterRoster(view,{group}).length,10);
- assert.deepEqual(filterRoster(view,{group,query:"Ichimoku"}).map(x=>x.slot),["IL-057"]);
+ assert.equal(filterRoster(view,{group}).length,11);
+ assert.deepEqual(filterRoster(view,{group,query:"Ichimoku"}).map(x=>x.slot),["IL-057","IL-068"]);
+ assert.equal(verifyFullRoster(view).count,65);
+ assert.equal(currentRoster(view).entries.length,65);
+ assert.equal(technicalStage("IL-068").id,"weekly_classic");
+ assert.equal(view.entries.at(-1).history.length,0);
+ assert.equal(doc.entries.length,64);
  assert.equal(technicalStage("IL-057").id,"daily_classic");
  assert.equal(view.entries.filter(x=>x.slot==="IL-057").length,1);
 });
@@ -227,13 +232,13 @@ test("Capital Cycle and Buy The Dip are searchable by their canonical names and 
 });
 
 
-test("All 64 institutional rows preserve the exact journal display names",async()=>{
+test("All 65 institutional rows preserve the exact journal display names",async()=>{
  const mapping=JSON.parse(readFileSync(new URL("../data/original-track-map.json",import.meta.url),"utf8"));
  const source=JSON.parse(readFileSync(new URL("../strategy_state/dashboard.json",import.meta.url),"utf8"));
  const {verifyOriginalPaper}=await import("../src/original-paper.mjs");
  const original=verifyOriginalPaper(source,mapping);
- assert.equal(original.labels.size,64);
- assert.equal(original.bySlot.size,48+Number(original.bySlot.has("IL-057"))); // absent diaries must still retain their original names
+ assert.equal(original.labels.size,65);
+ assert.equal(original.bySlot.size,48+Number(original.bySlot.has("IL-057"))+Number(original.bySlot.has("IL-068"))); // absent diaries must still retain their original names
  for(const track of source.tracks){
   assert.equal(original.labels.get(mapping[track.id]),track.label);
  }

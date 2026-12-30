@@ -22,8 +22,8 @@ from forward_open_il039 import digest, market_window, quotes_yahoo, timestamp
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "midas.operational_clock.v1"
 UTC = timezone.utc
-ACTIVE = tuple(f"IL-{n:03d}" for n in (*range(10, 28), *range(37, 45), 57))
-TACTICAL_CLASSICS = tuple(f"IL-{n:03d}" for n in (*range(11, 18), 57))
+ACTIVE = tuple(f"IL-{n:03d}" for n in (*range(10, 28), *range(37, 45), 57, 68))
+TACTICAL_CLASSICS = tuple(f"IL-{n:03d}" for n in (*range(11, 18), 57, 68))
 MAX_SECONDS = 180
 LIMIT = 250
 WEEKLY_OPEN_LAG = timedelta(minutes=30)

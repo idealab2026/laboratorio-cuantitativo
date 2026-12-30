@@ -259,7 +259,7 @@ class OperationsAuditTests(unittest.TestCase):
     def test_live_feed_covers_active_tracks_and_uses_dated_fills(self):
         signal_tracks = {}
         audit = build(signal_tracks)
-        self.assertEqual(set(signal_tracks), {"IL-%03d" % n for n in (*range(10, 45), 57)})
+        self.assertEqual(set(signal_tracks), {"IL-%03d" % n for n in (*range(10, 45), 57, 68)})
         self.assertTrue(signal_tracks["IL-042"]["session"])
         self.assertTrue(signal_tracks["IL-044"]["session"])
         track = signal_tracks["IL-011"]
@@ -269,10 +269,10 @@ class OperationsAuditTests(unittest.TestCase):
                     if row["side"] in ("buy", "sell")]
         self.assertEqual([(r["ticker"], r["action"], r["price"]) for r in track["executions"]], expected)
 
-    def test_manifest_has_all_64_ids_and_no_fabricated_orders(self):
+    def test_manifest_has_all_65_ids_and_no_fabricated_orders(self):
         tracks=self.doc["tracks"]
-        self.assertEqual(len(tracks),64)
-        self.assertEqual(set(tracks),{"IL-%03d"%n for n in range(1,65)})
+        self.assertEqual(len(tracks),65)
+        self.assertEqual(set(tracks),{"IL-%03d"%n for n in (*range(1,65),68)})
         self.assertEqual(self.doc["schema"],"midas_operations_audit_v1")
         for slot,track in tracks.items():
             self.assertIn(track["status"],{"partial_executions_documented",
@@ -568,8 +568,8 @@ class AllStrategyOperationReconciliationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.audit=build()
 
-    def test_all_64_slots_have_consistent_executable_price_coverage(self):
-        self.assertEqual(len(self.audit["tracks"]),64)
+    def test_all_65_slots_have_consistent_executable_price_coverage(self):
+        self.assertEqual(len(self.audit["tracks"]),65)
         count_with_events=0
         unpriced=[]
         for slot,track in self.audit["tracks"].items():
@@ -710,7 +710,7 @@ class AllStrategyOperationReconciliationTests(unittest.TestCase):
     def test_every_classic_filled_trade_has_original_or_fee_backsolved_price(self):
         classic=[t for t in self.audit["tracks"].values()
                  if t.get("source_path")=="classic_sp500_state/ledger.json"]
-        self.assertEqual(len(classic),10)
+        self.assertEqual(len(classic),11)
         for book in classic:
             for session in book["sessions"]:
                 for op in session["actions"]:

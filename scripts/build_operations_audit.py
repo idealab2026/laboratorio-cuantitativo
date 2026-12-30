@@ -559,6 +559,7 @@ CLASSIC_POLICY = {
     "rsi_reversion_14": "Regla RSI 14: selección por reversión a la media y salidas por señal o controles de riesgo.",
     "bollinger_breakout_20": "Regla Bollinger 20: ruptura de bandas, salida por señal o controles de riesgo.",
     "turtle_20_10_long": "Regla Turtle 20/10: ruptura de canal con posible salida por la ventana de mínimos.",
+    "ichimoku_weekly_9_26_52": "Ichimoku semanal 9/26/52. Último cierre XNYS de la semana y protecciones diarias.",
     "ichimoku_9_26_52": "Ichimoku diario 9/26/52. Cruce alcista o ruptura de la nube con confirmación de tendencia y Chikou.",
     "turtle_55_20_long": "Regla Turtle 55/20: ruptura de canal con posible salida por la ventana de mínimos.",
 }
@@ -719,11 +720,21 @@ def pending_signals(book):
     return output
 
 
+ICHIMOKU_KEYS = ("ichimoku_9_26_52", "ichimoku_weekly_9_26_52")
+
+
+def ichimoku_coverage(parent, key):
+    rows = (parent or {}).get("coverage") or []
+    if key == "ichimoku_weekly_9_26_52":
+        return next((row for row in reversed(rows) if key in row), {})
+    return rows[-1] if rows else {}
+
+
 def analysis_trace(book, source, parent, key):
     """Publish a small projection of recorded evaluations, without raw diagnostics."""
     if source == "classic_sp500_state/ledger.json":
-        if key == "ichimoku_9_26_52":
-            latest = (parent.get("coverage") or [{}])[-1]
+        if key in ICHIMOKU_KEYS:
+            latest = ichimoku_coverage(parent, key)
             trace = latest.get(key)
             if not trace:
                 return None
@@ -776,8 +787,8 @@ def analysis_trace(book, source, parent, key):
 def analysis_coverage(book, source, parent, key, decision):
     """Report the engine's documented denominator and stage, separately from playback."""
     if source == "classic_sp500_state/ledger.json" and key != "benchmark_spy":
-        record = ((parent or {}).get("coverage") or [{}])[-1]
-        counts = record.get(key, {}) if key == "ichimoku_9_26_52" else record
+        record = ichimoku_coverage(parent, key)
+        counts = record.get(key, {}) if key in ICHIMOKU_KEYS else record
         day, eligible, total = record.get("date"), counts.get("eligible"), counts.get("total")
         stage = "eligible"
     elif source == "weekly_ml_daily_state/ledger.json" and decision and not key.startswith("benchmark_"):
@@ -1083,7 +1094,7 @@ def live_book(original, book, source, parent, key=None):
     if not isinstance(book, dict):
         return base
     history = book.get("equity") or []
-    if key == "ichimoku_9_26_52" and not history:
+    if key in ICHIMOKU_KEYS and not history:
         return base
     latest = (date(history[-1].get("date")) if history else date(book.get("last_session"))) or latest
     signals = pending_signals(book)
@@ -1123,7 +1134,7 @@ def live_book(original, book, source, parent, key=None):
 def build(signal_tracks=None):
     registry,_=read("data/original-track-map.json")
     dashboard,_=read("strategy_state/dashboard.json")
-    if not isinstance(registry,dict) or len(registry)!=64 or len(dashboard.get("tracks",[]))!=64:
+    if not isinstance(registry,dict) or len(registry)!=65 or len(dashboard.get("tracks",[]))!=65:
         raise ValueError("Incomplete strategy registry")
     prices=price_history()
     tracks={}
@@ -1133,7 +1144,7 @@ def build(signal_tracks=None):
         filename,key=source_for(source_id)
         doc,digest=read(filename) if filename else (None,None)
         book=source_book(doc,filename,key) if filename else None
-        if signal_tracks is not None and (10 <= int(slot[3:]) <= 44 or slot == "IL-057"):
+        if signal_tracks is not None and (10 <= int(slot[3:]) <= 44 or slot in ("IL-057", "IL-068")):
             signal_tracks[slot] = live_book(original, *signal_book(source_id, book, filename, doc), key=key)
         journal_days=[x["date"] for x in original.get("equity_history",[]) if date(x.get("date"))]
         if not isinstance(book,dict):
@@ -1328,7 +1339,7 @@ def main():
     signal_tracks = {} if args.signals_output else None
     doc=build(signal_tracks)
     if args.signals_output:
-        assert len(signal_tracks) == 36 and "IL-057" in signal_tracks
+        assert len(signal_tracks) == 37 and {"IL-057", "IL-068"} <= signal_tracks.keys()
         args.signals_output.parent.mkdir(parents=True, exist_ok=True)
         now = datetime.now(timezone.utc)
         extra = {}
@@ -1339,7 +1350,7 @@ def main():
             "schema": "midas_execution_signals_v1", "tracks": signal_tracks,
             "published_at_utc": now.isoformat(), **extra,
         }, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf8")
-    assert len(doc["tracks"])==64
+    assert len(doc["tracks"])==65
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(doc,ensure_ascii=False,separators=(",",":"),sort_keys=True)+"\n",encoding="utf8")
     print("Auditable paper tracks:",len(doc["tracks"]),

@@ -1,4 +1,5 @@
-import {algorithmTheory} from '../src/algorithm-detail.mjs?v=81fce5f6db30';
+import {algorithmTheory} from '../src/algorithm-detail.mjs?v=106e66e44b0d';
+import {currentRoster} from '../src/competition-roster.mjs?v=31bb32c7c9a6';
 import {loadRoster} from '../src/central-roster.mjs';
 // Public sources only. Retrieval and exact numeric summaries are independent of generation.
 // Only the separately reviewed public snapshot is allowed when both sources fail.
@@ -30,6 +31,7 @@ function tokens(text) {
 export function buildCorpus(roster, theses, reports=null, mapping=null) {
   if (roster?.schema !== 'idea_lab_strategy_coverage_v1' || !Array.isArray(roster.entries) ||
       theses?.schema !== 'midas_public_theses_v1' || !Array.isArray(theses.records)) throw Error('Fuentes públicas incompatibles.');
+  if(roster.data_class==='institutional_registry_without_market_results')roster=currentRoster(roster);
   const documents = [{
     title: 'Qué es MIDAS', href: 'https://idealab2026.github.io/laboratorio-cuantitativo/',
     text: 'MIDAS es un proyecto de investigación de IDEA LAB. Estudia estrategias de inversión automatizada con operaciones simuladas y capital virtual y también el análisis fundamental de empresas cotizadas. Los escenarios y resultados deben interpretarse según su fuente y fecha; no constituyen asesoramiento de inversión.'

@@ -16,7 +16,7 @@ if str(ROOT) not in sys.path:
 
 # These engines consume a pending order on the next XNYS session, even
 # when its ledger only stores signal_date. Archived weekly engines are excluded.
-NEXT_OPEN = {*range(10, 28), 40, 41, 42, 43, 57}
+NEXT_OPEN = {*range(10, 28), 40, 41, 42, 43, 57, 68}
 LEGACY = set(range(28, 37))
 
 
@@ -25,7 +25,7 @@ def git(*args):
 
 
 def plan_track(slot, book, target, previous):
-    if not isinstance(book, dict) or (slot == "IL-057" and not book.get("equity")):
+    if not isinstance(book, dict) or (slot in ("IL-057", "IL-068") and not book.get("equity")):
         return {"status": "unavailable", "session": None, "orders": [], "holdings": [], "undated": 0}
     history = book.get("equity") or []
     last = date(history[-1].get("date")) if history else date(book.get("last_session"))
@@ -129,7 +129,7 @@ def plan_track(slot, book, target, previous):
         return {"status":"recorded" if valid else "stale",
                 "session":source_day, "orders":orders,
                 "holdings":holdings, "undated":0}
-    if code in (10, 12, 13, 15, 17, 57):
+    if code in (10, 12, 13, 15, 17, 57, 68):
         # A current NAV alone does not make either classical book executable.
         # Mirror its existing settlement gate before advertising readiness.
         from classic_forward_settlement import classic_claims_allow_forward
@@ -145,6 +145,11 @@ def plan_track(slot, book, target, previous):
             return {"status": "paused" if last == previous else "stale",
                     "session": last, "orders": [], "holdings": holdings,
                     "undated": 0}
+    if slot == "IL-068" and book.get("pending"):
+        from classic_sp500.ichimoku import weekly_window
+        if book.get("last_signal_session") != previous or not weekly_window(previous):
+            return {"status": "stale", "session": last, "orders": [],
+                    "holdings": sorted(book.get("positions") or {}), "undated": 0}
     rows = pending_signals(book)
     orders, holdings, undated = [], [], 0
     for row in rows:
@@ -220,7 +225,7 @@ def plan_at(commit, target, previous, *, display_week_close=None, blocked=None):
     for original in dashboard["tracks"]:
         source_id = original["id"]
         slot = registry.get(source_id)
-        if not slot or not (10 <= int(slot[3:]) <= 44 or slot == "IL-057"):
+        if not slot or not (10 <= int(slot[3:]) <= 44 or slot in ("IL-057", "IL-068")):
             continue
         # Historical exports stay strict. Only the live clock can quarantine a
         # single broken data source, preserving the original Git snapshot.
