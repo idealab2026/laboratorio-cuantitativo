@@ -1,0 +1,220 @@
+{
+  "version": "VST · 2026-12-29 · 9.4.7",
+  "scope": "Publicación autorizada en MIDAS. Seguimiento condicionado con reservas. El caso extraordinario solo sirve como prueba de estrés. Acceso restringido al PDF y la hoja.",
+  "web": "80273e14c8379374a81548efa57d5282fc00f7b4cc9e3460a44c1c01dff071fc",
+  "pdf": "457f93e41be82eba58cd35676e4d5e63fc896591df0d36b538b0feb19cd8b84c",
+  "files": {
+    "index.html": "80273e14c8379374a81548efa57d5282fc00f7b4cc9e3460a44c1c01dff071fc",
+    "entrega.json": "d0a0c527b044f632038a3e45dc2c8be52a77db6b67326a2382630c7d53c5e7d1",
+    "calculos.json": "247f7b71fffdc8d1be2430e9f9336f773198b9d18f62b920816d83bc6c798588"
+  },
+  "previous_record": "9bf7a0cf3616f1fc80d2de6a5e898d477b2c84fe293e9d6ad24b5129b7751221",
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "18bf5fea7f16729b2c8bf594f63671bbcf59ae78ff43378130b608da62dfbe60",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "337a76d2e5153bd0a758b1d02a66423b5e5c87c314cb084da77588b9dda91ce6",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "21891827c0a96a2033bc7a173f4ea2aa073aecbbf7635d404110220cacf90561",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "3d032b6f580d8142805fd4e1a70ceee215fb5494e97cecde1d07c002a6f88f32",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "VST",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "a9b49f6e85b5442f69c666c5cdac475f3cb6ee70dacf9e347ae89444a3c11423",
+    "web": "80273e14c8379374a81548efa57d5282fc00f7b4cc9e3460a44c1c01dff071fc",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "0158f56abc5b8fc5ad4c73021991e7e16f7d7379fc28ec30fbf09be98af70096",
+    "pdf": "457f93e41be82eba58cd35676e4d5e63fc896591df0d36b538b0feb19cd8b84c",
+    "pages": 114,
+    "anchors": {
+      "6.6": 44,
+      "9.1": 57,
+      "9.5": 82,
+      "9.10.1": 91,
+      "11.4": 103
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 114,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 101,
+        "supplement": 0,
+        "documents": 101,
+        "groups": 5,
+        "digest": "41e829977e011de3275a2ea91fd402d01169fdaeb0124d3de51c74bb94ab5e1a"
+      },
+      "print": {
+        "first_page": 112,
+        "last_page": 114,
+        "destinations": 101
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 5,
+      "chart:business_sankey_detail": 7,
+      "chart:revenue_mix": 9,
+      "chart:business_canvas": 10,
+      "chart:pestel": 13,
+      "chart:porter": 16,
+      "chart:competitive_position": 18,
+      "chart:moat_map": 21,
+      "chart:vrio": 22,
+      "chart:income_sankey": 24,
+      "chart:income_sankey_annual": 26,
+      "chart:income_sankey_nature": 27,
+      "chart:income_sankey_nonop": 28,
+      "chart:revenue_growth": 29,
+      "chart:margin_history": 30,
+      "chart:margin_bridge": 31,
+      "chart:profit_margins": 32,
+      "chart:cash_conversion": 33,
+      "chart:leverage": 35,
+      "chart:roic_reinvestment": 37,
+      "chart:dilution": 39,
+      "chart:per_share": 39,
+      "chart:guidance_actual": 46,
+      "chart:capital_allocation": 49,
+      "chart:swot": 51,
+      "chart:came": 52,
+      "chart:operating_kpis": 56,
+      "chart:direction_path": 60,
+      "chart:scenario_fundamentals": 65,
+      "chart:scenario_margin": 65,
+      "chart:scenario_fcff": 66,
+      "chart:sales_price_indexed": 69,
+      "chart:operating_scale": 69,
+      "chart:sales_multiple_overlay": 70,
+      "chart:operating_market": 71,
+      "chart:sales_cash_ltm": 72,
+      "chart:operating_conversion": 73,
+      "chart:cash_multiple_ltm": 73,
+      "chart:cash_price_divergence": 74,
+      "chart:historical_multiples": 76,
+      "chart:scenario_targets": 88,
+      "chart:scenario_total_return": 89,
+      "chart:scenario_paths": 89,
+      "chart:entry_price": 90,
+      "chart:reinvestment_sensitivity": 94,
+      "chart:valuation_sensitivity": 95,
+      "chart:relative_total_return": 97,
+      "chart:rolling_alpha_beta": 97
+    },
+    "pdf_inventory": "81e62feab86bcadd282f729c1a15bba99f2b40431ce8ec6596e3b48101db60d8",
+    "independent_review": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
+    "receipt": "83a670026bf0198e6626505a5bf36bd465d6d1b7240cd149182baf888af21015",
+    "record": "17642637265a7a07ce44e41a6101f83af118a1a86a155730508ad4cfbf21992b"
+  },
+  "extraction": {
+    "web": "80273e14c8379374a81548efa57d5282fc00f7b4cc9e3460a44c1c01dff071fc",
+    "pdf": "457f93e41be82eba58cd35676e4d5e63fc896591df0d36b538b0feb19cd8b84c",
+    "pages": 114,
+    "pdf_inventory": "81e62feab86bcadd282f729c1a15bba99f2b40431ce8ec6596e3b48101db60d8",
+    "sha256": "83a670026bf0198e6626505a5bf36bd465d6d1b7240cd149182baf888af21015"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
+    "index": "41e829977e011de3275a2ea91fd402d01169fdaeb0124d3de51c74bb94ab5e1a",
+    "web": "80273e14c8379374a81548efa57d5282fc00f7b4cc9e3460a44c1c01dff071fc",
+    "pdf": "457f93e41be82eba58cd35676e4d5e63fc896591df0d36b538b0feb19cd8b84c",
+    "evidence": {
+      "hims": "5304f2b432b0ab42e7a1743c28423c2303dfd9ee5a2f4528724779b141a860c9",
+      "desktop": "35a5556fe038806de5d2854763af4abb773f2486c50a7e9fec84372543978d54",
+      "mobile": "065df9349f638fcfd3c45cf8ca31dde2d3b084cff47ab0057117629cbddd9bd7",
+      "search": "f90eec78c6ff289a7a5ee6f46a189efa36e230a0d7d54c48674a704b65d40f3b",
+      "index": "d004e2b5671fd115fe64f29b437b18e92d37337eaff21156af06cd8d4a2a3f07",
+      "print": "2ce00422b1188003a3f008e5a8e5375c2e32067b101ce912c0efdee3f6f24e19",
+      "permissions": "8025fbe900181d18c3695fbb4a21fef28074ead577cd6622a226bd49f9e2cc19"
+    }
+  },
+  "sector_review": {
+    "status": "PASS",
+    "sector": "0158f56abc5b8fc5ad4c73021991e7e16f7d7379fc28ec30fbf09be98af70096",
+    "G02": "337a76d2e5153bd0a758b1d02a66423b5e5c87c314cb084da77588b9dda91ce6",
+    "G03": "21891827c0a96a2033bc7a173f4ea2aa073aecbbf7635d404110220cacf90561",
+    "G04": "3d032b6f580d8142805fd4e1a70ceee215fb5494e97cecde1d07c002a6f88f32",
+    "G05": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
+    "challenge": "Se contrastaron por separado el volumen y la tarifa del negocio minorista, las ventas mayoristas y la disponibilidad de caja después de invertir. Se sometieron a prueba el coste de renovar deuda y las recompras.",
+    "evidence": "La revisión reconstruyó 16 ventanas de comparables, las 20 anualidades y el efecto de las dos referencias de mercado sobre la transición. A cierre de 2031 el caso central da 278,55 USD por múltiplos y 138,83 USD por flujos.",
+    "limits": "Solo dos pares. El margen combinado, las garantías, Pulaski y la financiación tras Cogentrix siguen abiertos. El caso extraordinario carece de peso en la decisión. Se mantiene suspendida la previsión autónoma.",
+    "continuity": {
+      "status": "PASS",
+      "decision": "e96d5dba27e5cb39d3a54815454e3ab532f7351032003c7e009cbf1565eee9cc",
+      "G02": "337a76d2e5153bd0a758b1d02a66423b5e5c87c314cb084da77588b9dda91ce6",
+      "G03": "21891827c0a96a2033bc7a173f4ea2aa073aecbbf7635d404110220cacf90561",
+      "G04": "3d032b6f580d8142805fd4e1a70ceee215fb5494e97cecde1d07c002a6f88f32",
+      "G05": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
+      "version": "G02.02/2026-12-29.1",
+      "tests": "e6388ab00c87d3a3ad4f8959373ad5753f375f0ccb536351cba1d59e784d8739",
+      "counter": "A igual ancla histórica, reducir la transición a cero o dos años y ampliarla a ocho da 273,10, 275,40 y 281,32 USD por acción. La referencia contemporánea mueve estos resultados entre 0,57 y 0,59 USD.",
+      "symmetry": "G04 separó cambios de un punto sobre el mercado, el emisor y ambos simultáneamente. También contrastó sostener la tasa o el incremento de las ventas mayoristas frente a la desaceleración.",
+      "transmission": "Volumen, tarifa y actividad mayorista cambian ingresos, inversión, caja, deuda, acciones y el múltiplo relativo de salida. Se confrontan el EV por EBIT y el descuento explícito de los flujos.",
+      "sheet": "Los 20 ejercicios proyectados de los cuatro casos se cotejaron con la hoja nativa. G04 y G05 documentan las perturbaciones, la pérdida de elegibilidad y el retorno a los valores de partida.",
+      "limits": "El historial no resuelve el ritmo futuro. Los dos comparables y los cambios de perímetro limitan la inferencia. Las hipótesis de persistencia y margen quedan condicionadas."
+    },
+    "maturity": {
+      "status": "PASS",
+      "decision": "e96d5dba27e5cb39d3a54815454e3ab532f7351032003c7e009cbf1565eee9cc",
+      "G02": "337a76d2e5153bd0a758b1d02a66423b5e5c87c314cb084da77588b9dda91ce6",
+      "G03": "21891827c0a96a2033bc7a173f4ea2aa073aecbbf7635d404110220cacf90561",
+      "G04": "3d032b6f580d8142805fd4e1a70ceee215fb5494e97cecde1d07c002a6f88f32",
+      "G05": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
+      "version": "G02.02/2026-12-30.1",
+      "tests": "493f073e384b48a5dbf372ba30a87ce0b464d7d60ad7fd7371d11127b51dd52d",
+      "capital": "Se distinguen mantenimiento, expansión y circulante. Restringir el rendimiento del capital nuevo al 9,6 % cambia el valor central por flujos a 133,23 USD, frente a 116,99 USD al 6 %.",
+      "maturity": "Los primeros ejercicios estables son 2038, 2040, 2042 y 2042 por orden de escenario. El crecimiento terminal del 2 % se aplica tras la transición y se comprueba que el coste sea superior.",
+      "external": "Las estimaciones de EIA y PJM se tratan como contexto. Las entregas, los contratos, la integración de Cogentrix y la disponibilidad efectiva condicionan la parte atribuible a Vistra.",
+      "history": "G02 revisó 16 ventanas y 13 observaciones admisibles. G04 comparó las reglas de venta plana, incremento o tasa en seis orígenes anuales. La muestra no permite deducir una regla ganadora.",
+      "sheet": "G04 revisó 1.401 fórmulas en la copia de 14 pestañas. G05 verificó perturbaciones y límites. Antes de publicar se releyeron las cuatro filas de valoración y su correspondencia con los cálculos.",
+      "publication": "Se identifican los ejercicios estables en el informe y la contraprueba de reinversión. La ficha y el lector distinguen el umbral de entrada del 15 % del valor de salida por flujos de 2031.",
+      "limits": "El bajista carece de cobertura para el accionista por flujos. El calendario de vencimientos es parcial. El coste de capital, el retorno incremental y el margen estable son supuestos."
+    }
+  },
+  "growth_sha256": "e99f0ae4507b8283800dea62541f242d1e07c96ce273481478c1d0d86cf46e4e",
+  "private_review": "3c2b6be3ba30dfdc01a8d1981dcc8c831303e15aa5c8b55f59c39df28be24966",
+  "privacy_review": "8025fbe900181d18c3695fbb4a21fef28074ead577cd6622a226bd49f9e2cc19",
+  "method_review": {
+    "version": "G02.02/2026-12-30.2",
+    "status": "PASS",
+    "plan": "e96d5dba27e5cb39d3a54815454e3ab532f7351032003c7e009cbf1565eee9cc",
+    "result": "1ff3e52118f9fa92d5b14ef09d2cbeea84804140f5da56598d14d94d6919ce8a",
+    "G02": "337a76d2e5153bd0a758b1d02a66423b5e5c87c314cb084da77588b9dda91ce6",
+    "G03": "21891827c0a96a2033bc7a173f4ea2aa073aecbbf7635d404110220cacf90561",
+    "G04": "3d032b6f580d8142805fd4e1a70ceee215fb5494e97cecde1d07c002a6f88f32",
+    "G05": "a49dca71d82bcf09b667085b2aeaa564fc5f7521276faa2f0fa6e068fc2e82ec",
+    "sources": "FinKut aporta ventas y BPA de 2027 con doce y diez estimaciones. El equipo de Penmark aporta un análisis separado. Se documenta el neteo mayorista y se separa su objetivo a doce meses del valor descontado al 24 de diciembre.",
+    "economics": "La elección de EV sobre EBIT para la hipótesis de cotización parte de la escasez local de flota conectada. La prueba por caja ofrece una medida económica independiente del precio que podrían pagar los inversores.",
+    "challenge": "La revisión reconoce los resultados anteriores. Se replicó el cambio aislado de método, el cambio de EBITDA y caja del caso externo, las dos transiciones, el descuento y los derechos. La divergencia limita la confianza en el precio.",
+    "sheet": "Se verificó en la hoja nativa el efecto de los centros externos de EBITDA y caja, el descuento aislado y la restauración de los cuatro casos en la pestaña de valoración.",
+    "pdf": "Se identifican los dos métodos a la misma fecha, la elección y su invalidación, las ocho observaciones y el caso externo. El cálculo del precio y la conclusión distinguen la cotización condicionada de los flujos.",
+    "delivery": "La ficha, el lector y la exportación utilizan la misma hipótesis condicionada. La previsión autónoma queda suspendida y el extremo se reserva para pruebas de estrés."
+  }
+}
