@@ -34,7 +34,7 @@ UTC = dt.timezone.utc
 # Only workflows with a genuine scheduled paper engine and a documented slot
 # mapping are counted; synthetic demonstrations and unported strategies are not.
 WORKFLOWS = {
-    "classic_sp500.yml": list(range(10, 19)),
+    "classic_sp500.yml": [*range(10, 19), 57],
     "weekly_ml_daily.yml": list(range(19, 28)),
     "weekly_ml.yml": list(range(19, 28)),  # Additional weekly signal when due.
     "tfg_ahp.yml": [37],
@@ -58,9 +58,11 @@ CLASSIC_BOOKS = {
     16: "turtle_20_10_long",
     17: "turtle_55_20_long",
     18: "benchmark_spy",
+    57: "ichimoku_9_26_52",
 }
 # Daily AHP was introduced 9 Nov at 23:56 UTC; its first scheduled
 # accounting job ran 10 Nov UTC for the 9 Nov XNYS session.
+SLOT_FIRST_SESSION = {57: dt.date(2026, 12, 30)}
 WORKFLOW_FIRST_SESSION = {"tfg_ahp_forward_daily.yml": dt.date(2026, 11, 9)}
 GITHUB_API = "https://api.github.com/repos/" + REPO + "/actions/runs"
 PUBLISHED_HISTORY = "https://idealab2026.github.io/laboratorio-cuantitativo/data/execution-history.json"
@@ -68,6 +70,11 @@ PUBLISHED_HISTORY = "https://idealab2026.github.io/laboratorio-cuantitativo/data
 
 def slot(number):
     return f"IL-{number:03d}"
+
+
+def workflow_slots(name, day):
+    return [slot(number) for number in WORKFLOWS.get(name, [])
+            if day >= SLOT_FIRST_SESSION.get(number, dt.date.min)]
 
 
 def cron_values(expression, upper):
@@ -148,7 +155,7 @@ def live_session_plan(now, schedules):
     calendar = calendars.get_calendar("XNYS").schedule(start_date=start, end_date=end)
     source = "market_data_xnys.yml"
     # Additional independently identified flows are shown without inventing IL
-    # slots or changing the historical denominator of 26 original books.
+    # slots or changing the denominator before each slot was admitted.
     schedule_map = {**schedules, **workflow_schedule(workflows=(
         source, "gs_quant_paper.yml", "multi_agent_paper.yml"))}
     days = {}
@@ -160,7 +167,7 @@ def live_session_plan(now, schedules):
             if due:
                 lanes.append({
                     "workflow": name,
-                    "slots": [slot(number) for number in WORKFLOWS.get(name, [])],
+                    "slots": workflow_slots(name, day),
                     "due": [time.isoformat() for time in due],
                     "accounting_step": LIVE_EXTRA_ACCOUNTING_STEPS.get(name, COMMON_ACCOUNTING_STEPS.get(name)),
                 })
@@ -449,7 +456,7 @@ def reviewed_archive(root=ROOT):
         if (set(record) != allowed or key in seen or
             not doc["period_start"] <= record["date"] <= doc["period_end"] or
             record["workflow"] not in WORKFLOWS or
-            record["slots"] != [slot(i) for i in WORKFLOWS[record["workflow"]]] or
+            record["slots"] != workflow_slots(record["workflow"], dt.date.fromisoformat(record["date"])) or
             record["outcome"] not in ("success","failure","unverified") or
             not re.fullmatch(r"ARCH-\d{4}",record["evidence_id"]) or
             any(type(record[k]) is not int or record[k]<0 for k in
@@ -522,7 +529,7 @@ def build(now, runs, schedules, quarantines=None, journals=None, *, actions_avai
     journals = journals or {}
     first_day = min([START] + [dt.date.fromisoformat(d) for d in journals if d <= now.date().isoformat()])
     unique_slots = sorted({slot(x) for v in WORKFLOWS.values() for x in v})
-    if len(unique_slots) >= 64 or len(unique_slots) != 26:
+    if len(unique_slots) != 27:
         raise ValueError("Unexpected scheduled-algorithm inventory")
 
     indexed = {}
@@ -563,6 +570,8 @@ def build(now, runs, schedules, quarantines=None, journals=None, *, actions_avai
                 continue
             records = []
             for sid in unique_slots:
+                if day < SLOT_FIRST_SESSION.get(int(sid[-3:]), dt.date.min):
+                    continue
                 workflow_details = []
                 for workflow, attached in WORKFLOWS.items():
                     if int(sid[-3:]) not in attached:
@@ -640,7 +649,7 @@ def verify(document):
         return
     if document.get("status") != "verified_github_actions":
         raise ValueError("Unexpected data status")
-    if document.get("slot_count") != 64 or document.get("automated_slots") != 26:
+    if document.get("slot_count") != 64 or document.get("automated_slots") != 27:
         raise ValueError("Algorithm count mismatch")
     days = document.get("days", [])
     if not isinstance(days, list) or len(days) > HISTORY_DAYS:
@@ -683,7 +692,7 @@ def verify(document):
                         not re.fullmatch(r"ARCH-\d{4}", w.get("evidence_id", "")) or
                         type(w.get("attempts")) is not int or w["attempts"] < 1 or
                         w.get("workflow") not in WORKFLOWS or
-                        detail["slot"] not in [slot(n) for n in WORKFLOWS[w["workflow"]]] or
+                        detail["slot"] not in workflow_slots(w["workflow"], date) or
                         not re.fullmatch(r"[a-f0-9]{64}", w.get("evidence_sha256", "")) or
                         not re.fullmatch(r"https://github.com/idealab2026/laboratorio-cuantitativo/blob/(?:main|[a-f0-9]{40})/data/execution-history-archive\.json",w.get("evidence_url", ""))):
                         raise ValueError("Unreviewed archived evidence or identifying original link")
@@ -708,7 +717,7 @@ def verify(document):
         for item in details:
             if item["status"] not in ("success", "failure", "not_run", "pending", "unverified"):
                 raise ValueError("Invalid workflow status")
-            if item["slot"] not in {slot(x) for v in WORKFLOWS.values() for x in v}:
+            if item["slot"] not in {sid for name in WORKFLOWS for sid in workflow_slots(name, date)}:
                 raise ValueError("Unmapped algorithm")
             if not item["workflows"]:
                 raise ValueError("Algorithm lacks scheduled workflow evidence")
@@ -719,6 +728,12 @@ def read_published_history(now, opener=urllib.request.urlopen):
     try:
         with opener(PUBLISHED_HISTORY, timeout=8) as response:
             previous = json.load(response)
+        # A previous build can still contain the exact 26-slot pre-IL-057
+        # transport. Retain its dated observations only before admission.
+        if previous.get("automated_slots") == 26:
+            boundary = SLOT_FIRST_SESSION[57].isoformat()
+            previous = {**previous, "automated_slots": 27,
+                        "days": [row for row in previous["days"] if row["date"] < boundary]}
         verify(previous)
         if (previous["status"] == "verified_github_actions" and previous["repository"] == REPO
             and dt.datetime.fromisoformat(previous["as_of_utc"].replace("Z", "+00:00")) <= now):

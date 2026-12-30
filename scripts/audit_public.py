@@ -121,6 +121,7 @@ REPOSITORY |= {"scripts/sentinel_port_pilot.py", "scripts/test_sentinel_port_pil
 REPOSITORY |= {"scripts/preopen_clock_backup.py", "scripts/test_preopen_clock_backup.py",
                ".github/workflows/preopen-clock-backup.yml"}
 # Reviewed cash-merger reconciliation and its tests are repository-only.
+REPOSITORY |= {"classic_sp500/ichimoku.py", "classic_sp500/tests/test_ichimoku.py"}
 REPOSITORY |= {"classic_sp500/cash_merger_recovery.py",
                "classic_sp500/tests/test_cash_merger_recovery.py"}
 # Exact thesis-standard review files, repository-only. The privacy scan still

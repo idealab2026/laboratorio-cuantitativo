@@ -259,7 +259,7 @@ class OperationsAuditTests(unittest.TestCase):
     def test_live_feed_covers_active_tracks_and_uses_dated_fills(self):
         signal_tracks = {}
         audit = build(signal_tracks)
-        self.assertEqual(set(signal_tracks), {"IL-%03d" % n for n in range(10, 45)})
+        self.assertEqual(set(signal_tracks), {"IL-%03d" % n for n in (*range(10, 45), 57)})
         self.assertTrue(signal_tracks["IL-042"]["session"])
         self.assertTrue(signal_tracks["IL-044"]["session"])
         track = signal_tracks["IL-011"]
@@ -710,7 +710,7 @@ class AllStrategyOperationReconciliationTests(unittest.TestCase):
     def test_every_classic_filled_trade_has_original_or_fee_backsolved_price(self):
         classic=[t for t in self.audit["tracks"].values()
                  if t.get("source_path")=="classic_sp500_state/ledger.json"]
-        self.assertEqual(len(classic),9)
+        self.assertEqual(len(classic),10)
         for book in classic:
             for session in book["sessions"]:
                 for op in session["actions"]:

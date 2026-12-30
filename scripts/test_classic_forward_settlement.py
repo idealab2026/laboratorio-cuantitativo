@@ -1,4 +1,4 @@
-"""Classic forward evidence: 9 native books, open arithmetic, stops, no replay."""
+"""Classic forward evidence: 10 native books, open arithmetic, stops, no replay."""
 from __future__ import annotations
 import copy
 import json
@@ -122,7 +122,7 @@ class NativeClassicClockTests(unittest.TestCase):
         self.assertEqual(changes, {})
         self.assertEqual(repeated["slots"]["IL-011"]["fills"], report["slots"]["IL-011"]["fills"])
 
-    def test_all_nine_native_buy_books_and_idempotence(self):
+    def test_all_ten_native_buy_books_and_idempotence(self):
         updated, results = self.run_clock()
         self.assertEqual(set(updated), {LEDGER})
         self.assertEqual(set(results), set(SLOTS))

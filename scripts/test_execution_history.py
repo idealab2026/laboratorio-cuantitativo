@@ -30,9 +30,10 @@ class ExecutionHistoryTests(unittest.TestCase):
         self.schedules = h.workflow_schedule()
         self.now = dt.datetime(2026, 11, 5, 10, 0, tzinfo=U)
 
-    def test_explicit_26_tracked_slots_and_original_64_inventory(self):
+    def test_explicit_27_tracked_slots_and_original_64_inventory(self):
         actual = {h.slot(x) for slots in h.WORKFLOWS.values() for x in slots}
-        self.assertEqual(len(actual), 26)
+        self.assertEqual(len(actual), 27)
+        self.assertIn("IL-057", actual)
         self.assertNotIn("IL-001", actual)
         self.assertNotIn("IL-064", actual)
         self.assertIn("IL-039", actual)
@@ -149,6 +150,15 @@ class ExecutionHistoryTests(unittest.TestCase):
             self.assertTrue(lanes[name]["due"])
             self.assertTrue(lanes[name]["accounting_step"])
         self.assertEqual(len({s for lane in lanes.values() for s in lane["slots"]}), 26)
+
+    def test_ichimoku_only_from_its_own_first_close(self):
+        day = dt.date(2026, 12, 30)
+        self.assertNotIn("IL-057", h.workflow_slots("classic_sp500.yml", day-dt.timedelta(days=1)))
+        self.assertIn("IL-057", h.workflow_slots("classic_sp500.yml", day))
+        plan = h.live_session_plan(dt.datetime(2026, 12, 30, 14, tzinfo=U), self.schedules)
+        for date, expected in (("2026-12-29", False), ("2026-12-30", True)):
+            scheduled = [s for lane in plan["days"][date]["lanes"] for s in lane["slots"]]
+            self.assertEqual("IL-057" in scheduled, expected)
 
     def test_weekly_slots_are_scheduled_on_friday_session_only(self):
         date = dt.date(2026, 11, 6)

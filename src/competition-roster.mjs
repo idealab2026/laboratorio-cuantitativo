@@ -49,11 +49,20 @@ export function verifyFullRoster(doc){
    throw Error("Verified live ledgers require an independent source adapter; not supported by this public-only file");
   }
  }
- const required=[9,9,9,9,1,1,1,2,2,1,4,16].sort((a,b)=>a-b);
+ const promoted=doc.entries.find(x=>x.slot==="IL-057")?.group==="S&P 500 · cartera ampliada";
+ const required=[9,9,9,promoted?10:9,1,1,1,2,2,1,4,promoted?15:16].sort((a,b)=>a-b);
  const found=[...groups.values()].sort((a,b)=>a-b);
  if(JSON.stringify(required)!==JSON.stringify(found))throw Error("Incomplete strategy-family coverage");
  return {count:seen.size,groups:[...groups].map(([name,count])=>({name,count})),
   migrated:0,active:0,withReturns:0};
+}
+// Project the current mandate after validating the immutable coverage snapshot.
+// The central catalogue records the original research family, not paper activity.
+export function currentRoster(doc){
+ verifyFullRoster(doc);
+ const entries=doc.entries.map(item=>item.slot==="IL-057"?
+  {...item,group:"S&P 500 · cartera ampliada",name:"Ichimoku diario · S&P 500 (9/26/52)"}:item);
+ return {...doc,entries};
 }
 export function filterRoster(doc,{group="",query=""}={}){
  verifyFullRoster(doc);
@@ -69,6 +78,7 @@ export function technicalStage(slot){
  if(!IDENTIFIER.test(slot)||Number(slot.slice(3))<1||Number(slot.slice(3))>64)
   throw Error("Unknown institutional strategy slot");
  const id=Number(slot.slice(3));
+ if(id===57)return {id:"daily_classic",label:"Motor clásico diario · apertura siguiente"};
  if(id<=2||(id>=10&&id<=18)||id===38||id===39)
   return {id:"book_unstarted",label:"Motor paper preparado · sin iniciar"};
  if(id>=19&&id<=27)
@@ -77,10 +87,10 @@ export function technicalStage(slot){
 }
 export function technicalCoverage(roster){
  verifyFullRoster(roster);
- const totals={book_unstarted:0,signal_contract:0,pending:0};
+ const totals={book_unstarted:0,signal_contract:0,daily_classic:0,pending:0};
  for(const x of roster.entries)totals[technicalStage(x.slot).id]++;
  if(totals.book_unstarted!==13||totals.signal_contract!==9||
-    totals.pending!==42)throw Error("Unexpected 64-line technical readiness");
+    totals.daily_classic!==1||totals.pending!==41)throw Error("Unexpected 64-line technical readiness");
  return totals;
 }
 
@@ -224,10 +234,10 @@ export function sortFullCompetitionRows(rows,{key="name",ascending=true}={}){
  *
  * These ranges are versioned against the audited 64-slot public roster:
  *  - IL-001..009: retired 8-asset campaign
- *  - IL-010..027, IL-037..044: current paper cohort (benchmarks too)
+ *  - IL-010..027, IL-037..044, IL-057: current paper cohort (benchmarks too)
  *  - IL-028..036: deferred weekly settlement archive, retired 2026-12-08
  *  - IL-045..048: retired four-model historical campaign
- *  - IL-049..064: unfunded/unadmitted historical ideas or development
+ *  - IL-049..056, IL-058..064: unfunded/unadmitted historical ideas or development
  */
 export const COMPETITION_PHASES=Object.freeze(["active","obsolete","development"]);
 export function strategyCompetitionPhase(id){
@@ -235,7 +245,7 @@ export function strategyCompetitionPhase(id){
  if(!IDENTIFIER.test(id))throw Error("Unknown competition strategy ID");
  const n=Number(id.slice(3));
  if(!Number.isInteger(n)||n<1||n>64)throw Error("Strategy slot outside signed catalogue");
- if((n>=10&&n<=27)||(n>=37&&n<=44))return "active";
+ if((n>=10&&n<=27)||(n>=37&&n<=44)||n===57)return "active";
  if(n<=9||(n>=28&&n<=36)||(n>=45&&n<=48))return "obsolete";
  return "development";
 }

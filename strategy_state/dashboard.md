@@ -1,6 +1,6 @@
 # MIDAS: todas las ideas en paralelo
 
-Actualizado: 2026-12-30T09:24:08.775030+00:00. El tablero distingue resultados observados de ideas aún no ejecutadas.
+Actualizado: 2026-12-30T09:57:22.536602+00:00. El tablero distingue resultados observados de ideas aún no ejecutadas.
 
 La comparación principal sigue **rentabilidad acumulada + riesgo realizado**. Las campañas diarias, TFM, Weekly ML, TFG corregido, Capital Cycle, Buy The Dip y el diario genético antiguo **no forman una clasificación común** si sus fechas, divisas o reglas difieren.
 
@@ -24,6 +24,7 @@ La comparación principal sigue **rentabilidad acumulada + riesgo realizado**. L
 | S&P 500 v2 · Turtle 20/10 | MIDAS 2026 · nueva campaña prospectiva S&P 500 completo (503 símbolos); no hereda libro antiguo de ocho acciones | demo_con_diario | 6 posiciones abiertas · Inactividad sin operaciones: 2026-11-03, 2026-11-04 · Primera apertura posible (condicionada): 2026-11-05 | 2026-10-12 | 2026-12-29 | -1.05 % | -10.06 % | 16.11 % | -13.19 % | -3.05 |
 | S&P 500 v2 · Turtle 55/20 | MIDAS 2026 · nueva campaña prospectiva S&P 500 completo (503 símbolos); no hereda libro antiguo de ocho acciones | demo_con_diario | 5 posiciones abiertas · Cálculo tardío: 2026-12-18 · CANJE CON VALORACIÓN PROVISIONAL; cobro separado del efectivo | 2026-10-12 | 2026-12-29 | 0.77 % | -7.90 % | 19.42 % | -12.04 % | -1.92 |
 | S&P 500 v2 · Referencia SPY · inicio clásicos S&P500 | MIDAS 2026 · nueva campaña prospectiva S&P 500 completo (503 símbolos); no hereda libro antiguo de ocho acciones | demo_con_diario | 1 posición abierta | 2026-10-12 | 2026-12-29 | -0.30 % | -3.85 % | 22.49 % | -10.39 % | -0.72 |
+| Ichimoku diario · S&P 500 (9/26/52) | IL-057 · Ichimoku diario 9/26/52 · nueva cartera S&P 500 desde el cierre del 30/12/2026, sin importar la prueba de Apple | programada_sin_diario | Esperando primera sesión | — | — | — | — | — | — | — |
 | ML semanal · referencia SPY | Campaña ML semanal 2026 · referencia SPY | demo_con_diario | 1 posición abierta · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05 | 2026-10-09 | 2026-12-29 | -0.30 % | -4.31 % | 16.05 % | -9.63 % | -1.18 |
 | ML semanal · referencia SPY · liquidación diferida | Campaña ML semanal 2026 · referencia SPY · libro semanal independiente | weekly_settled_demo | Archivo · liquidación diferida retirada | 2026-10-02 | 2026-12-04 | — | -7.29 % | — | -8.04 % | — |
 | ML semanal · referencia RSP | Campaña ML semanal 2026 · referencia RSP equiponderada | demo_con_diario | 1 posición abierta · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05 | 2026-10-09 | 2026-12-29 | -0.15 % | 4.25 % | 12.06 % | -3.36 % | 1.64 |
@@ -62,7 +63,6 @@ La comparación principal sigue **rentabilidad acumulada + riesgo realizado**. L
 | MIDAS Python v2: selección semanal de hasta 30 empresas | MIDAS Python · filtro de los tres LightGBM | sin_ejecucion_comparable | Actividad actual no enlazada | — | — | — | — | — | — | — |
 | Genético original de un solo activo | Agente genético · prototipo individual 2026 | sin_ejecucion_comparable | Actividad actual no enlazada | — | — | — | — | — | — | — |
 | RSI original 70/30 sobre Inditex | Experimento histórico · trading | sin_ejecucion_comparable | Actividad actual no enlazada | — | — | — | — | — | — | — |
-| Ichimoku original sobre AAPL | Experimento histórico · trading | sin_ejecucion_comparable | Actividad actual no enlazada | — | — | — | — | — | — | — |
 | Gap alcista de apertura a cierre | Experimento histórico · trading intradía | sin_ejecucion_comparable | Actividad actual no enlazada | — | — | — | — | — | — | — |
 | Turtle 20/10 corto original | Experimento histórico · trading en corto | sin_ejecucion_comparable | Actividad actual no enlazada | — | — | — | — | — | — | — |
 | Turtle 55/20 corto original | Experimento histórico · trading en corto | sin_ejecucion_comparable | Actividad actual no enlazada | — | — | — | — | — | — | — |
@@ -81,7 +81,6 @@ La comparación principal sigue **rentabilidad acumulada + riesgo realizado**. L
 - **MIDAS Python v2: selección semanal de hasta 30 empresas**: El código original sí proponía inversiones semanales: combina tres predicciones, RSI y ranking. Para medir rentabilidad demo faltan datos actuales, modelos causales, órdenes fechadas y contabilidad de ejecución.
 - **Genético original de un solo activo**: Separar entrenamiento y ejecución del mismo cierre, elegir activo y congelar versión antes de empezar.
 - **RSI original 70/30 sobre Inditex**: El original usa posición -1/0/+1 sobre retornos al cierre; el motor actual es solo largo y no replica cortos/costes.
-- **Ichimoku original sobre AAPL**: La referencia a close(-26) puede mirar al futuro; corregir y marcar una versión nueva antes de ejecutarla.
 - **Gap alcista de apertura a cierre**: El gap se conoce en apertura; requiere ejecución intradía separada del ciclo cierre a apertura.
 - **Turtle 20/10 corto original**: Requiere contabilidad de posiciones cortas y costes de préstamo.
 - **Turtle 55/20 corto original**: Requiere contabilidad de posiciones cortas y costes de préstamo.

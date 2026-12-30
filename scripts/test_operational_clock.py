@@ -96,7 +96,7 @@ class OperatorClockTest(unittest.TestCase):
             vendor.assert_called_once_with(["BK"],now,market)
 
     def test_all_non_archived_daily_weekly_and_monthly_slots_share_a_clock(self):
-        self.assertEqual(len(ACTIVE), 26)
+        self.assertEqual(len(ACTIVE), 27)
         self.assertEqual(set(self.ready["slots"]), set(ACTIVE))
         self.assertTrue(self.ready["slots"]["IL-015"]["execution_ready"])
         self.assertEqual(len(self.ready["slots"]["IL-015"]["orders"]), 2)

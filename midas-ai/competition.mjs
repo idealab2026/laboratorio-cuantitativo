@@ -2,7 +2,7 @@ import {paperLeaderboard,economicRecordFor} from '../src/algorithm-detail.mjs?v=
 import {verifyOriginalPaper} from '../src/original-paper.mjs';
 import {verifyPaperFeed} from '../src/paper-feed.mjs';
 import {parseLocalPaperResults,parseLocalPaperCurves} from '../src/private-paper.mjs';
-import {verifyFullRoster, partitionCompetitionRows} from '../src/competition-roster.mjs';
+import {currentRoster, partitionCompetitionRows} from '../src/competition-roster.mjs';
 import {verifyOperationsAudit} from '../src/operations-audit.mjs';
 
 export function isCompetitionListQuestion(question) {
@@ -14,8 +14,7 @@ export function isCompetitionListQuestion(question) {
 }
 
 export function competitionAnswer(roster, labels, gs) {
-  verifyFullRoster(roster);
-  const active=partitionCompetitionRows(roster.entries).active;
+  const active=partitionCompetitionRows(currentRoster(roster).entries).active;
   const groups=new Map();
   for (const entry of active) {
     if (!groups.has(entry.group)) groups.set(entry.group, []);
@@ -91,7 +90,7 @@ export function sessionAnswer(evidence,mode='operations'){
  return `${heading}\n\n${rows.length} ${rows.length===1?'anotación':'anotaciones'} de compraventa en libros paper (${buys} ${buys===1?'compra':'compras'} y ${sells} ${sells===1?'venta':'ventas'}), en ${portfolios} ${portfolios===1?'cartera':'carteras'}. ${coverage}\n\nEl registro mezcla campañas con periodos y políticas de ejecución distintos; no demuestra que cada anotación se ejecutara en tiempo real. ${exclusions} La cobertura es parcial y no permite afirmar el total de toda la competición.`;
 }
 export function sessionPerformance(roster,original,date,slot=null){
- verifyFullRoster(roster);
+ roster=currentRoster(roster);
  if(!original?.bySlot||!original?.labels)return 'No se ha podido verificar el diario de valoraciones para esta fecha.';
  if(slot){
   const record=original.bySlot.get(slot),history=record?.history||[],index=history.findIndex(point=>point.date===date);
@@ -132,7 +131,7 @@ export function competitionRankingIntent(question){
  return null;
 }
 export function leaderboardRows(roster, evidence, mode='leader'){
- verifyFullRoster(roster);
+ roster=currentRoster(roster);
  const rows=partitionCompetitionRows(roster.entries).active.map(item=>({
   id:item.slot,name:evidence.original?.labels?.get(item.slot)||item.name,
   record:economicRecordFor(item.slot,evidence)

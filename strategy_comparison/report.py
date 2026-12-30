@@ -6,9 +6,15 @@ import json
 import math
 import os
 import statistics
+import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from classic_sp500 import ichimoku
 
 
 def _read(path, *, optional=False):
@@ -346,7 +352,10 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
                 or classic_sp500_state.get("engine") != "classic_sp500_next_open_v2"
                 or set(classic_sp500_state.get("books", {})) != set(classic_sp500_tracks)):
             raise ValueError("Classic S&P 500 forward ledger invalid")
-        for book in classic_sp500_state["books"].values():
+        for name, book in classic_sp500_state["books"].items():
+            if ichimoku.before_first_close(name, book, classic_sp500_state["last_session"],
+                                           classic_sp500_config["initial_capital"]):
+                continue
             if not book.get("equity"):
                 raise ValueError("Classic S&P 500 book lacks matching close")
             verified_day = book["equity"][-1].get("date")
@@ -391,20 +400,26 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
                "return_pct": None, "day_return_pct": None, "currency": "USD",
                "equity_history": [], "note": "Nueva campaña S&P500 503 símbolos; las carteras originales de 8 títulos "
                        "se conservan históricas y no transfieren NAV ni operaciones."}
-        if classic_sp500_state is not None:
+        if name == ichimoku.BOOK:
+            row["note"] = ("IL-057 analiza las 503 referencias del universo común al cierre. "
+                           "Cartera independiente sin operaciones heredadas del ensayo sobre Apple.")
+        if classic_sp500_state is not None and classic_sp500_state["books"][name]["equity"]:
             book = classic_sp500_state["books"][name]
             hist = book["equity"]
             nav = _equity(book["nav"], item["id"])
             quarantined = book.get("paused_missing_quotes")
-            row.update(status="demo_con_diario", first_session=classic_sp500_state["first_session"],
+            coverage = (classic_sp500_state.get("coverage") or [{}])[-1]
+            if name == ichimoku.BOOK:
+                coverage = coverage.get(name, {})
+                if coverage.get("entries_allowed") is False:
+                    row["note"] += " Compras suspendidas por cobertura inferior al 90 %."
+            row.update(status="demo_con_diario", first_session=hist[0]["date"],
                        last_session=hist[-1]["date"], last_equity=nav,
                        return_pct=round(100 * (nav / init - 1), 6) if len(hist) >= 2 else None,
                        day_return_pct=None if quarantined else _daily_return(hist, item["id"]),
                        equity_history=_equity_history(hist, item["id"]),
-                       evaluated_universe_symbols=(classic_sp500_state["coverage"][-1].get("eligible")
-                                                   if classic_sp500_state.get("coverage") else None),
-                       eligible_universe_symbols=(classic_sp500_state["coverage"][-1].get("total")
-                                                   if classic_sp500_state.get("coverage") else None))
+                       evaluated_universe_symbols=coverage.get("eligible"),
+                       eligible_universe_symbols=coverage.get("total"))
             row.update(_activity(book["positions"], book.get("pending"),
                                  pending_label="órdenes paper para próxima apertura"))
             late = [p["date"] for p in hist if p.get("late_recorded_verified_date")]
@@ -838,6 +853,9 @@ def build(registry, paper_config, paper_state=None, legacy_state=None, now=None,
         else:
             eligible = False
             reason = "Campaña archivada o todavía no normalizada al universo S&P 500"
+        if row["id"] == "classic_sp500_ichimoku_9_26_52" and len(row["equity_history"]) < 2:
+            eligible = False
+            reason = "Se necesitan dos cierres propios para medir rentabilidad"
         if row.get("data_quality_status") in {"held_quote_unavailable", "session_reconciliation_required"}:
             eligible = False
             reason = "Valoración pausada: falta reconciliar cotizaciones o sesiones antes de comparar"
