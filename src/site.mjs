@@ -1,10 +1,10 @@
 import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=5acc306e6d91";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, firstSessionActivity, debateHistoryTrack, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=0b5c75784a36";
+import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, firstSessionActivity, debateHistoryTrack, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=3ef7aa33db6e";
 import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=245e21308ffe";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=b3bc3e329391";
-import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=106e66e44b0d";
+import {algorithmIntroduction,algorithmTheory,paperLeaderboard,economicRecordFor} from "./algorithm-detail.mjs?v=3e973668654b";
 import {glossaryGroups,searchGlossary,verifyGlossary} from "./glossary.mjs";
 import {verifyOperationsAudit,renderOperationsAudit,installAuditChartInteraction,renderGlobalOperationsTable,buildSessionActionColumns,renderSessionTickerList,renderSessionSales,gsExitHistory,gsHistoryTrack} from "./operations-audit.mjs?v=927e6d6b4b5b";
 import {parseLocalPaperResults,parseLocalPaperCurves,summarizePrivatePaper} from "./private-paper.mjs?v=4baff08a2202";
@@ -13,14 +13,14 @@ import {parseLocalCagr2031} from "./private-theses.mjs";
 import {verifyPublicTheses,verifyOfficialThesisDocuments,publicResearchRows,orderedThesisRows,publicThesisTableRows,publicThesisDetail,publicThesisCsv,verifyPublicCloseFeed} from "./public-theses.mjs?v=3e7a44554e01";
 import {artificialCampaignComparison} from "./paper-ledger.mjs";
 import {loadRoster as loadCentralRoster} from "./central-roster.mjs?v=692576b4e962";
-import {loadCandidates} from "./central-candidates.mjs?v=a71d72b02386";
-import {verifyFullRoster,currentRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,gsSuspended,debatePaperRecord,debateCompetitionRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=31bb32c7c9a6";
+import {loadCandidates} from "./central-candidates.mjs?v=ed3586f03e4a";
+import {verifyFullRoster,currentRoster,filterRoster,technicalStage,technicalCoverage,verifyStrategyCandidates,filterStrategyCandidates,gsCompetitionRows,gsSuspended,debatePaperRecord,debateCompetitionRow,globalCycleRecord,globalCycleRow,FULL_SORT_KEYS,sortFullCompetitionRows,COMPETITION_PHASES,strategyCompetitionPhase,partitionCompetitionRows} from "./competition-roster.mjs?v=e9e2341088a3";
 import {verifyPaperFeed} from "./paper-feed.mjs";
 import {verify,simulate,rank,valuation,thesisRank,formatPct,money,finite,verifyIssuerCatalog,filterIssuers,syntheticBarsFromDemo,nextOpenPaper,evaluateIssuerScreen,competitionReadModel,publicIssuerReadModel,verifyOfficialFx,summarizeFxForecastLedger,verifySecFilings,verifyOfficialYield} from "./metrics.mjs";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>finite(n)?new Intl.NumberFormat("es-ES",{maximumFractionDigits:2}).format(n):"N/D";
-const state={data:null,universe:null,fx:null,fxCheck:null,fxStatus:"pending",forecastLedger:null,forecastSummary:null,forecastStatus:"pending",secStatus:"pending",secRead:null,secCatalog:null,yieldDoc:null,yieldCheck:null,yieldStatus:"pending",view:"home",strategy:"P-01",group:"",sort:"returnPct",asc:false,detailOpen:false,thesis:"T-01",query:"",thesisSort:"central",issuerMode:"catalog",issuerQuery:"",issuerSort:"base",issuerAsc:false,issuerTicker:"MSFT",paperDetail:"M-10",originalPaper:null,originalPaperStatus:"pending",historicalPaper:null,historicalCurves:null,historicalPaperStatus:"pending",fullRoster:null,fullRosterStatus:"pending",strategyCandidates:null,strategyCandidatesStatus:"pending",strategyCandidatesSource:null,fullRosterGroup:"",fullRosterQuery:"",fullRosterSort:"return",fullRosterAsc:false,competitionPhase:"active",algorithmId:null,operationsAudit:null,operationsAuditStatus:"pending",auditTicker:null,auditTab:"sessions",auditSort:"recent",auditDesc:true,monitoringTab:"today",monitoringStrategy:"",monitoringSort:"date",monitoringDesc:false,executionHistory:null,executionHistoryStatus:"pending",institutionalFeedStatus:"pending",paperFeed:null,paperFeedRead:null,localCagr:new Map(),localCagrError:"",publicTheses:new Map(),publicThesesMetadata:null,officialThesisDocuments:new Map(),fullReports:new Map(),financialSankeys:new Map(),financialPeriodByTicker:new Map(),publicCloses:new Map(),closeFeedStatus:"not_configured",closeFeedSource:null,closeFeedUpdatedAt:null};
+const state={cyclePaper:null,data:null,universe:null,fx:null,fxCheck:null,fxStatus:"pending",forecastLedger:null,forecastSummary:null,forecastStatus:"pending",secStatus:"pending",secRead:null,secCatalog:null,yieldDoc:null,yieldCheck:null,yieldStatus:"pending",view:"home",strategy:"P-01",group:"",sort:"returnPct",asc:false,detailOpen:false,thesis:"T-01",query:"",thesisSort:"central",issuerMode:"catalog",issuerQuery:"",issuerSort:"base",issuerAsc:false,issuerTicker:"MSFT",paperDetail:"M-10",originalPaper:null,originalPaperStatus:"pending",historicalPaper:null,historicalCurves:null,historicalPaperStatus:"pending",fullRoster:null,fullRosterStatus:"pending",strategyCandidates:null,strategyCandidatesStatus:"pending",strategyCandidatesSource:null,fullRosterGroup:"",fullRosterQuery:"",fullRosterSort:"return",fullRosterAsc:false,competitionPhase:"active",algorithmId:null,operationsAudit:null,operationsAuditStatus:"pending",auditTicker:null,auditTab:"sessions",auditSort:"recent",auditDesc:true,monitoringTab:"today",monitoringStrategy:"",monitoringSort:"date",monitoringDesc:false,executionHistory:null,executionHistoryStatus:"pending",institutionalFeedStatus:"pending",paperFeed:null,paperFeedRead:null,localCagr:new Map(),localCagrError:"",publicTheses:new Map(),publicThesesMetadata:null,officialThesisDocuments:new Map(),fullReports:new Map(),financialSankeys:new Map(),financialPeriodByTicker:new Map(),publicCloses:new Map(),closeFeedStatus:"not_configured",closeFeedSource:null,closeFeedUpdatedAt:null};
 const viewNames=["home","competition","trading","algorithm","algorithms","theses","thesis","monitoring","method","glossary","ported","full","synthetic"];
 const button=(label,action,value,cls="smallbtn")=>'<button type="button" class="'+cls+'" data-action="'+esc(action)+'" data-value="'+esc(value)+'">'+esc(label)+'</button>';
 const head=(label,title,body)=>'<div class="section-heading"><div><span class="kicker">'+esc(label)+'</span><h2>'+esc(title)+'</h2><p class="section-context">'+esc(body)+'</p></div></div>';
@@ -2380,7 +2380,7 @@ function liveSessionHTML(){
    .map(entry=>({slot:entry.slot,name:originalStrategyName(entry),group:entry.group})):null;
  return renderLiveSession(currentSession(),liveSessionData,Date.now(),
   state.executionHistoryStatus==="pending",roster?.length??null,
-  {clock:operationClock,clockError:operationClockError,roster,originalPaper:state.originalPaper,debate:state.debatePaper,gs:state.gsQuantPaper,signals:signalFeed,audit:state.operationsAudit});
+  {clock:operationClock,clockError:operationClockError,roster,originalPaper:state.originalPaper,debate:state.debatePaper,cycle:state.cyclePaper,gs:state.gsQuantPaper,signals:signalFeed,audit:state.operationsAudit});
 }
 function paintLiveSession(){
  const panel=$("monitoring-live-status");
@@ -2401,7 +2401,7 @@ async function refreshLiveSession(force=false){
  const now=Date.now();
  if(liveSessionData?.date===session.date&&now-liveLastRequest<(force?30_000:LIVE_REFRESH_MS))return;
  liveLastRequest=now;
- void loadDebatePaper();
+ void loadDebatePaper();void loadCyclePaper();
  void loadGSQuantPaper();
  void refreshLiveSignals(force);
  liveSessionRequest=readLiveAttempts(session,fetch,liveJobCache);
@@ -2776,7 +2776,7 @@ function sortedFullRosterRows(){
   item,record:economicPaperRecord(item.slot),candidate:null}));
  const proposals=selected==="development"&&state.strategyCandidates?
   filterStrategyCandidates(state.strategyCandidates,{group:state.fullRosterGroup,query:state.fullRosterQuery})
-   .filter(candidate=>candidate.id!=="IL-R002"||!state.debatePaper?.forward).map(candidate=>({
+   .filter(candidate=>(candidate.id!=="IL-R002"||!state.debatePaper?.forward)&&(candidate.id!=="IL-R003"||!state.cyclePaper)).map(candidate=>({
    id:candidate.id,name:candidate.name,group:candidate.group,item:null,record:null,candidate
   })):[];
  const gs=selected==="active"?gsCompetitionRows(state.gsQuantPaper).filter(item=>
@@ -2785,7 +2785,10 @@ function sortedFullRosterRows(){
  const debate=selected==="active"?debateCompetitionRow(state.strategyCandidates?.candidates.find(c=>c.id==="IL-R002"),state.debatePaper):null;
  const debateRows=debate&&(!state.fullRosterGroup||debate.group===state.fullRosterGroup)&&
   (!q||[debate.id,debate.group,debate.name].some(x=>x.toLocaleLowerCase("es").includes(q)))?[debate]:[];
- return sortFullCompetitionRows([...existing,...gs,...debateRows,...proposals],{key:state.fullRosterSort,ascending:state.fullRosterAsc});
+ const cycle=selected==="active"?globalCycleRow(state.strategyCandidates?.candidates.find(c=>c.id==="IL-R003"),state.cyclePaper):null;
+ const cycleRows=cycle&&(!state.fullRosterGroup||cycle.group===state.fullRosterGroup)&&
+  (!q||[cycle.id,cycle.group,cycle.name,"Capital Cycle global"].some(x=>x.toLocaleLowerCase("es").includes(q)))?[cycle]:[];
+ return sortFullCompetitionRows([...existing,...gs,...debateRows,...cycleRows,...proposals],{key:state.fullRosterSort,ascending:state.fullRosterAsc});
 }
 const FULL_COMPETITION_COLUMNS=[
  ["name","Estrategia / ID"],["group","Familia"],["activity","Actividad"],
@@ -2833,7 +2836,7 @@ function fullRosterRows(){
    '<strong class="full-strategy-name" title="'+esc(name)+'">'+esc(name)+'</strong>'+
    '<small class="smallline">'+esc(id)+(candidate?' · Investigación':provisional?' · Paper provisional':'')+'</small>');
   const familyCell=compactCell("Familia",
-   '<span class="clamped-cell">'+esc(compactGroup(group))+'</span>',"family-cell",group);
+   '<span class="clamped-cell">'+esc(id==="IL-R003"?"Capital Cycle global":compactGroup(group))+'</span>',"family-cell",group);
   const more=compactCell("Detalle",gs?button("Ver detalle","gs-detail",id,"outline-btn"):
    button("Ver detalle","full-detail",id,"outline-btn"),"detail-cell");
   if(candidate)return '<tr class="competition-row">'+identity+familyCell+
@@ -2988,17 +2991,18 @@ function full(){
  const phases=partitionCompetitionRows(d.entries);
  const allResearch=state.strategyCandidates?.candidates||[];
  const debateRow=debateCompetitionRow(allResearch.find(c=>c.id==="IL-R002"),state.debatePaper);
- const research=allResearch.filter(c=>!debateRow||c.id!=="IL-R002");
+ const cycleRow=globalCycleRow(allResearch.find(c=>c.id==="IL-R003"),state.cyclePaper);
+ const research=allResearch.filter(c=>(!debateRow||c.id!=="IL-R002")&&(!cycleRow||c.id!=="IL-R003"));
  const gsRows=gsCompetitionRows(state.gsQuantPaper);
  const counts={
-  active:phases.active.length+gsRows.length+(debateRow?1:0),
+  active:phases.active.length+gsRows.length+(debateRow?1:0)+(cycleRow?1:0),
   obsolete:phases.obsolete.length,
   development:phases.development.length+research.length
  };
  // Current campaigns share a visual ranking; retain their own dates and provenance.
  const leader=phase==="active"?paperLeaderboard(phases.active.map(item=>({
   id:item.slot,name:originalStrategyName(item),record:economicPaperRecord(item.slot)
- })).concat(gsRows,debateRow?[debateRow]:[]).filter(row=>!GENERAL_BENCHMARKS.has(row.id))):null;
+ })).concat(gsRows,debateRow?[debateRow]:[],cycleRow?[cycleRow]:[]).filter(row=>!GENERAL_BENCHMARKS.has(row.id))):null;
  const tabs='<div class="competition-lifecycle-tabs" role="tablist" aria-label="Fase de las estrategias">'+
   [["active","Activos"],["obsolete","Obsoletos"],["development","En desarrollo"]].map(([key,label])=>
    '<button type="button" role="tab" data-action="competition-phase" data-value="'+key+
@@ -3106,20 +3110,26 @@ function algorithmFiche(){
   button("Volver a la competición","navigate","competition","outline-btn");
  const name=candidate?.name||originalStrategyName(item);
  const group=candidate?.group||item.group;
- const record=item?economicPaperRecord(id):id==="IL-R002"?state.debatePaper:null;
+ const record=item?economicPaperRecord(id):id==="IL-R002"?state.debatePaper:id==="IL-R003"?state.cyclePaper:null;
  const sourceId=record?.sourceId||state.originalPaper?.bySlot.get(id)?.sourceId||(id==="IL-057"?"classic_sp500_ichimoku_9_26_52":id==="IL-068"?"classic_sp500_ichimoku_weekly_9_26_52":"");
  const method=algorithmTheory(sourceId,group);
  const history=record?.history||[];
  const sessions=record?.session_count??(history.length||null);
  const fmtMoney=n=>finite(n)?fmt(n)+" "+esc(record?.currency||""):"N/D";
- const stats='<div class="algorithm-stat-grid">'+[
+ const globalCycle=candidate?.id==="IL-R003";
+ const stats='<div class="algorithm-stat-grid">'+(globalCycle?[
+  ["Estado",esc(record?.activity||"Diario sin verificar")],["Revisión","Mensual"],["Capital virtual",fmtMoney(record?.initial_capital)],
+  ["Cotizaciones",record?esc(record.check.quotes)+" de 8":"N/D"],["Empresas puntuables",record?esc(record.check.ranked)+" de 8":"N/D"],
+  ["Operaciones",esc(record?.fills??"N/D")],["Posiciones",esc(record?.positions??"N/D")],
+  ["Rentabilidad",finite(record?.return_pct)?pctText(record.return_pct):"Sin historial"],["Alta",esc(shortPaperDate(record?.admission.slice(0,10))) ]
+ ]:[
   ["Rentabilidad acumulada",record?pctText(record.return_pct):"N/D"],
   ["Primera sesión",esc(shortPaperDate(record?.first_session))],
   ["Sesiones registradas",Number.isInteger(sessions)&&sessions>0?esc(sessions):"N/D"],
   ["Último cierre",esc(shortPaperDate(record?.last_session))],
   ["Capital inicial",fmtMoney(record?.initial_capital)],
   ["NAV final",fmtMoney(record?.last_equity)]
- ].map(([label,value])=>'<div><small>'+label+'</small><strong>'+value+'</strong></div>').join("")+'</div>';
+ ]).map(([label,value])=>'<div><small>'+label+'</small><strong>'+value+'</strong></div>').join("")+'</div>';
  // NAV observations and audited actions are different sources; align ONLY by date.
  // A NAV observation never implies that a buy, sale or hold took place.
  const auditTrack=state.operationsAudit?.tracks?.[id]||null;
@@ -3166,7 +3176,10 @@ function algorithmFiche(){
   '<section class="algorithm-section"><h3>Teoría e hipótesis</h3><p>'+esc(candidate.subject)+'</p>'+
   '<h4>Diseño metodológico</h4><p>'+esc(candidate.method)+'</p>'+
   '<h4>Regla de investigación</h4><p>'+esc(candidate.rule)+'</p>'+
-  '<h4>Matemática</h4><p>La propuesta no dispone todavía de una formulación estimada ni de parámetros contrastados. No se sustituirán por fórmulas ilustrativas.</p></section>':
+  (globalCycle?
+   '<h4>Cómo puntúa las candidatas</h4><p>La empresa aporta el 80 % de la nota y el ciclo industrial, el 20 %. Dentro de la parte empresarial, la valoración pesa un 30 %, la solvencia un 20 %, el uso del capital un 15 %, la caída desde máximos un 20 % y las señales de mejora un 15 %.</p>'+
+   '<p>La entrada requiere al menos 65 puntos sobre 100 y superar los filtros financieros. Por debajo de 45 puntos se plantea la salida. Estos umbrales son hipótesis de MIDAS pendientes de validación.</p>':
+   '<h4>Matemática</h4><p>La propuesta no dispone todavía de una formulación estimada ni de parámetros contrastados. No se sustituirán por fórmulas ilustrativas.</p>')+'</section>':
   '<section class="algorithm-section"><h3>Teoría y fundamento</h3><p>'+esc(method.theory)+'</p>'+
   '<h4>Formulación matemática de referencia</h4><div class="algorithm-formula">'+esc(method.equation)+'</div>'+
   '<p class="algorithm-caveat">'+esc(method.scope)+'</p>'+
@@ -3179,6 +3192,22 @@ function algorithmFiche(){
   '<p>La cartera de Ichimoku tiene su propio diario a partir del primer cierre válido desde el 30/12/2026. La antigua prueba con Apple se conserva como antecedente. La rentabilidad se calcula tras dos cierres propios.</p>'+
   '<p>'+esc(record?.activity||"En espera de datos del diario")+'</p>'+
   '<p>'+esc(method.validation)+'</p><p><a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/classic_sp500/ichimoku.py" target="_blank" rel="noopener noreferrer">Código de IL-057</a></p>':
+  globalCycle?
+  '<p>'+esc(candidate.status)+'</p>'+
+  (record?'<h4>Último control</h4><p>'+esc(record.check.at.replace("T"," ").replace("Z"," UTC"))+' · '+
+    esc(record.check.quotes)+' cotizaciones verificadas de 8 y '+esc(record.check.statements)+' fichas financieras completas. '+
+    (record.check.full==="abstain"?"Cobertura insuficiente para decidir. ":"Cobertura disponible para evaluar la selección. ")+
+    'Cierres de control registrados en el diario: '+esc(record.controls)+'. Los controles previos a la primera operación no generan rentabilidad en la clasificación.</p>':
+    '<p>Se necesita un diario verificable para mostrar la cartera en Activos.</p>')+
+  '<p>La muestra inicial incluye PBF, DK y PARR junto con CVI en Estados Unidos, Cosmo Energy e Idemitsu en Japón y Ampol y Viva Energy en Australia. DINO y ENEOS superaban el límite de capitalización.</p>'+
+  '<h4>Qué se ha probado</h4><p>'+esc(candidate.validation)+'</p>'+
+  '<h4>Datos necesarios para invertir</h4><p>'+esc(candidate.research_requirements)+'</p>'+
+  '<p>'+esc(candidate.limitations)+'</p>'+
+  '<p><a href="'+esc(candidate.source)+'" target="_blank" rel="noopener noreferrer">Pódcast Buy The Dip</a> · '+
+  '<a href="'+esc(candidate.data_reference)+'" target="_blank" rel="noopener noreferrer">Método anterior de IL-039</a> · '+
+  '<a href="https://www.eia.gov/outlooks/steo/outlook.php" target="_blank" rel="noopener noreferrer">EIA · Archivo mensual</a> · '+
+  '<a href="https://github.com/idealab2026/laboratorio-cuantitativo/blob/main/buy_the_dip_global_cycle_v1/VALIDACION.md" target="_blank" rel="noopener noreferrer">Informe de validación</a> · '+
+  '<a href="./data/il-r003-paper.json" target="_blank" rel="noopener noreferrer">Diario de la campaña</a></p>':
   candidate?
   '<p><strong>Fase:</strong> '+esc(candidate.status)+'</p>'+
   '<p><strong>Datos necesarios:</strong> '+esc(candidate.research_requirements)+'</p>'+
@@ -3198,16 +3227,19 @@ function algorithmFiche(){
   '<span>'+esc(id)+' · '+esc(compactGroup(group))+'</span></div>'+
   '<header class="algorithm-profile-header"><h2>'+esc(name)+'</h2>'+
   renderAlgorithmIntroduction(id)+
-  '<p>'+esc(candidate?(id==="IL-R002"&&record?"Diario paper en evaluación · "+record.fills+" operaciones observadas":"Propuesta de investigación · sin operaciones"):
+  '<p>'+esc(globalCycle&&record?"Competición simulada · seguimiento prospectivo":candidate?(id==="IL-R002"&&record?"Diario paper en evaluación · "+record.fills+" operaciones observadas":"Propuesta de investigación · sin operaciones"):
    "Campaña de capital virtual · "+(record?.awaiting?"pendiente del primer cierre":!record?"sin cierres acreditados":record.historical?"corte histórico":"diario paper registrado"))+
   ' · información disponible, no rentabilidad futura garantizada</p></header>'+
   stats+theory+
   '<section class="algorithm-section"><h3>Desarrollo, cambios y validación</h3>'+progress+
+  (globalCycle?'</section>'+(history.length?measured:'')+
+   (record?.trades.length?'<section class="algorithm-section"><h3>Operaciones simuladas</h3>'+
+    record.trades.slice().reverse().map(t=>'<p>'+esc(t.at)+' · '+esc(t.id)+' · '+esc(t.units)+' títulos a '+fmtMoney(t.price_usd)+' · gastos '+fmtMoney(t.cost_usd)+'</p>').join("")+'</section>':''):
   '<p class="algorithm-caveat">Las fechas indicadas corresponden a las sesiones NAV, no necesariamente a la fecha de creación del algoritmo. Una cronología técnica completa exige commits y versiones acreditados.</p></section>'+
   measured+(state.operationsAudit?renderOperationsAudit(state.operationsAudit,id,state.auditTicker,{tab:state.auditTab,sort:state.auditSort,desc:state.auditDesc}):
    '<section class="algorithm-section"><h3>Operaciones por sesión y motivos</h3><p>'+
    (state.operationsAuditStatus==="pending"?"Comprobando el registro de órdenes…":"Libro de operaciones individuales no disponible; no se reconstruyen operaciones sin evidencia.")+
-   '</p></section>')+'</div>';
+   '</p></section>'))+'</div>';
 }
 
 function glossaryRows(query=""){
@@ -4082,8 +4114,8 @@ $("app").addEventListener("click",e=>{
    download("midas-competicion-65-y-propuestas.csv",[
     ["ID","Nombre","Familia","Fase técnica","Estado económico","Actividad","Rentabilidad","Riesgo","Comparabilidad"],
     ...sortedFullRosterRows().map(({id,name,group,record,candidate,gs})=>candidate?
-     [candidate.id,candidate.name,candidate.group,"Investigación sin feed satelital","No iniciado",candidate.status,"N/D","N/D","no comparable"]:
-     [id,name,group,gs?"Diario paper GS":technicalStage(id).label,record?.historical?"archivo_historico":record?"diario_paper":"sin_diario",record?.activity||"N/D",record?.return_pct??"N/D",record?.risk?.max_drawdown_pct??"N/D",record?.comparison?.eligible?"misma referencia":"no comparable"])
+     [candidate.id,candidate.name,candidate.group,"Investigación","No iniciado",candidate.status,"N/D","N/D","no comparable"]:
+     [id,name,group,gs?"Diario paper GS":id.startsWith("IL-R")?"Diario paper independiente":technicalStage(id).label,record?.historical?"archivo_historico":record?"diario_paper":"sin_diario",record?.activity||"N/D",record?.return_pct??"N/D",record?.risk?.max_drawdown_pct??"N/D",record?.comparison?.eligible?"misma referencia":"no comparable"])
    ]);
   }
  }
@@ -4343,7 +4375,16 @@ async function init(){
  render();
  void loadOfficialFx();void loadForecastLedger();void loadSecFilings();void loadOfficialYield();
  void loadOriginalPaper();void loadGSQuantPaper();void loadHistoricalPaper();void loadFullRoster();void loadStrategyCandidates();
- void loadDebatePaper();void loadInstitutionalPaperFeed();void loadOperationsAudit();void loadExecutionHistory().then(()=>{if(tradingRoomActive())paintTradingRoom();});
+ void loadDebatePaper();void loadCyclePaper();void loadInstitutionalPaperFeed();void loadOperationsAudit();void loadExecutionHistory().then(()=>{if(tradingRoomActive())paintTradingRoom();});
+}
+async function loadCyclePaper(){
+ try{
+  const response=await fetch("./data/il-r003-paper.json",{cache:"no-store",credentials:"omit"});
+  if(!response.ok)throw Error("Global cycle report unavailable");
+  state.cyclePaper=globalCycleRecord(await response.json());
+ }catch(_error){state.cyclePaper=null;}
+ if(liveSessionActive())paintLiveSession();
+ else if(state.data&&((state.view==="algorithm"&&state.algorithmId==="IL-R003")||["full","competition"].includes(state.view)))render();
 }
 async function loadDebatePaper(){
  try{

@@ -432,8 +432,9 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
     for(const id of gsIds)catalogue.set(id,{id,name:gs[id]?.name||id,group:"GS Quant · cohorte independiente"});
   if(lanes.some(l=>l.workflow==="multi_agent_paper.yml")||context.debate||doc?.debate)
     catalogue.set("IL-R002",{id:"IL-R002",name:"Debate Alpha",group:"Participación experimental"});
+  if(context.cycle)catalogue.set("IL-R003",{id:"IL-R003",name:"Global Cyclical Value",group:"Capital Cycle global"});
   return [...catalogue.values()].sort((a,b)=>{
-    const rank=id=>id.startsWith("GS-")?1:id==="IL-R002"?2:0;
+    const rank=id=>id.startsWith("GS-")?1:id==="IL-R002"?2:id==="IL-R003"?3:0;
     return rank(a.id)-rank(b.id)||a.id.localeCompare(b.id);
   }).map(entry=>{
     const id=entry.id,isGS=gsIds.includes(id),isDebate=id==="IL-R002";
@@ -498,10 +499,16 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
       const discarded=track.cash_decisions.filter(r=>r.stage==="preflight"&&r.date===doc.previous_session);
       if(discarded.length)activity={...activity,sub:[activity.sub,discarded.length+" señales descartadas antes de ordenar"].filter(Boolean).join(" · ")};
     }
-    const last=isGS?book?.last_session:isDebate?context.debate?.last_session:track?.session;
+    if(id==="IL-R003"){
+      const rec=context.cycle;
+      activity={text:rec.activity,tone:"waiting",sub:"Control "+rec.check.at.slice(0,10)+" · "+rec.check.quotes+"/8 cotizaciones"};
+      fills=rec.trades.filter(t=>validTime(Date.parse(t.at),session,now)).map(t=>normalized(
+        {observed_at_utc:t.at,ticker:t.id,price:t.price_usd,fee:t.cost_usd},t.units>0?"buy":"sell",Math.abs(t.units)));
+    }
+    const last=id==="IL-R003"?context.cycle.last_session:isGS?book?.last_session:isDebate?context.debate?.last_session:track?.session;
     const mark=last===session.date?"Cierre de hoy registrado"+(track?.status==="paused"?" · entradas pausadas":""):
       typeof last==="string"&&datePattern.test(last)?"Últ. cierre "+last.slice(8,10)+"/"+last.slice(5,7):"Cierre no acreditado";
-    const flow=!related.length?"Sin flujo poscierre previsto":
+    const flow=id==="IL-R003"?"Control diario · decisión mensual":!related.length?"Sin flujo poscierre previsto":
       related.map(l=>(l.slots.length>1||isGS?"Motor compartido: ":"")+
         labelFor(l.workflow)+" · "+statuses[l.status]).join(" / ");
     const control=doc&&(lane||gsLane||isDebate&&doc.debate)&&
@@ -569,7 +576,7 @@ export function buildIndividualTimelineRows(session, lanes, context={}, now=Date
     const confirmedCount=lane?.status==="native_forward_settled"&&nonnegative(lane.fills_count)?lane.fills_count:
       isGS&&openingSettled(gsLane)&&nonnegative(gsLane.fills)?gsLane.fills:isDebate&&fills.length?fills.length:null;
     return {...entry,activity,planned,fills,related,control,mark,flow,marked:last===session.date,
-      datedJournal,confirmedCount,incidents,contingencySales,currency:isGS?context.gs?.currency:isDebate?"USD":track?.currency};
+      datedJournal,confirmedCount,incidents,contingencySales,currency:isGS?context.gs?.currency:isDebate||id==="IL-R003"?"USD":track?.currency};
   });
 }
 

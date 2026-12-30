@@ -1,4 +1,4 @@
-import {verifyStrategyCandidates} from "./competition-roster.mjs?v=ae23a71b0e4d";
+import {verifyStrategyCandidates} from "./competition-roster.mjs?v=e9e2341088a3";
 
 const CENTRAL="/idealab-data/v1/midas/candidates/";
 const ORIGIN="./data/strategy-candidates.json";

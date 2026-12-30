@@ -138,6 +138,14 @@ test("Satellite Alternative Data registers as research-only 65th candidate, not 
  assert.equal(candidate.candidates[2].id,"IL-R003");
  assert.equal(candidate.candidates[2].return_pct,null);
  assert.equal(filterStrategyCandidates(candidate,{query:"Global Cyclical Value"}).length,1);
+ assert.deepEqual(filterStrategyCandidates(candidate,{query:"capital cycle"}).map(c=>c.id),["IL-R003"]);
+ assert.match(candidate.candidates[2].status,/investigación/i);
+ assert.doesNotMatch(candidate.candidates[2].limitations,/sin implementación/i);
+ for(const field of ["first_signal_at","last_session","positions","return_pct","day_return_pct"]){
+  const fake=structuredClone(candidate);
+  fake.candidates[2][field]=0;
+  assert.throws(()=>verifyStrategyCandidates(fake));
+ }
  const legacy=structuredClone(candidate);legacy.candidates.pop();
  assert.equal(verifyStrategyCandidates(legacy).candidates,2);
  const invalid=structuredClone(candidate);invalid.candidates[2].source="https://example.com";
@@ -196,7 +204,7 @@ test("Competition uses accessible sortable headers, shares ordering with export 
  }
  assert.ok(s.includes('data-action="full-column"'));
  assert.ok(s.includes('aria-sort="'));
- assert.ok(s.includes('sortFullCompetitionRows([...existing,...gs,...debateRows,...proposals]'));
+ assert.ok(s.includes('sortFullCompetitionRows([...existing,...gs,...debateRows,...cycleRows,...proposals]'));
  assert.ok(s.includes('...sortedFullRosterRows().map('));
  assert.ok(s.includes('document.querySelector("#full-rows")?.closest(".table-scroll")'));
  assert.ok(s.includes('if(e.target.id==="full-query")'));
@@ -354,4 +362,53 @@ test('Debate waits for a verified forward close and never ranks historical cash 
  assert.equal(paperLeaderboard([active]).id,'IL-R002');
  assert.throws(()=>debatePaperRecord({...actual,forward_competition:{...proof,history:[{...proof.history[0],nav:100001}]}}));
  assert.throws(()=>debatePaperRecord({...actual,forward_competition:{...proof,history:[{...proof.history[0],recovered_close_only:true}]}}));
+});
+
+test("IL-R003 admits one provisional row only with its dated independent report",async()=>{
+ const {globalCycleRecord,globalCycleRow}=await import("../src/competition-roster.mjs");
+ const candidate=JSON.parse(readFileSync(new URL("../data/strategy-candidates.json",import.meta.url))).candidates[2];
+ const ledger=JSON.parse(readFileSync(new URL("../buy_the_dip_global_cycle_v1/ledger.json",import.meta.url)));
+ const doc={schema:ledger.schema,id:ledger.id,mode:"paper",campaign:ledger.campaign,ledger_sha256:ledger.sha256,
+  admitted_at:ledger.admitted_at,first_review:"2026-12-31",currency:"USD",initial_capital:100000,
+  checks:1,eligible:8,positions:0,pending:0,fills:0,history:[],trades:[],funded_closes:0,
+  last_decision:null,last_control:null,last_check:ledger.inspections[0]};
+ assert.equal(globalCycleRow(candidate,null),null);
+ const record=globalCycleRecord(doc),row=globalCycleRow(candidate,record);
+ assert.equal(row.id,"IL-R003");
+ assert.equal(row.provisional,true);
+ assert.equal(record.return_pct,null);
+ assert.equal(record.first_session,null);
+ assert.equal(paperLeaderboard([row]),null);
+ assert.equal(globalCycleRow({id:"IL-038"},record),null);
+ for(const patch of [{id:"IL-039"},{mode:"synthetic"},{return_pct:100},{positions:1},{fills:1},
+  {history:[{date:"2026-11-30",nav:1e6}]},{last_check:{...doc.last_check,quotes:9}},
+  {last_check:{...doc.last_check,full:"targets",ranked:0}}]){
+   assert.throws(()=>globalCycleRecord({...doc,...patch}));
+ }
+ const idle={...doc,funded_closes:1,last_control:doc.first_review,last_decision:"abstain"};
+ assert.equal(globalCycleRecord(idle).day_return_pct,null);
+ const trade={decision:"2026-12-31T22:00:00Z",at:"2027-01-04T14:30:00Z",id:"XNYS.PBF",units:10,price_usd:50,cost_usd:.75};
+ const active={...doc,funded_closes:2,last_control:"2027-01-04",last_decision:"targets",positions:1,
+  history:[{date:doc.first_review,nav:100000},{date:"2027-01-04",nav:99900}],trades:[trade],fills:1};
+ assert.ok(Math.abs(globalCycleRecord(active).return_pct+.1)<1e-8);
+ assert.throws(()=>globalCycleRecord({...active,trades:[{...trade,at:trade.decision}]}));
+ assert.throws(()=>globalCycleRecord({...active,trades:[{...trade,id:"XNYS.DINO"}]}));
+});
+
+test("Pages counts the single bounded IL-R003 summary through all four packaging checks",()=>{
+ const workflow=readFileSync(new URL("../.github/workflows/pages.yml",import.meta.url),"utf8");
+ const pack=workflow.split("- name: Build allowlisted static package")[1].split("- name: Validate and package the exact")[0];
+ const cp=pack.split("\n").map(line=>line.trim()).filter(line=>line.startsWith("cp "));
+ const copied=cp.flatMap(line=>{
+  const parts=line.split(/\s+/);
+  return parts.slice(1,-1).map(path=>parts.at(-1)+path.split("/").at(-1));
+ });
+ assert.equal(copied.length,new Set(copied).size);
+ assert.ok(!copied.some(path=>path.includes("ledger.json")&&!path.includes("fx-forecast-ledger.json")));
+ const generated=[...pack.matchAll(/(?:> |--output |--signals-output )(dist\/data\/[\w.-]+\.json)/g)].map(m=>m[1]);
+ assert.equal(generated.filter(x=>x==="dist/data/il-r003-paper.json").length,1);
+ assert.ok(pack.includes("test -s dist/data/il-r003-paper.json"));
+ const initial=copied.length+generated.length+1; // One PDF for the HIMS historical preview.
+ const checks=[...workflow.matchAll(/wc -l\)" -eq (\d+)/g)].map(m=>Number(m[1]));
+ assert.deepEqual(checks,[initial,initial+4,initial+5,initial+6]);
 });

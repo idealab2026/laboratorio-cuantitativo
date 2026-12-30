@@ -62,6 +62,13 @@ if (ROOT / "forward_open_state/il039-lock.json").is_file():
     REPOSITORY.add("forward_open_state/il039-lock.json")
 if (ROOT / "forward_open_state/global-lock.json").is_file():
     REPOSITORY.add("forward_open_state/global-lock.json")
+# IL-R003. Only the bounded forward summary is generated for Pages.
+REPOSITORY.update("buy_the_dip_global_cycle_v1/" + name for name in (
+    "__main__.py", "inputs.py", "model.py", "paper.py", "steo.py", "evidence.py",
+    "example.py", "requirements.txt", "README.md", "VALIDACION.md",
+    "international.py", "sample.py", "feed.py", "forward.py", "campaign.json", "ledger.json", "reviewed.json",
+))
+REPOSITORY |= {"scripts/test_global_cycle.py", "scripts/test_global_forward.py", ".github/workflows/il_r003.yml"}
 # Review-scoped institutional Debate Alpha code. None enters static Pages RELEASE.
 REPOSITORY |= {
     "multi_agent/run.py",
