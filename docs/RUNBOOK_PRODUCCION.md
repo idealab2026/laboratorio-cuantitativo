@@ -100,6 +100,18 @@ hasta que GitHub lo corrija. Una segunda entrada, una captura programada o manua
 en cola, un trabajo iniciado o una respuesta dudosa impiden otro despacho.
 El reloj y el respaldo de preapertura mantienen el bloqueo ante cualquier cola.
 
+Si una comprobación posterior termina en fallo tras volver a publicar la misma
+captura verificada, el respaldo consulta el informe que existía en el commit
+de partida de esa ejecución. Exige la misma sesión, instante de captura y
+huellas de la fuente original, las revisiones y la vista de negociación.
+Busca como máximo en cuatro ejecuciones, en orden temporal inverso, y exige una
+que haya terminado con éxito después del envío en cola. Solo usa esa prueba
+para descartar la cola antigua. Los fallos de los consumidores siguen visibles
+y los reintentos conservan sus límites. El registro distingue la comprobación
+fallida (`failed_recheck_run_id`) de la captura válida (`verified_capture_run_id`).
+Si existe un bloqueo, identifica la ejecución, el estado y el número de entradas
+en ese estado (`blocking_run_id`, `blocking_status`, `blocking_count`).
+
 Los pases de comprobación previa y recuperación exclusiva de fuente llevan un
 título de ejecución propio. La selección multicriterio, GS Quant y el runtime público comprueban ese
 título antes de aceptar un evento dependiente de captura. La cadena económica
