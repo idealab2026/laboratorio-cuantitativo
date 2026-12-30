@@ -6,7 +6,7 @@ import unittest
 from thesis_continuation import evaluate_continuation
 from thesis_sector import calculate, document, inputs, edition, ROOT
 
-CASE = ROOT / "research/pltr/2026-12-29-continuidad"
+CASE = ROOT / "research/pltr/2026-12-30-capital"
 
 
 class Continuity(unittest.TestCase):
@@ -30,6 +30,15 @@ class Continuity(unittest.TestCase):
 
     def test_incomplete_or_biased_plan(self):
         for mutation in (
+            lambda p: p.pop("maturity"),
+            lambda p: p["maturity"]["estimates"].pop("contributors"),
+            lambda p: p["maturity"]["external"].pop("Gobierno"),
+            lambda p: p["maturity"]["management"]["quarters"][0].update(error=0),
+            lambda p: p["maturity"]["management"]["annual"][0].update(real=0),
+            lambda p: p["maturity"]["analogues"]["rows"].pop(),
+            lambda p: p["maturity"]["analogues"]["rows"][0].update(include=True),
+            lambda p: p["maturity"]["capital"].update(working=0.01),
+            lambda p: p["maturity"].update(transition=0),
             lambda p: p.pop("continuation"),
             lambda p: p["continuation"].pop("timing"),
             lambda p: p["continuation"].update(step=0),
@@ -55,6 +64,11 @@ class Continuity(unittest.TestCase):
             lambda s:s["continuity"]["tests"]["marketUp"].update(price=s["exit"]["base"]["price"]),
             lambda s:s["continuity"]["tests"]["marketDown"].pop("fixedPrice"),
             lambda s:s["continuity"]["segments"]["Comercial"]["probes"]["marketDown"].update(passThrough=1),
+            lambda s:s["continuity"]["capital"]["timeline"][1].update(investment=12775.05),
+            lambda s:s["continuity"]["capital"]["tests"].pop("cheap"),
+            lambda s:s["continuity"]["capital"]["timeline"].pop(),
+            lambda s:s["capitalTerms"].update(lastFlow=50),
+            lambda s:s["capitalTerms"]["rights"].pop(),
             lambda s:s.pop("continuity"),
         ):
             data = deepcopy(self.data)
@@ -62,7 +76,16 @@ class Continuity(unittest.TestCase):
             with self.subTest(line=mutation.__code__.co_firstlineno), self.assertRaises(ValueError):
                 calculate(data,"PLTR",self.record)
 
-    def test_cancellation_even_when_sector_and_premium_move(self):
+    def test_stale_path_cannot_be_published(self):
+        for token in ('data-capital="dcf"', 'data-capital="Gobierno"', 'data-capital="price"',
+                      'data-capital="guide1"', 'data-capital="consensus"', 'data-capital="median"',
+                      'data-capital="return"', 'data-capital="slower"', 'data-capital="coverage"',
+                      'data-capital="weight"', 'Ventas y sector', '746,22 M', '2042+', '23,549278×', '3,90 %'):
+            self.assertIn(token, self.web)
+            with self.subTest(field=token), self.assertRaises(ValueError):
+                document(self.data["sector"], self.web.replace(token,"desactualizado"))
+
+    def test_reject_inconsistent_premium_after_rebasing(self):
         sector = deepcopy(self.data["sector"])
         group = sector["plan"]["valuation"]["groups"]["Software"]
         old = group["currentMedian"]
@@ -74,7 +97,7 @@ class Continuity(unittest.TestCase):
                 row = business["cases"][label]
                 row["premium"] /= k
                 row["multiple"] = case["multiple"]*(1+row["premium"])
-        with self.assertRaisesRegex(ValueError, "cancelación"):
+        with self.assertRaisesRegex(ValueError, "prima incoherente"):
             evaluate_continuation(sector)
 
     def test_omissions_in_reader(self):

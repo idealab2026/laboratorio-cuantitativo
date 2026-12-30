@@ -12,7 +12,7 @@ from pathlib import Path
 from statistics import median
 
 from thesis_archive import index_rows
-from thesis_continuation import validate_plan, evaluate_continuation, same_tree, VERSION as CONTINUITY
+from thesis_continuation import check_maturity, CAPITAL_VERSION, validate_plan, evaluate_continuation, same_tree, VERSION as CONTINUITY
 from thesis_contract import Tree, compact, schema_digest
 from thesis_growth import number, same, validate as validate_growth
 
@@ -45,8 +45,8 @@ PRIOR_CONTINUITY = {
         "c45e9de1335f03c57a60002f556b179876e17c001818098c0335d3f703adfdd7"
     ],
     "PLTR": [
-        "research/pltr/2026-12-29-sector/validacion.json",
-        "5c36877cea5f4fc2a9adf1843efc6960009722cb9b92483c40c668088668c2d8"
+        "research/pltr/2026-12-29-continuidad/validacion.json",
+        "375689bf9664f72de2787824e30d78ba930a5505cb06eca09bb76d647d0dbcf2"
     ],
     "RKLB": [
         "research/rklb/2026-12-27/validacion.json",
@@ -129,9 +129,100 @@ def evidence(refs, sources, label):
           and set(refs) <= sources.keys(), label + " · referencias")
 
 
+def validate_capital_evidence(plan):
+    m = check_maturity(plan)
+    track = m['management']
+    for row in track['annual']:
+        check(row['fecha'] < row['resultado'] <= plan['asOf'] and
+              row['real'] > 0 and row['ref'] > 0 and
+              same_tree(row['error'],row['real']-row['ref']) and
+              same_tree(row['porcentaje'],100*row['error']/row['ref']),
+              'historial de previsiones sin conciliar')
+    check(len(set((x['fy'],x['fecha']) for x in track['annual']))==len(track['annual'])
+          and all(number(v) and v>0 for v in track['open']['steps']), 'historial duplicado o abierto')
+    for row in m['analogues']['rows']:
+        check(number(row['capexSales']) and row['capexSales']>=0, 'inversión del comparable')
+    check(all(plan['sources'][row['ref']]['available']<=plan['asOf']
+              for row in [*m['external'].values(),m['estimates'],track]), 'evidencia posterior al corte')
+    return m
+
+
+def visible_capital(sector, tables, sections):
+    series=sector['continuity']['capital']
+    plan=sector['plan']
+    m=validate_capital_evidence(plan)
+    h=plan['horizon']
+    def extract(key):
+        return [[cell.text.strip() for cell in row.all('td')] for row in tables['table:'+key].all('tr')
+                if list(row.all('td'))]
+    def shown(value):
+        return f'{value:.2f}'.replace('.',',')
+    def require_cell(section,key,value):
+        hits=[q for q in sections[section].all('span','td') if q.attrs.get('data-capital')==key]
+        check(len(hits)==1 and hits[0].text==(str(value) if key=='coverage' else shown(value)),'dato visible de capital · '+key)
+        node=hits[0]
+        while node and node!=sections[section]:
+            check(not set(node.attrs).intersection(('hidden','style','aria-hidden')), 'dato oculto')
+            node=node.parent
+    inputs=extract('valuation_inputs')
+    paths=extract('terminal_path')
+    for line in series['timeline'][1:]:
+        y=str(line['year'])
+        checks=[r for r in inputs if r[:2]==['Central',y] and r[2]=='Ventas y sector']
+        check(len(checks)==1 and checks[0][3]==shown(100*line['rate'])+' / '+shown(100*line['market'])
+              and checks[0][6]==shown(line['investment'])+' M', '9.1.9 · hipótesis de '+y)
+        if line['year']<series['timeline'][-1]['year']:
+            rows=[r for r in paths if r[:2]==['Central',y]]
+            check(len(rows)==1 and rows[0][2]==shown(100*line['rate'])+' %'
+                  and all(col.replace('.','')==shown(line[field]) for col,field in
+                  zip(rows[0][3:7],['sales','nopat','investment','flow'])), 'trayectoria de caja · '+y)
+    for row in inputs:
+        if row[0]=='Central' and row[1] not in (str(h),str(plan['baseYear']+1)+'–'+str(h%100)):
+            check(row[1] in {str(x['year']) for x in series['timeline'][1:]}
+                  and row[2]=='Ventas y sector', '9.1.9 · etiqueta central ambigua')
+    stable=str(series['timeline'][-1]['year'])+'+'
+    registry=extract('input_registry')
+    check(any(r[1]=='Crecimiento estable' and r[4:6]==[stable,'Central']
+              and same_tree(float(r[2].replace(',','.')),m['steady']) for r in registry),
+          'primera perpetuidad del central en el registro')
+    def central(table):
+        rows=[r for r in extract(table) if r[0]=='Central']
+        check(len(rows)==1,'identificar escenario central · '+table)
+        return rows[0]
+    def scalar(raw):
+        return float(raw.replace('.','').replace(',','.').replace('×','').replace('%','').strip())
+    def amount(raw,value):
+        return abs(scalar(raw)-value)<=.0050001
+    base=sector['exit']['base']
+    bridge=central('multiple_valuation')
+    check(all(amount(bridge[i],expected) for i,expected in
+              [(1,base['basis']),(2,base['multiple']),(3,base['basis']*base['multiple']),
+               (7,base['shares']),(8,base['price'])]), 'base, múltiplo y precio visibles')
+    comparison=central('scenario_comparison')
+    last=series['timeline'][0]
+    check(amount(comparison[3],100*last['investment']/last['nopat'])
+          and amount(comparison[5],base['multiple']), 'comparación de escenarios e inversión neta')
+    check(amount(central('cash_choice')[-1],series['dcf']['price']), 'DCF del escenario central')
+    for key in ('abrupt','faster','slower','lower','upper'):
+        require_cell('sub-9-4',key,sector['continuity']['tests'][key]['settled']['price'])
+    for name,row in m['external'].items():
+        require_cell('sub-3-8',name,100*row['rate'])
+    for idx,row in enumerate(m['management']['quarters']):
+        require_cell('sub-6-6','guide'+str(idx),100*row['error'])
+    for key in ('consensus','independent'):
+        require_cell('sub-9-1',key,m['estimates'][key]['sales'])
+    require_cell('sub-9-4','median',m['analogues']['summary'][2])
+    require_cell('sub-9-5','price',sector['exit']['base']['price'])
+    require_cell('sub-9-6','dcf',series['dcf']['price'])
+    require_cell('sub-9-10','weight',100*series['weight'])
+    require_cell('sub-12-4','coverage',max(x['end'] for x in m['external'].values()))
+    require_cell('sub-13-2','return',100*sector['continuity']['tests']['central']['settled']['cagr'])
+
+
 def inputs(plan, ticker, cutoff, horizon):
     digest = _sector_inputs(plan, ticker, cutoff, horizon)
     validate_plan(plan)
+    validate_capital_evidence(plan)
     return digest
 
 
@@ -424,6 +515,11 @@ def sensitivity(exit_data, target):
 
 def calculate(data, ticker, record):
     sector = _sector_calculation(data, ticker, record)
+    validate_plan(sector["plan"])
+    validate_capital_evidence(sector["plan"])
+    terms=sector.get("capitalTerms",{})
+    check(terms.get("start")==record["referenceDate"] and terms.get("end")==record["targetDate"]
+          and same_tree(terms.get("price"),record.get("referencePrice")), "fechas y base de retorno")
     check(same_tree(evaluate_continuation(sector),sector.get("continuity")),
           "recalcular persistencia, prima y transmisión de ambos signos")
     return sector
@@ -528,6 +624,8 @@ def document(sector, article):
             check(any(n.attrs.get("data-sector") == k and n.text
                       for n in sections[id_].all("tr", "p", "li")), k + " · enlace con " + id_)
     visible_benchmarks(sector, sections)
+    if "maturity" in plan:
+        visible_capital(sector,tables,sections)
     return schema_digest(sector)
 
 
@@ -605,6 +703,13 @@ def edition(root, ticker, receipt, folder, article, record):
               all(proof.get(k) == gates[k] for k in ("G02", "G03", "G04", "G05")),
               "dictamen de continuidad incompleto")
         words(proof, "counter symmetry transmission sheet limits", "continuidad")
+        maturity = review.get("maturity", {})
+        check(maturity.get("version") == CAPITAL_VERSION and maturity.get("status") == "PASS"
+              and maturity.get("decision") == trace["plan_sha256"]
+              and maturity.get("tests") == schema_digest(trace["continuity"]["capital"])
+              and all(maturity.get(k) == gates[k] for k in ("G02", "G03", "G04", "G05")),
+              "dictamen de capital sin controles vigentes")
+        words(maturity, "capital maturity external history sheet publication limits", "madurez")
     return "conciliada · " + identity + (" · histórica sin nueva aprobación de continuidad" if unchanged else "")
 
 

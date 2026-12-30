@@ -50,7 +50,11 @@ def validate_plan(plan):
             years = dict(low=c["short"], central=c["duration"], high=c["long"])
             insist(r["years"] == years[label] and r["cost"] > c["upperTerminal"]
                    and r["roi"] > 0, "duración o coste incompatible")
+            if "maturity" in plan:
+                continue
             insist(isclose(r["investment"], r["growth"]/r["roi"], abs_tol=1e-8), "reinversión")
+    if "maturity" in plan:
+        check_maturity(plan)
     if "backtest" in c:
         history = c["backtest"]
         companies = {plan["ticker"]} | {r["issuer"] for group in plan["valuation"]["groups"].values()
@@ -118,6 +122,126 @@ def flow_value(path, cost, roi, terminal, unit, stable_roi):
     return unit*(value+weight*(1+terminal)*(1-terminal/stable_roi)/(cost-terminal))
 
 
+CAPITAL_VERSION = "G02.02/2026-12-30.1"
+
+
+def normalized_cash(rates, cost, perpetual, capital, explicit=False):
+    """Annual net fixed investment on closing profit and working capital on the change."""
+    net = capital['netFixed']
+    working = capital['working']
+    unit = capital['afterTax']
+    insist(cost > perpetual and unit > 0, 'perpetuidad no financiable')
+    factor, last, discount = 0., 1., 1.
+    for rate in rates:
+        level = last*(1+rate)
+        flow = level*(unit-net) - working*(level-last)
+        insist(flow > 0, 'financiación de la trayectoria')
+        discount /= 1+cost
+        factor += discount*flow
+        last = level
+    tail = discount*last*((1+perpetual)*(unit-net)-working*perpetual)/(cost-perpetual)
+    return factor if explicit else factor+tail
+
+
+def curve(rates, terminal, length):
+    end = rates[-1]
+    return list(rates)+[end+(terminal-end)*i/(length+1) for i in range(1,length+1)]
+
+
+def paired(plan, group, market, issuer, n, cost, terminal, rule='rate', extra=None,
+           anchor=None, capital=None):
+    spec = plan['maturity']
+    cap = spec['capital'] if capital is None else capital
+    length = spec['transition'] if extra is None else extra
+    ref = group['reference']
+    current = group['currentMedian'] if anchor is None else anchor
+    def side(g):
+        path = curve(continuation_path(g,n,terminal,rule), terminal, length)
+        return path,normalized_cash(path,cost,terminal,cap)
+    # The observed anchor and its economic denominator stay fixed in every shock.
+    origin = normalized_cash(curve([ref[0]]*ref[4],spec['steady'],spec['transition']),
+                             ref[3],spec['steady'],spec['capital'])
+    rates, bench = side(market)
+    path, own = side(issuer)
+    sector = current*bench/origin
+    # Measure the premium on the finite cash window. Including terminal cash
+    # in BOTH ratios would cancel all sector-specific information.
+    finite = normalized_cash(path,cost,terminal,cap,explicit=True)
+    finite_bench = normalized_cash(rates,cost,terminal,cap,explicit=True)
+    premium = finite/finite_bench-1
+    return dict(sectorPath=rates,issuerPath=path,sector=sector,excess=sector*premium,
+                multiple=sector*(1+premium),premium=premium,reference=origin,own=own,
+                benchmark=bench,explicit=finite,explicitSector=finite_bench)
+
+
+def check_maturity(plan):
+    m = plan.get('maturity', {})
+    insist(m.get('version') == CAPITAL_VERSION, 'falta decisión de madurez')
+    c = plan['continuation']
+    describe(m, 'timeline decision rationale terminalEvidence marketChoice payout trigger uncertainty')
+    insist(m['steady'] == c['terminal'] and all(type(m[k]) is int for k in
+           ['transition','slower','faster']) and 0 < m['faster'] < m['transition'] < m['slower'],
+           'transición sin contraste gradual')
+    cap = m['capital']
+    describe(cap,'reason operating expensed doubleCount alternative funding')
+    insist(all(numeric(cap[k]) for k in ['netFixed','working','afterTax','gross','replacement',
+                                         'margin','tax','workingSales','legacyReturn']) and
+           0 < cap['margin'] <= 1 and 0 <= cap['tax'] < 1 and cap['legacyReturn'] > 0 and
+           cap['gross'] >= cap['replacement'] >= 0 and cap['workingSales'] >= 0 and
+           same_tree([cap['netFixed'],cap['working'],cap['afterTax']],
+                     [(cap['gross']-cap['replacement'])/cap['margin'],
+                      cap['workingSales']/cap['margin'],1-cap['tax']]), 'base de inversión y fiscalidad')
+    insist(set(m['external'])==set(plan['businesses']), 'especialización por actividad')
+    for key, x in m['external'].items():
+        describe(x,'perimeter bias mechanism')
+        src = plan['sources'][x['ref']]
+        insist(src.get('url','').startswith('https://') and x['from'] < x['end'] and
+               type(x['end']) is int and x['end'] > plan['baseYear'] and
+               all(numeric(x[t]) and x[t] > 0 for t in ('opening','closing','rate')) and
+               abs((x['closing']/x['opening'])**(1/(x['end']-x['from']))-1-x['rate']) < .002,
+               key+' · previsión externa sin conciliar')
+    estimates = m['estimates']
+    describe(estimates,'basis revisions limitations impact contributors')
+    insist(estimates['ref'] in plan['sources'] and estimates['period']>plan['baseYear'] and
+           all(numeric(x) and x>0 for k in ('consensus','independent')
+               for x in (estimates[k]['sales'],estimates[k]['eps'])) and
+           estimates['independent']!=estimates['consensus'], 'consenso o contraste individual')
+    track=m['management']
+    describe(track,'scope decision risk')
+    insist(track['ref'] in plan['sources'] and track['annual'] and track['quarters'] and
+           all(row['release']<=plan['asOf'] and row['guidance']<row['release'] and
+               row['low']<=row['high'] and row['actual']>0 and
+               same_tree(row['error'],row['actual']/((row['low']+row['high'])/2)-1)
+               for row in track['quarters']), 'guía o error realizado')
+    insist(len({r['release'] for r in track['quarters']})==len(track['quarters']) and
+           track['open']['actual'] is None and len(track['open']['steps'])>=2,
+           'periodo abierto o repetición de guía')
+    h=m['analogues']
+    describe(h,'scope exclusion bridge')
+    insist(h['expected']==len(h['rows']) and h['rows'] and
+           len(set((x['issuer'],x['date']) for x in h['rows']))==h['expected'],
+           'ventanas seleccionadas parcialmente')
+    chosen=[]
+    for x in h['rows']:
+        keep=h['gMin']<=x['growth']<=h['gMax'] and h['mMin']<=x['margin']<=h['mMax']
+        insist(x['publication']<=x['date']<=plan['asOf'] and x['ref'] in plan['sources']
+               and x['include'] is keep and x['ebit']>0 and same_tree(x['multiple'],x['ev']/x['ebit']),
+               'filtro histórico o múltiplo')
+        if keep:
+            chosen.append(x['multiple'])
+    insist(chosen and same_tree([len(chosen),min(chosen),median(chosen),max(chosen)],h['summary']),
+           'resumen de muestra histórica')
+    for group in plan['valuation']['groups'].values():
+        for case in group['cases'].values():
+            x=case['growth']
+            observed=paired(plan,group,x,x,case['years'],case['cost'],m['steady'],c['rule'],
+                            anchor=group[case['anchor']+'Median'])
+            insist(same_tree(observed['sector'],case['multiple']) and
+                   same_tree(case['investment'],(cap['netFixed']+cap['working']*x/(1+x))/cap['afterTax']),
+                   'sector o intensidad de capital')
+    return m
+
+
 def evaluate_continuation(sector):
     p, rel, base = sector["plan"], sector["relative"], sector["exit"]["base"]
     c = validate_plan(p)
@@ -140,6 +264,8 @@ def evaluate_continuation(sector):
             market = r["growth"]
             lift = group[r["anchor"]+"Median"]/ref_value
             def trial(rate=market, issuer=own, n=r["years"], terminal=c["terminal"], rule=c["rule"]):
+                if "maturity" in p:
+                    return paired(p,group,rate,issuer,n,r['cost'],terminal,rule,anchor=group[r['anchor']+'Median'])
                 def side(g):
                     path = continuation_path(g,n,terminal,rule)
                     return path, flow_value(path,r["cost"],r["roi"],terminal,unit,stable)
@@ -161,6 +287,9 @@ def evaluate_continuation(sector):
                 continue
             probes = {"central":initial, "short":trial(n=c["short"]), "long":trial(n=c["long"]),
                       "lower":trial(terminal=c["lowerTerminal"]), "upper":trial(terminal=c["upperTerminal"])}
+            if "maturity" in p:
+                for name, length in (("abrupt",0),("faster",p["maturity"]["faster"]),("slower",p["maturity"]["slower"])):
+                    probes[name] = paired(p,group,market,own,r["years"],r["cost"],c["terminal"],c["rule"],length)
             for rule in ("rate","delta","fade"):
                 probes[rule] = trial(rule=rule)
             for sign, side in ((-1,"Down"),(1,"Up")):
@@ -193,4 +322,93 @@ def evaluate_continuation(sector):
         if name.startswith(("issuer","market")):
             insist(not isclose(price(multiple), base["price"], rel_tol=1e-6), "cancelación consolidada")
     insist(same_tree(totals["central"]["price"],base["price"]), "puente de continuidad")
-    return dict(version=c["version"],segments=out,tests=totals)
+    record=dict(version=c["version"],segments=out,tests=totals)
+    if "maturity" in p:
+        record['capital']=capital_trace(sector,out,totals)
+    return record
+
+
+def capital_trace(sector, segments, probes):
+    from datetime import date
+    p, rel = sector['plan'], sector['relative']
+    m, h = p['maturity'], p['horizon']
+    c, cap, terms = p['continuation'], m['capital'], sector['capitalTerms']
+    base = sector['exit']['base']
+    start, end = date.fromisoformat(terms['start']),date.fromisoformat(terms['end'])
+    duration = (end-start).days / 365.25
+    insist(start.isoformat()==p['asOf'] and end.year==h and duration>0 and
+           terms['price']>0 and terms['basic']>0, 'fechas o capital inicial')
+    def settle(enterprise):
+        value = enterprise+base['bridge']
+        price = value/terms['basic']
+        for _ in range(60):
+            price = (value-sum(x['count']*max(0,price-x['strike']) for x in terms['rights']))/terms['basic']
+        insist(price>0 and same_tree(value,price*terms['basic']+
+            sum(x['count']*max(0,price-x['strike']) for x in terms['rights'])), 'derechos')
+        return dict(enterprise=enterprise, price=price, shares=value/price,
+                    cagr=(price/terms['price'])**(1/duration)-1)
+    for probe in probes.values():
+        probe['settled']=settle(base['basis']*probe['multiple'])
+    insist(same_tree(probes['central']['settled']['price'],base['price']), 'acciones propias')
+    def year(y, sales, before, market, legacy):
+        earnings = sales*cap['margin']*cap['afterTax']
+        gross = sales*cap['gross']
+        replacement = sales*cap['replacement']
+        working = (sales-before)*cap['workingSales']
+        inv = gross-replacement+working
+        old = (sales-before)*cap['margin']*cap['afterTax']/cap['legacyReturn']
+        return dict(year=y,sales=sales,rate=sales/before-1,market=market,nopat=earnings,
+                    gross=gross,depreciation=replacement,working=working,investment=inv,
+                    previousRule=old,legacy=legacy,flow=earnings-inv+legacy)
+    def turnover(i):
+        return sum(v['rows'][i]['sales'] for v in sector['paths'].values())
+    sales=turnover(-1)
+    insist(same_tree(sales*cap['margin'],base['basis']), 'denominador de la inversión')
+    timeline=[year(h,sales,turnover(-2),None,terms['legacy'][0])]
+    insist(same_tree(timeline[0]['flow'],terms['lastFlow']), 'salto de base en el último año explícito')
+    levels={key: path['rows'][-1]['sales'] for key,path in sector['paths'].items()}
+    market_set=[segments[key]['cases']['central'] for key in levels]
+    r={g['cases']['central']['cost'] for g in p['valuation']['groups'].values()}
+    insist(len(r)==1, 'se requiere descuento consolidado conciliado')
+    cost=r.pop()
+    terminal=m['steady']
+    n=c['duration']+m['transition']
+    insist(len(terms['legacy'])==n+2 and terms['legacy'][-1]==0,'cola de derechos')
+    for j in range(1,n+2):
+        weighted=0
+        for key,z in zip(levels,market_set):
+            weighted+=levels[key]*(z['sectorPath']+[terminal])[j-1]
+            levels[key]*=1+(z['issuerPath']+[terminal])[j-1]
+        timeline.append(year(h+j,sum(levels.values()),sales,weighted/sales,terms['legacy'][j]))
+        sales=sum(levels.values())
+    pv=sum(x['flow']/(1+cost)**j for j,x in enumerate(timeline[1:-1],1))
+    tail=timeline[-1]['flow']/(cost-terminal)/(1+cost)**n
+    legacy=sum(x['legacy']/(1+cost)**j for j,x in enumerate(timeline[1:-1],1))
+    insist(same_tree(sum(rel['businesses'][k]['basis']*z['cases']['central']['own']
+                         for k,z in segments.items())+legacy,pv+tail), 'flujos y múltiplo desalineados')
+    contrasts={}
+    for key, path in sector['paths'].items():
+        x=m['external'][key]
+        until=min(h,x['end'])
+        contrasts[key]=dict(end=until,index=path['rows'][0]['sales']*(1+x['rate'])**(until-p['baseYear']),
+                            sales=path['rows'][until-p['baseYear']]['sales'])
+    tests={}
+    for name, scale, shock in [('light',.5,0),('heavy',2.,0),('cheap',1.,-.01),('dear',1.,.01)]:
+        capital=dict(cap,netFixed=cap['netFixed']*scale,working=cap['working']*scale)
+        enterprise=0
+        for key,business in rel['businesses'].items():
+            group=p['valuation']['groups'][p['businesses'][key]['benchmark']]
+            row=group['cases']['central']
+            growth=segments[key]['cases']['central']['issuerPath'][0]
+            moved=paired(p,group,row['growth'],growth,c['duration'],cost+shock,terminal,
+                         capital=capital,anchor=group[row['anchor']+'Median'])
+            enterprise+=business['basis']*moved['multiple']
+        tests[name]=settle(enterprise)
+    estimates=m['estimates']
+    own=turnover(estimates['period']-p['baseYear'])
+    for name in ('consensus','independent'):
+        tests[name]=dict(settle(base['basis']*base['multiple']*estimates[name]['sales']/own),
+                         difference=own/estimates[name]['sales']-1)
+    return dict(version=CAPITAL_VERSION,timeline=timeline,dated=duration,transition=pv,tail=tail,
+                weight=tail/(pv+tail),legacy=legacy,dcf=settle(pv+tail),comparisons=contrasts,
+                tests=tests)

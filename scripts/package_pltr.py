@@ -11,11 +11,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE_ORIGIN = ROOT / "research/pltr/2026-12-21-947"
 ARCHIVE_REVIEW = ROOT / "research/pltr/2026-12-21-947-archivo"
-PRIOR = ROOT / "research/pltr/2026-12-29-sector"
-EDITION = ROOT / "research/pltr/2026-12-29-continuidad"
+PRIOR = ROOT / "research/pltr/2026-12-29-continuidad"
+EDITION = ROOT / "research/pltr/2026-12-30-capital"
 ARTICLES = ("index.html", "calculos.html", "calculos.json")
 FILES = (*ARTICLES, "entrega.json")
-VERSION = "PLTR · 2026-12-29 · 9.4.7 · Continuidad"
+VERSION = "PLTR · 2026-12-30 · 9.4.7 · Capital y madurez"
 
 
 def check(ok, label):
@@ -126,7 +126,7 @@ def verify():
           "reapertura independiente desde G02")
     check(edition(ROOT, "PLTR", EDITION/"validacion.json", EDITION, article, selected)
           .startswith("conciliada"), "dictamen sectorial")
-    check(selected["lastReview"] == snapshot["report"]["document_date"] == "2026-12-29"
+    check(selected["lastReview"] == snapshot["report"]["document_date"] == "2026-12-30"
           and receipt["review_date"] == selected["lastReview"], "fecha de revisión")
     check_operating_case(dossier, selected)
     check_archive("PLTR",article,receipt)
@@ -147,7 +147,7 @@ def install(target, snapshot):
         check(len(matches) == 1, "identidad en catálogo")
         before = [rec for rec in payload[key] if rec["ticker"] != "PLTR"]
         payload[key][matches[0]] = dict(snapshot[slot],publication_gate="approved") if slot == "report" else snapshot[slot]
-        payload["published_as_of"] = max(payload["published_as_of"], "2026-12-29")
+        payload["published_as_of"] = max(payload["published_as_of"], "2026-12-30")
         write(path,payload)
         check(before == [rec for rec in read(path)[key] if rec["ticker"] != "PLTR"], "otros emisores")
     # Keep the older frozen review on its historical inputs. Replace just this issuer in the live download map.
@@ -210,8 +210,8 @@ const links=renderThesisDownloads('PLTR');
 const expected=JSON.parse(process.argv[1]);
 if (!Object.values(expected).every(file=>html.includes(file.id) && links.includes(file.id)) ||
     !html.includes('#gid='+expected.sheets.gid)) throw Error('PLTR · vínculos de descarga antiguos');
-if(full.get('PLTR').version!=='PLTR · 2026-12-29 · 9.4.7 · Continuidad' || !links.includes('spreadsheets/d/') || links.includes('Excel') ||
-   !['Ensayo condicionado','PLTR/index.html#e9.10.1','188,43','93,09','448,64','20,39','1,37','19,79','10,32'].every(v=>html.includes(v))) throw Error('PLTR · promoción no conciliada');
+if(full.get('PLTR').version!=='PLTR · 2026-12-30 · 9.4.7 · Capital y madurez' || !links.includes('spreadsheets/d/') || links.includes('Excel') ||
+   !['Ensayo condicionado','PLTR/index.html#e9.10.1','202,60','100,09','483,69','22,20','2,84','18,76','11,95'].every(v=>html.includes(v))) throw Error('PLTR · promoción no conciliada');
 """,json.dumps(snapshot["downloads"])],cwd=target,check=True)
     print("PLTR · 389 posiciones · cuatro escenarios · lectura y ficha conciliadas")
 
