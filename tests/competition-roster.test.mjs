@@ -394,3 +394,21 @@ test("IL-R003 admits one provisional row only with its dated independent report"
  assert.throws(()=>globalCycleRecord({...active,trades:[{...trade,at:trade.decision}]}));
  assert.throws(()=>globalCycleRecord({...active,trades:[{...trade,id:"XNYS.DINO"}]}));
 });
+
+test("Pages counts the single bounded IL-R003 summary through all four packaging checks",()=>{
+ const workflow=readFileSync(new URL("../.github/workflows/pages.yml",import.meta.url),"utf8");
+ const pack=workflow.split("- name: Build allowlisted static package")[1].split("- name: Validate and package the exact")[0];
+ const cp=pack.split("\n").map(line=>line.trim()).filter(line=>line.startsWith("cp "));
+ const copied=cp.flatMap(line=>{
+  const parts=line.split(/\s+/);
+  return parts.slice(1,-1).map(path=>parts.at(-1)+path.split("/").at(-1));
+ });
+ assert.equal(copied.length,new Set(copied).size);
+ assert.ok(!copied.some(path=>path.includes("ledger.json")&&!path.includes("fx-forecast-ledger.json")));
+ const generated=[...pack.matchAll(/(?:> |--output |--signals-output )(dist\/data\/[\w.-]+\.json)/g)].map(m=>m[1]);
+ assert.equal(generated.filter(x=>x==="dist/data/il-r003-paper.json").length,1);
+ assert.ok(pack.includes("test -s dist/data/il-r003-paper.json"));
+ const initial=copied.length+generated.length+1; // One PDF for the HIMS historical preview.
+ const checks=[...workflow.matchAll(/wc -l\)" -eq (\d+)/g)].map(m=>Number(m[1]));
+ assert.deepEqual(checks,[initial,initial+4,initial+5,initial+6]);
+});
