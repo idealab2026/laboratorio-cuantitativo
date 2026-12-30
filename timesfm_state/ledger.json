@@ -222,6 +222,10 @@
         {
           "date": "2026-12-29",
           "nav": 100876.34425868977
+        },
+        {
+          "date": "2026-12-30",
+          "nav": 100357.71280232623
         }
       ],
       "events": [
@@ -250,7 +254,7 @@
           "type": "inactive_mark_only_no_execution"
         }
       ],
-      "nav": 100876.34425868977,
+      "nav": 100357.71280232623,
       "pending": [],
       "positions": {
         "SPY": {
@@ -487,6 +491,10 @@
         {
           "date": "2026-12-29",
           "nav": 100493.06831973503
+        },
+        {
+          "date": "2026-12-30",
+          "nav": 100232.82683544619
         }
       ],
       "events": [
@@ -1069,7 +1077,7 @@
           "ticker": "TFC"
         }
       ],
-      "nav": 100493.06831973503,
+      "nav": 100232.82683544619,
       "pending": [],
       "positions": {
         "HIG": {
@@ -1701,6 +1709,10 @@
     {
       "date": "2026-12-29",
       "nav": 100493.06831973503
+    },
+    {
+      "date": "2026-12-30",
+      "nav": 100232.82683544619
     }
   ],
   "first_session": "2026-10-16",
@@ -1936,11 +1948,22 @@
       "session": "2026-12-29",
       "sha256": "fadf42d9a306d1338e1ae753e4d6defb986663f7980983b0eed1347beddd1513",
       "source": "yfinance_unadjusted_daily_close"
+    },
+    "2026-12-30": {
+      "close_usd_per_eur": 1.0599957704544067,
+      "entry_usd_per_eur": 1.0675777196884155,
+      "observed_at_utc": "2026-12-30T23:12:22.029564+00:00",
+      "origin": "timesfm_daily_state",
+      "pair": "EURUSD=X",
+      "previous": "2026-12-29",
+      "session": "2026-12-30",
+      "sha256": "f83baf58eb20d0022ccaa4906f0584a49e32c10093cabbb20019b48bf96d7a8b",
+      "source": "yfinance_unadjusted_daily_close"
     }
   },
   "fx_method": "previous_XNYS_session_EURUSD_close_at_open; current_EURUSD_close_at_mark",
   "initial_capital": 100000.0,
-  "last_session": "2026-12-29",
+  "last_session": "2026-12-30",
   "last_signal_session": "2026-12-24",
   "missed_weekly_signal_sessions": [
     "2026-11-13"
