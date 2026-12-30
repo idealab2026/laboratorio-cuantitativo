@@ -1,6 +1,6 @@
 import {MARKET_94_OUTLINE} from "./thesis-reader.mjs?v=5acc306e6d91";
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, debateHistoryTrack, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=d6e2292aa09c";
+import {LIVE_REFRESH_MS, readLiveAttempts, readOperationalClock, firstSessionActivity, debateHistoryTrack, buildIndividualTimelineRows, renderLiveSession, sessionToday} from "./live-session.mjs?v=0b5c75784a36";
 import {reviseRecord94,fitTechnicalProse,renderThesisReport,verifyFullReports,verifyProvisionalReports,THESIS_FRAMEWORK,renderThesisFramework,mountThesisMethod,renderThesisDownloads,updateValuationSearch,valuationExample,renderValuationReadout} from "./thesis-report.mjs?v=245e21308ffe";
 import {verifyFinancialSankeys} from "./financial-sankey.mjs?v=8703c77268d8";
 import {verifyOriginalPaper} from "./original-paper.mjs?v=b3bc3e329391";
@@ -962,7 +962,8 @@ function operationalClockHTML(day){
    '<summary><strong>'+esc(slot)+' · '+esc(label)+'</strong><span>'+
    esc(weeklyClosed.length?(weeklyRemaining.length?
     "Ventas semanales parciales · quedan posiciones abiertas":"Ventas semanales completadas"):
-    exitAwaiting?"Salida semanal paper pendiente · no liquidada":labels[lane.status]||lane.status)+
+    exitAwaiting?"Salida semanal paper pendiente · no liquidada":
+    firstSessionActivity(slot,doc,state.originalPaper)?.state||labels[lane.status]||lane.status)+
    '</span><small>'+(weeklyClosed.length?
     weeklyClosed.length+' ventas · '+weeklyRemaining.length+' pendientes':
     exitAwaiting?esc(String(weeklyExit.required_count))+' posiciones por cerrar':
@@ -2379,7 +2380,7 @@ function liveSessionHTML(){
    .map(entry=>({slot:entry.slot,name:originalStrategyName(entry),group:entry.group})):null;
  return renderLiveSession(currentSession(),liveSessionData,Date.now(),
   state.executionHistoryStatus==="pending",roster?.length??null,
-  {clock:operationClock,clockError:operationClockError,roster,debate:state.debatePaper,gs:state.gsQuantPaper,signals:signalFeed,audit:state.operationsAudit});
+  {clock:operationClock,clockError:operationClockError,roster,originalPaper:state.originalPaper,debate:state.debatePaper,gs:state.gsQuantPaper,signals:signalFeed,audit:state.operationsAudit});
 }
 function paintLiveSession(){
  const panel=$("monitoring-live-status");

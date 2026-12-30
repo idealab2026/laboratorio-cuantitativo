@@ -493,6 +493,35 @@ test("GS long sales and short openings do not share an invented acquisition cost
  assert.equal(inconsistent({ticker:"ABC",price:110,quantity:2}),null);
 });
 
+test("Only a verified first close explains an empty opening on Ichimoku admission day",()=>{
+ const day="2026-12-30",previous="2026-12-29",now=Date.parse(day+"T12:00:00Z");
+ const dayPlan={from:day,through:day,days:{[day]:{open:day+"T14:30:00Z",close:day+"T21:00:00Z",
+  lanes:[{workflow:classic,slots:["IL-057","IL-068"],due:[day+"T23:47:00Z"]}]}}};
+ const session=sessionToday(dayPlan,now);
+ const ids=["IL-057","IL-068"];
+ const empty={status:"source_stale_or_unavailable",planned:0,observed:0,orders:[],
+  holdings_count:0,source_session:null,exit_only_ready:false};
+ const clock={schema:"midas.operational_clock.v1",session:day,previous_session:previous,
+  checked_at_utc:day+"T11:36:11Z",slots:Object.fromEntries(ids.map(id=>[id,empty]))};
+ const awaiting=new Map(ids.map(id=>[id,{awaiting:true,session_count:0,initial_capital:100000}]));
+ const render=(paper,doc=clock)=>renderLiveSession(session,{date:day,status:"ok",checked:now,attempts:[]},
+  now,false,2,{clock:doc,originalPaper:paper});
+ const html=render({awaiting});
+ assert.equal((html.match(/session-flat-status waiting">Primer cierre pendiente/g)||[]).length,2);
+ assert.doesNotMatch(html,/Libro no vigente|data-session-record="fill"/);
+ const marked={bySlot:new Map(ids.map(id=>[id,{first_session:day,last_session:day,history:[{date:day,nav:100000}]}]))};
+ assert.equal((render(marked).match(/session-flat-status success">Primer cierre registrado/g)||[]).length,2);
+ assert.match(render(null),/Libro no vigente/);
+ for(const conflict of [{holdings_count:1},{observed:1},{planned:1},{source_session:previous},{fills_count:1}]){
+  const failed=render({awaiting},{...clock,slots:{"IL-068":{...empty,...conflict}}});
+  assert.match(failed,/Libro no vigente/);
+  assert.doesNotMatch(failed,/Primer cierre pendiente/);
+ }
+ const later={...clock,session:"2026-12-31",previous_session:day};
+ const rows=buildIndividualTimelineRows({...session,date:later.session},[],{clock:later,originalPaper:{awaiting}},now+86400000);
+ assert.ok(rows.every(r=>r.activity.tone==="failure"));
+});
+
 test("Only matching dated evidence explains an inactive TFG or genetic lane",()=>{
  const now=Date.parse(date+"T14:00:00Z"), session=sessionToday(plan,now);
  const previous="2026-11-04", friday="2026-10-30";
