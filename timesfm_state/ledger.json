@@ -226,6 +226,10 @@
         {
           "date": "2026-12-30",
           "nav": 100357.71280232623
+        },
+        {
+          "date": "2026-12-31",
+          "nav": 100130.91992181598
         }
       ],
       "events": [
@@ -254,7 +258,7 @@
           "type": "inactive_mark_only_no_execution"
         }
       ],
-      "nav": 100357.71280232623,
+      "nav": 100130.91992181598,
       "pending": [],
       "positions": {
         "SPY": {
@@ -495,6 +499,10 @@
         {
           "date": "2026-12-30",
           "nav": 100232.82683544619
+        },
+        {
+          "date": "2026-12-31",
+          "nav": 100201.3363825505
         }
       ],
       "events": [
@@ -1101,7 +1109,7 @@
           "ticker": "TFC"
         }
       ],
-      "nav": 100232.82683544619,
+      "nav": 100201.3363825505,
       "pending": [],
       "positions": {},
       "trades": [
@@ -1754,6 +1762,10 @@
     {
       "date": "2026-12-30",
       "nav": 100232.82683544619
+    },
+    {
+      "date": "2026-12-31",
+      "nav": 100201.3363825505
     }
   ],
   "first_session": "2026-10-16",
@@ -2051,11 +2063,22 @@
       "session": "2026-12-30",
       "sha256": "f83baf58eb20d0022ccaa4906f0584a49e32c10093cabbb20019b48bf96d7a8b",
       "source": "yfinance_unadjusted_daily_close"
+    },
+    "2026-12-31": {
+      "close_usd_per_eur": 1.0539628267288208,
+      "entry_usd_per_eur": 1.062925100326538,
+      "observed_at_utc": "2026-12-31T22:36:41.641583+00:00",
+      "origin": "timesfm_state",
+      "pair": "EURUSD=X",
+      "previous": "2026-12-30",
+      "session": "2026-12-31",
+      "sha256": "b6a298a847a5b4e0cb020b3a2c46b856687c7c97e60cfffc775c17194f8906fa",
+      "source": "yfinance_unadjusted_daily_close"
     }
   },
   "fx_method": "previous_XNYS_session_EURUSD_close_at_open; current_EURUSD_close_at_mark",
   "initial_capital": 100000.0,
-  "last_session": "2026-12-30",
+  "last_session": "2026-12-31",
   "last_signal_session": "2026-12-24",
   "missed_weekly_signal_sessions": [
     "2026-11-13"
