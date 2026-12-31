@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-31T22:36:42.494407+00:00",
+  "generated_at_utc": "2026-12-31T22:37:17.315381+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 20,
@@ -6674,11 +6674,11 @@
       "group": "capital_cycle_demo",
       "status": "demo_con_diario",
       "first_session": "2026-09-30",
-      "last_session": "2026-12-30",
+      "last_session": "2026-12-31",
       "initial_capital": 100000.0,
-      "last_equity": 97691.27708392483,
-      "return_pct": -2.308723,
-      "day_return_pct": -1.165703,
+      "last_equity": 97189.63526656716,
+      "return_pct": -2.810365,
+      "day_return_pct": -0.513497,
       "currency": "USD",
       "equity_history": [
         {
@@ -6936,11 +6936,15 @@
         {
           "date": "2026-12-30",
           "nav": 97691.27708392483
+        },
+        {
+          "date": "2026-12-31",
+          "nav": 97189.63526656716
         }
       ],
       "note": "Capital Cycle v1: underinvestment multianual + calidad + valoración normalizada + confirmación 6/12 meses; rebalance mensual y fills next-open. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
-      "activity_state": "active",
-      "activity_label": "12 posiciones abiertas",
+      "activity_state": "active_pending",
+      "activity_label": "12 posiciones · 4 órdenes pendientes",
       "activity_tickers": [
         "ADI",
         "CF",
@@ -6956,7 +6960,7 @@
         "SWKS"
       ],
       "open_positions_count": 12,
-      "pending_orders_count": 0,
+      "pending_orders_count": 4,
       "source_quarantine_sessions": [
         "2026-12-02",
         "2026-12-03",
@@ -6966,10 +6970,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 64,
-      "annualized_volatility_pct": 21.230544,
+      "risk_observations": 65,
+      "annualized_volatility_pct": 21.083373,
       "max_drawdown_pct": -13.067102,
-      "sharpe_0rf": -0.335233
+      "sharpe_0rf": -0.428199
     },
     {
       "id": "buy_the_dip_corpus_2026_v0",
