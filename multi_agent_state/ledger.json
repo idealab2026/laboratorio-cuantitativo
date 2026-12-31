@@ -317,6 +317,56 @@
         "DVN",
         "F"
       ]
+    },
+    {
+      "benchmark_return_5": -0.01501829,
+      "debate": [],
+      "issued_at_utc": "2026-12-31T22:43:20.655745+00:00",
+      "llm": false,
+      "model": "deterministic-debate-v1",
+      "reason": "RISK_OR_SIGNAL_REJECTED",
+      "session": "2026-12-31",
+      "source_sha256": "5d6fe6944628493cf0192b89041887930dd613153462a73bc86149ee97501b7c",
+      "source_views": [
+        {
+          "available_at_utc": "2026-12-23T22:53:40+00:00",
+          "effective_sha256": "fec7421fd31fc0ec6f338cc67e974cb37f7f786a2deaabff59c990dae89e17d6",
+          "session": "2026-12-23",
+          "view_sha256": "51daf123bd7c392a3e6049f4c57f1bfd2dc4bf2d9345a50bed243cd35fd3eacf"
+        },
+        {
+          "available_at_utc": "2026-12-24T19:38:56+00:00",
+          "effective_sha256": "4943db19cfeb0bbf3bedfcfd5dedf1b5953e32b7bcc8218d8d283129faf955b8",
+          "session": "2026-12-24",
+          "view_sha256": "da0370839ba8b7834ba413723ad3ca398b4d0cf9616f465c6aa234deb39d9ef0"
+        },
+        {
+          "available_at_utc": "2026-12-29T04:37:01+00:00",
+          "effective_sha256": "dac8234055533ab36f37876005327832e820474d39d8a0ac8f3fb643127b6c9e",
+          "session": "2026-12-28",
+          "view_sha256": "9326c887ee6fa88e2a57c98e5343c8c8a7fb85a6cd07ee07ba1367fd2e97ce24"
+        },
+        {
+          "available_at_utc": "2026-12-30T03:27:00+00:00",
+          "effective_sha256": "8aae236bb243a2b0c9eb197545ffb6e7e0ec1bc766e36ca31282ab7f7a0ead6b",
+          "session": "2026-12-29",
+          "view_sha256": "3f91ecd2c65f6247b4c9f32e337e4cb81fc07fc837932af01df8cec58d69bc2d"
+        },
+        {
+          "available_at_utc": "2026-12-30T23:09:54+00:00",
+          "effective_sha256": "c863480afda83b3c180a44c4b15e1c033af34327c87ebebc0192db664e807c70",
+          "session": "2026-12-30",
+          "view_sha256": "237d5945e3c5f1d743087301a6a89a1a4449622d580cb17f3eecc9a84dff15e6"
+        },
+        {
+          "available_at_utc": "2026-12-31T22:35:27+00:00",
+          "effective_sha256": "5d6fe6944628493cf0192b89041887930dd613153462a73bc86149ee97501b7c",
+          "session": "2026-12-31",
+          "view_sha256": "5700fdf97747975432b9d1267366eeda10224f37a1a4abf75b9bc504314fcdb8"
+        }
+      ],
+      "target_session": "2027-01-04",
+      "targets": []
     }
   ],
   "events": [
@@ -715,6 +765,13 @@
       "positions": 5,
       "recorded_at_utc": "2026-12-30T23:17:42.674440+00:00",
       "session": "2026-12-30"
+    },
+    {
+      "cash": 9759.89267831,
+      "nav": 97424.06606972,
+      "positions": 5,
+      "recorded_at_utc": "2026-12-31T22:43:20.655745+00:00",
+      "session": "2026-12-31"
     }
   ],
   "holdings": {
@@ -724,8 +781,13 @@
     "HPQ": 537.422974,
     "TMUS": 101.04542
   },
-  "last_session": "2026-12-30",
-  "pending": null,
+  "last_session": "2026-12-31",
+  "pending": {
+    "decided_at": "2026-12-31",
+    "issued_at_utc": "2026-12-31T22:43:20.655745+00:00",
+    "target_session": "2027-01-04",
+    "targets": []
+  },
   "schema": "idealab_debate_alpha_paper_v1",
   "source_chain": [
     {
@@ -815,9 +877,13 @@
     {
       "session": "2026-12-30",
       "sha256": "c863480afda83b3c180a44c4b15e1c033af34327c87ebebc0192db664e807c70"
+    },
+    {
+      "session": "2026-12-31",
+      "sha256": "5d6fe6944628493cf0192b89041887930dd613153462a73bc86149ee97501b7c"
     }
   ],
-  "state_sha256": "397dfed73cc39486bc5b6d16cb6bd9ef804a1f1a68a984c6c310da69833eb2cd",
+  "state_sha256": "f18fcf13a3594e98a3d4a8d5bf1ace5c0b4ece4d5e018aa2a6b4a5e126fec4f2",
   "status": "prospective_paper",
   "version": "deterministic-debate-v1"
 }
