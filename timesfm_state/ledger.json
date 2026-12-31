@@ -270,7 +270,7 @@
       "trades": []
     },
     "timesfm": {
-      "cash": 75338.78350968176,
+      "cash": 100201.3363825505,
       "equity": [
         {
           "date": "2026-10-16",
@@ -1075,30 +1075,35 @@
           "shares": 312.260569,
           "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629",
           "ticker": "TFC"
+        },
+        {
+          "date": "2026-12-31",
+          "event": "sell",
+          "execution": "forward_observed_preclose",
+          "idempotency_key": "IL-040:2026-12-31:exit_symbol:timesfm_eur_forward_v1:HIG",
+          "lock_sha256": "4959db905178cc4f6d97ead21afe919ae671a75a9baec2195e31b29edeb2806f",
+          "observed_at_utc": "2026-12-31T20:55:14.562531Z",
+          "price_eur": 121.47669295659362,
+          "quote_at_utc": "2026-12-31T20:55:00Z",
+          "source_commit": "22030efc226adf437c1f10d24da5f431ed817446",
+          "ticker": "HIG"
+        },
+        {
+          "date": "2026-12-31",
+          "event": "sell",
+          "execution": "forward_observed_preclose",
+          "idempotency_key": "IL-040:2026-12-31:exit_symbol:timesfm_eur_forward_v1:TFC",
+          "lock_sha256": "4959db905178cc4f6d97ead21afe919ae671a75a9baec2195e31b29edeb2806f",
+          "observed_at_utc": "2026-12-31T20:55:16.766716Z",
+          "price_eur": 39.547467965779575,
+          "quote_at_utc": "2026-12-31T20:55:00Z",
+          "source_commit": "22030efc226adf437c1f10d24da5f431ed817446",
+          "ticker": "TFC"
         }
       ],
       "nav": 100232.82683544619,
       "pending": [],
-      "positions": {
-        "HIG": {
-          "cost_eur": 12556.463913803542,
-          "dividends_eur": 0.0,
-          "entry_date": "2026-12-28",
-          "entry_fx": 1.067463755607605,
-          "entry_price_eur": 121.53089517211112,
-          "shares": 103.215894,
-          "signal_date": "2026-12-24"
-        },
-        "TFC": {
-          "cost_eur": 12556.463890720424,
-          "dividends_eur": 0.0,
-          "entry_date": "2026-12-28",
-          "entry_fx": 1.067463755607605,
-          "entry_price_eur": 40.171322338010846,
-          "shares": 312.260569,
-          "signal_date": "2026-12-24"
-        }
-      },
+      "positions": {},
       "trades": [
         {
           "buy_cost_eur": 11428.571404459093,
@@ -1496,6 +1501,42 @@
           "signal_date": "2026-11-06",
           "source_commit": "cf9cebe218d2e9bda2b5b82ca68f98153b846a7f",
           "ticker": "TRMB"
+        },
+        {
+          "buy_cost_eur": 12556.463913803542,
+          "dividends_eur": 0.0,
+          "entry_date": "2026-12-28",
+          "execution": "forward_observed_preclose",
+          "exit_date": "2026-12-31",
+          "fx_usd_per_eur": 1.0544073581695557,
+          "idempotency_key": "IL-040:2026-12-31:exit_symbol:timesfm_eur_forward_v1:HIG",
+          "lock_sha256": "4959db905178cc4f6d97ead21afe919ae671a75a9baec2195e31b29edeb2806f",
+          "net_pnl_eur": -30.676775588905002,
+          "observed_at_utc": "2026-12-31T20:55:14.562531Z",
+          "quote_at_utc": "2026-12-31T20:55:00Z",
+          "sell_proceeds_eur": 12525.787138214637,
+          "shares_at_exit": 103.215894,
+          "signal_date": "2026-12-24",
+          "source_commit": "22030efc226adf437c1f10d24da5f431ed817446",
+          "ticker": "HIG"
+        },
+        {
+          "buy_cost_eur": 12556.463890720424,
+          "dividends_eur": 0.0,
+          "entry_date": "2026-12-28",
+          "execution": "forward_observed_preclose",
+          "exit_date": "2026-12-31",
+          "fx_usd_per_eur": 1.0544073581695557,
+          "idempotency_key": "IL-040:2026-12-31:exit_symbol:timesfm_eur_forward_v1:TFC",
+          "lock_sha256": "4959db905178cc4f6d97ead21afe919ae671a75a9baec2195e31b29edeb2806f",
+          "net_pnl_eur": -219.6981560663262,
+          "observed_at_utc": "2026-12-31T20:55:16.766716Z",
+          "quote_at_utc": "2026-12-31T20:55:00Z",
+          "sell_proceeds_eur": 12336.765734654098,
+          "shares_at_exit": 312.260569,
+          "signal_date": "2026-12-24",
+          "source_commit": "22030efc226adf437c1f10d24da5f431ed817446",
+          "ticker": "TFC"
         }
       ]
     }
@@ -1891,6 +1932,57 @@
       "recorded_at_utc": "2026-12-28T14:37:26.327817Z",
       "session": "2026-12-28",
       "source_commit": "e3cadbdcf7bdb0d4692a01f75a6d05160cf6b629"
+    },
+    "IL-040:2026-12-31:exit:timesfm_eur_forward_v1": {
+      "exit_fx_quote_at_utc": "2026-12-31T20:55:00Z",
+      "exit_fx_usd_per_eur": 1.0544073581695557,
+      "family": "weekly",
+      "fill_tickers": [
+        "HIG",
+        "TFC"
+      ],
+      "fills_count": 2,
+      "lock_sha256": "4959db905178cc4f6d97ead21afe919ae671a75a9baec2195e31b29edeb2806f",
+      "mode": "exit",
+      "observed_sale_evidence_sha256": "6c041136026c314a31733814f677ea96dca858392025773093789022edd2eee0",
+      "quotes_sha256": "725946a914dd58e26455e96c463c0eaae4202f8427e99a6e4def836828d435df",
+      "recorded_at_utc": "2026-12-31T20:55:17.615649Z",
+      "session": "2026-12-31",
+      "source_commit": "22030efc226adf437c1f10d24da5f431ed817446"
+    },
+    "IL-040:2026-12-31:exit_symbol:timesfm_eur_forward_v1:HIG": {
+      "exit_fx_observed_at_utc": "2026-12-31T20:55:13.630776Z",
+      "exit_fx_quote_at_utc": "2026-12-31T20:55:00Z",
+      "exit_fx_usd_per_eur": 1.0544073581695557,
+      "family": "weekly",
+      "fill_tickers": [
+        "HIG"
+      ],
+      "fills_count": 1,
+      "lock_sha256": "4959db905178cc4f6d97ead21afe919ae671a75a9baec2195e31b29edeb2806f",
+      "mode": "exit_symbol",
+      "quotes_sha256": "5dc5da3052faa8317498cfaa5e80a44a32976b63afca053011f46f77628c989b",
+      "recorded_at_utc": "2026-12-31T20:55:17.615649Z",
+      "session": "2026-12-31",
+      "source_commit": "22030efc226adf437c1f10d24da5f431ed817446",
+      "ticker": "HIG"
+    },
+    "IL-040:2026-12-31:exit_symbol:timesfm_eur_forward_v1:TFC": {
+      "exit_fx_observed_at_utc": "2026-12-31T20:55:13.630776Z",
+      "exit_fx_quote_at_utc": "2026-12-31T20:55:00Z",
+      "exit_fx_usd_per_eur": 1.0544073581695557,
+      "family": "weekly",
+      "fill_tickers": [
+        "TFC"
+      ],
+      "fills_count": 1,
+      "lock_sha256": "4959db905178cc4f6d97ead21afe919ae671a75a9baec2195e31b29edeb2806f",
+      "mode": "exit_symbol",
+      "quotes_sha256": "aec0e323848e9d308795e850927e87cb61a0353d95679783f9d738013a92d2cf",
+      "recorded_at_utc": "2026-12-31T20:55:17.615649Z",
+      "session": "2026-12-31",
+      "source_commit": "22030efc226adf437c1f10d24da5f431ed817446",
+      "ticker": "TFC"
     }
   },
   "fx_closes": {
