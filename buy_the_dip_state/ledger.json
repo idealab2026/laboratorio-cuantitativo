@@ -1,6 +1,6 @@
 {
   "benchmark_first_close": 763.989990234375,
-  "benchmark_last_close": 729.6099853515625,
+  "benchmark_last_close": 723.4099731445312,
   "cash": 5181.887551849618,
   "config_hash": "125dabd8eaf1ea4c31f2b26c78d7bd80cb7b3499de37442f9ac881a9b20d1f2f",
   "currency": "USD",
@@ -451,6 +451,13 @@
       "date": "2026-12-30",
       "nav": 97408.28845872,
       "positions": 10
+    },
+    {
+      "benchmark_close": 723.4099731445312,
+      "cash": 5181.887551849618,
+      "date": "2026-12-31",
+      "nav": 96888.90273395645,
+      "positions": 10
     }
   ],
   "events": [
@@ -875,6 +882,14 @@
       "per_share": 0.05,
       "ticker": "CTVA",
       "type": "dividend"
+    },
+    {
+      "date": "2026-12-31",
+      "expected_fill_session": "2027-01-04",
+      "invest_fraction": 0.95,
+      "targets": 10,
+      "ticker": null,
+      "type": "signal"
     }
   ],
   "first_session": "2026-10-01",
@@ -903,8 +918,8 @@
       "source_commit": "185eae9c64f3ef473472b5aa7efaaf28d5cf7e04"
     }
   },
-  "last_session": "2026-12-30",
-  "last_signal_session": "2026-11-30",
+  "last_session": "2026-12-31",
+  "last_signal_session": "2026-12-31",
   "market_hashes": {
     "2026-10-01": "93e8a01065ee5b97ed93450b123f2b28d1ce61e8cd6800fb4602afa8c1fe0487",
     "2026-10-02": "236533ebd1426d2a218fd8f8e1f5308d94f4d9b4a3560585bec28b24599cad19",
@@ -968,10 +983,38 @@
     "2026-12-24": "06ceebb3f2d26c49216684de86067a4b65a2dacb525bb489c9919bc32ac73234",
     "2026-12-28": "a950ef904243dec05dccf4fcca3ed9747d8470d624243060588e0d6c239a679d",
     "2026-12-29": "3e94da90ac76d6cfd93e2c41e26259ea09cfb6ccb44c447e170384ddae7d0cb5",
-    "2026-12-30": "2d65c048423ea921077b3dc16b3a01410a55f6fa17289fdf4e167e573e72038b"
+    "2026-12-30": "2d65c048423ea921077b3dc16b3a01410a55f6fa17289fdf4e167e573e72038b",
+    "2026-12-31": "7c25b66384cf7c12da56ab225f915d3c3f1b0493072df0c6315b2b5f7eabad4e"
   },
-  "nav": 97408.28845872,
-  "pending": null,
+  "nav": 96888.90273395645,
+  "pending": {
+    "expected_fill_session": "2027-01-04",
+    "sectors": {
+      "ALGN": "Health Care",
+      "AOS": "Industrials",
+      "CTSH": "Information Technology",
+      "CTVA": "Materials",
+      "DECK": "Consumer Discretionary",
+      "ELV": "Health Care",
+      "ENPH": "Information Technology",
+      "EPAM": "Information Technology",
+      "PAYC": "Industrials",
+      "PYPL": "Financials"
+    },
+    "signal_date": "2026-12-31",
+    "target_weights": {
+      "ALGN": 0.09473779500132666,
+      "AOS": 0.12374711701140034,
+      "CTSH": 0.09402654500729088,
+      "CTVA": 0.10903502501478844,
+      "DECK": 0.10237365818098575,
+      "ELV": 0.09163055447316534,
+      "ENPH": 0.07072851802910336,
+      "EPAM": 0.09173752035468634,
+      "PAYC": 0.07627069854279417,
+      "PYPL": 0.09571256838445864
+    }
+  },
   "positions": {
     "ALGN": {
       "entry_date": "2026-10-02",
@@ -1517,6 +1560,167 @@
         "EPAM": 0.08924633700278291,
         "PAYC": 0.08064640690003538,
         "PYPL": 0.08566083100808299
+      }
+    },
+    {
+      "coverage": {
+        "entry_eligible": 60,
+        "financials_scored": 69,
+        "frozen_universe": 503,
+        "fundamental_failures": 10,
+        "fundamental_usable": 472,
+        "price_failures": 20,
+        "price_usable": 482,
+        "scored": 472
+      },
+      "date": "2026-12-31",
+      "excluded_count": 31,
+      "exit_reasons": {},
+      "expected_fill_session": "2027-01-04",
+      "invest_fraction": 0.95,
+      "selected": [
+        {
+          "capital_allocation_score": 85.3846,
+          "catalyst_votes": 2,
+          "composite_score": 77.6923,
+          "dislocation_score": 73.4615,
+          "latest_statement_period": "2025-12-31",
+          "quality_score": 73.8462,
+          "sector": "Materials",
+          "ticker": "CTVA",
+          "valuation_score": 98.0769,
+          "volatility_1y": 0.414698,
+          "weight": 0.10903503
+        },
+        {
+          "capital_allocation_score": 86.25,
+          "catalyst_votes": 4,
+          "composite_score": 76.8728,
+          "dislocation_score": 82.6471,
+          "latest_statement_period": "2025-12-31",
+          "quality_score": 42.6258,
+          "sector": "Information Technology",
+          "ticker": "EPAM",
+          "valuation_score": 89.6025,
+          "volatility_1y": 0.561499,
+          "weight": 0.09173752
+        },
+        {
+          "capital_allocation_score": 73.5,
+          "catalyst_votes": 2,
+          "composite_score": 75.7949,
+          "dislocation_score": 89.5,
+          "latest_statement_period": "2026-03-31",
+          "quality_score": 82.8012,
+          "sector": "Consumer Discretionary",
+          "ticker": "DECK",
+          "valuation_score": 81.0321,
+          "volatility_1y": 0.426123,
+          "weight": 0.10237366
+        },
+        {
+          "capital_allocation_score": 80.2667,
+          "catalyst_votes": 2,
+          "composite_score": 75.6192,
+          "dislocation_score": 87.4,
+          "latest_statement_period": "2025-12-31",
+          "quality_score": 71.0272,
+          "sector": "Industrials",
+          "ticker": "AOS",
+          "valuation_score": 86.3125,
+          "volatility_1y": 0.288942,
+          "weight": 0.12374712
+        },
+        {
+          "capital_allocation_score": 79.5588,
+          "catalyst_votes": 1,
+          "composite_score": 74.7113,
+          "dislocation_score": 99.2647,
+          "latest_statement_period": "2025-12-31",
+          "quality_score": 57.1193,
+          "sector": "Information Technology",
+          "ticker": "ENPH",
+          "valuation_score": 95.0023,
+          "volatility_1y": 0.842769,
+          "weight": 0.07072852
+        },
+        {
+          "capital_allocation_score": 78.3088,
+          "catalyst_votes": 4,
+          "composite_score": 73.353,
+          "dislocation_score": 61.6912,
+          "latest_statement_period": "2025-12-31",
+          "quality_score": 53.524,
+          "sector": "Information Technology",
+          "ticker": "CTSH",
+          "valuation_score": 88.5455,
+          "volatility_1y": 0.443121,
+          "weight": 0.09402655
+        },
+        {
+          "capital_allocation_score": 64.2029,
+          "catalyst_votes": 5,
+          "composite_score": 73.3383,
+          "dislocation_score": 91.3768,
+          "latest_statement_period": "2025-12-31",
+          "quality_score": 57.1872,
+          "sector": "Financials",
+          "ticker": "PYPL",
+          "valuation_score": 63.3168,
+          "volatility_1y": 0.427304,
+          "weight": 0.09571257
+        },
+        {
+          "capital_allocation_score": 65.1754,
+          "catalyst_votes": 2,
+          "composite_score": 71.894,
+          "dislocation_score": 95.7895,
+          "latest_statement_period": "2025-12-31",
+          "quality_score": 61.5789,
+          "sector": "Health Care",
+          "ticker": "ALGN",
+          "valuation_score": 82.1465,
+          "volatility_1y": 0.402787,
+          "weight": 0.0947378
+        },
+        {
+          "capital_allocation_score": 75.7018,
+          "catalyst_votes": 3,
+          "composite_score": 68.6292,
+          "dislocation_score": 79.0351,
+          "latest_statement_period": "2025-12-31",
+          "quality_score": 42.5978,
+          "sector": "Health Care",
+          "ticker": "ELV",
+          "valuation_score": 79.8246,
+          "volatility_1y": 0.357526,
+          "weight": 0.09163055
+        },
+        {
+          "capital_allocation_score": 74.0667,
+          "catalyst_votes": 5,
+          "composite_score": 67.1806,
+          "dislocation_score": 48.4667,
+          "latest_statement_period": "2025-12-31",
+          "quality_score": 81.7718,
+          "sector": "Industrials",
+          "ticker": "PAYC",
+          "valuation_score": 50.0764,
+          "volatility_1y": 0.473819,
+          "weight": 0.0762707
+        }
+      ],
+      "target_weights": {
+        "ALGN": 0.09473779500132666,
+        "AOS": 0.12374711701140034,
+        "CTSH": 0.09402654500729088,
+        "CTVA": 0.10903502501478844,
+        "DECK": 0.10237365818098575,
+        "ELV": 0.09163055447316534,
+        "ENPH": 0.07072851802910336,
+        "EPAM": 0.09173752035468634,
+        "PAYC": 0.07627069854279417,
+        "PYPL": 0.09571256838445864
       }
     }
   ],

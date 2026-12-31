@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-31T22:37:17.315381+00:00",
+  "generated_at_utc": "2026-12-31T22:37:23.004282+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 20,
@@ -6982,11 +6982,11 @@
       "group": "buy_the_dip_demo",
       "status": "demo_con_diario",
       "first_session": "2026-10-01",
-      "last_session": "2026-12-30",
+      "last_session": "2026-12-31",
       "initial_capital": 100000.0,
-      "last_equity": 97408.28845872,
-      "return_pct": -2.591712,
-      "day_return_pct": -1.127011,
+      "last_equity": 96888.90273395645,
+      "return_pct": -3.111097,
+      "day_return_pct": -0.533205,
       "currency": "USD",
       "equity_history": [
         {
@@ -7240,11 +7240,15 @@
         {
           "date": "2026-12-30",
           "nav": 97408.28845872
+        },
+        {
+          "date": "2026-12-31",
+          "nav": 96888.90273395645
         }
       ],
       "note": "Buy The Dip corpus v0: deep value + special situations; valoración, calidad, capital allocation, dislocación y catalizadores; decisión mensual y fills next-open. Datos históricos corregidos para 2026-12-02, 2026-12-03, 2026-12-04; impacto individual pendiente de revisión.",
-      "activity_state": "active",
-      "activity_label": "10 posiciones abiertas",
+      "activity_state": "active_pending",
+      "activity_label": "10 posiciones · 4 órdenes pendientes",
       "activity_tickers": [
         "ALGN",
         "AOS",
@@ -7255,10 +7259,12 @@
         "ENPH",
         "EPAM",
         "PAYC",
-        "PYPL"
+        "PYPL",
+        "expected_fill_session",
+        "sectors"
       ],
       "open_positions_count": 10,
-      "pending_orders_count": 0,
+      "pending_orders_count": 4,
       "source_quarantine_sessions": [
         "2026-12-02",
         "2026-12-03",
@@ -7268,10 +7274,10 @@
       "comparison_universe_id": null,
       "comparison_universe_symbols": null,
       "comparison_exclusion_reason": "Impacto de datos históricos corregidos pendiente de revisión individual",
-      "risk_observations": 63,
-      "annualized_volatility_pct": 23.611299,
+      "risk_observations": 64,
+      "annualized_volatility_pct": 23.441601,
       "max_drawdown_pct": -15.12499,
-      "sharpe_0rf": -0.335629
+      "sharpe_0rf": -0.423677
     },
     {
       "id": "timesfm_2p5_eur_paper",
