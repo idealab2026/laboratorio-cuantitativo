@@ -8,6 +8,19 @@ const published=JSON.parse(readFileSync(new URL("../data/thesis-reports.json",im
 const allowed=new Set(theses.records.map(r=>r.ticker));
 const full=verifyFullReports(published,allowed);
 
+test("Full reports accept more than 25 approved issuers and retain one document per registered ticker",()=>{
+ const template=full.get("MSFT");
+ const reports=Array.from({length:26},(_,i)=>({...template,ticker:"TEST"+i}));
+ const issuers=new Set(reports.map(r=>r.ticker));
+ const verify=rows=>verifyFullReports({schema:published.schema,reports:rows},issuers);
+ assert.deepEqual([...verify(reports).keys()],[...issuers]);
+ const first25=reports.slice(0,25);
+ assert.throws(()=>verify([...first25,reports[0]]),/Informe no aprobado/);
+ assert.throws(()=>verify([...first25,{...reports[25],ticker:"UNKNOWN"}]),/Informe no aprobado/);
+ assert.throws(()=>verify([...first25,{...reports[25],publication_gate:"pending"}]),/Informe no aprobado/);
+ assert.throws(()=>verify([...reports,reports[0]]),/Catálogo de informes íntegros inválido/);
+});
+
 test("HIMS QA11 separates conditional continuity from total-loss stress and preserves dated economics",async()=>{
  const {verifyPublicTheses,valuationHorizonYears}=await import("../src/public-theses.mjs");
  const row=theses.records.find(r=>r.ticker==="HIMS"),report=full.get("HIMS");
