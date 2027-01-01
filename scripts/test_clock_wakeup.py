@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 import tempfile
@@ -7,6 +8,80 @@ from pathlib import Path
 from unittest.mock import patch
 
 import clock_wakeup as wakeup
+
+
+class CycleBackupTest(unittest.TestCase):
+    def seal_fixture(self):
+        self.ledger.pop("sha256", None)
+        raw = json.dumps(self.ledger, sort_keys=True, separators=(",", ":"))
+        self.ledger["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
+
+    def setUp(self):
+        self.obs = datetime(2026, 12, 31, 21, 28, tzinfo=timezone.utc)
+        self.confirm = self.obs + timedelta(hours=1)
+        self.ledger = dict(schema="midas.il-r003.prospective.v1", id="IL-R003",
+                           mode="paper", closes=[], stage=None)
+        self.seal_fixture()
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = Path(tmp.name) / "state.json"
+        self.state = {}
+
+    def run_at(self, now):
+        return wakeup.cycle_backup(self.state, self.path, clock=lambda: now)
+
+    def test_calendar_and_deadlines(self):
+        with patch.object(wakeup, "remote_file") as read:
+            for now in (self.obs - timedelta(days=1), self.obs + timedelta(days=1),
+                        self.obs.replace(minute=21), self.obs.replace(minute=46),
+                        self.confirm.replace(minute=19), self.confirm.replace(minute=54),
+                        self.confirm.replace(hour=23)):
+                self.assertIsNone(self.run_at(now))
+            read.assert_not_called()
+        for date in ("2027-07-30", "2027-11-26"):
+            now = datetime.fromisoformat(date + "T21:28:00+00:00")
+            self.assertEqual(wakeup.cycle_window(now, wakeup.market_window(now)), "observe")
+
+    def test_dispatch_once_per_phase_and_verify_receipt(self):
+        with patch.object(wakeup, "remote_file", return_value=self.ledger), \
+             patch.object(wakeup, "active", return_value=False), \
+             patch.object(wakeup, "command", return_value="") as cmd:
+            for now, phase in ((self.obs, "observe"), (self.confirm, "confirm")):
+                self.assertEqual(self.run_at(now)["key"], "2026-12-31:il-r003:" + phase)
+                self.assertEqual(self.run_at(now)["status"], "requested_unconfirmed")
+                if phase == "observe":
+                    self.ledger["stage"] = {"date": "2026-12-31"}
+                else:
+                    self.ledger["closes"].append({"date": "2026-12-31"})
+                self.seal_fixture()
+                self.assertEqual(self.run_at(now)["status"], "recorded")
+            self.assertEqual(cmd.call_count, 2)
+            cmd.assert_called_with("gh", "workflow", "run", "il_r003.yml", "--repo",
+                                   wakeup.REPO, "--ref", "main")
+
+    def test_active_corrupt_or_late_must_not_dispatch(self):
+        with patch.object(wakeup, "remote_file", return_value=self.ledger), \
+             patch.object(wakeup, "active", return_value=True) as active, \
+             patch.object(wakeup, "dispatch") as sent:
+            self.assertEqual(self.run_at(self.obs)["status"], "operator_active")
+            active.return_value = False
+            times = iter((self.obs, self.confirm))
+            result = wakeup.cycle_backup(self.state, self.path, clock=lambda: next(times))
+            self.assertEqual(result["status"], "dispatch_window_elapsed")
+            self.ledger["sha256"] = ""
+            with self.assertRaises(ValueError):
+                self.run_at(self.obs)
+            sent.assert_not_called()
+
+    def test_primary_capture_result_survives_cycle_failure(self):
+        with patch.object(wakeup.sys, "argv", ["watchdog", "--state", str(self.path)]), \
+             patch.dict(wakeup.os.environ), patch.object(wakeup, "command", side_effect=["", '{"login":"idealab2026"}']), \
+             patch.object(wakeup, "tick", return_value={"status": "source_current"}), \
+             patch.object(wakeup, "cycle_backup", side_effect=ValueError("test")):
+            wakeup.main()
+        state = json.loads(self.path.read_text())
+        self.assertEqual(state["last_check"]["status"], "source_current")
+        self.assertEqual(state["last_cycle_error"]["error_type"], "ValueError")
 
 
 class ClockWakeupTest(unittest.TestCase):

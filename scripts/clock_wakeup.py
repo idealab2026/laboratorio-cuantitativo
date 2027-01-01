@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import base64
 import fcntl
+import hashlib
 import json
 import os
 import re
@@ -30,6 +31,7 @@ API = "repos/" + REPO
 CLOCK = "operational-clock.yml"
 BACKUP = "preopen-clock-backup.yml"
 CAPTURE = "market_data_xnys.yml"
+GLOBAL_CYCLE = "il_r003.yml"
 
 
 def command(*args):
@@ -296,6 +298,54 @@ def tick(state, path, *, clock=lambda: datetime.now(timezone.utc)):
     return capture_tick(state, path, now, clock)
 
 
+def cycle_window(now, market):
+    """Leave time for the scheduled 21:21 and 22:19 UTC runs and runner setup."""
+    if not market or now < market["close"] or market["session"] < "2026-12-31":
+        return None
+    utc = now.astimezone(timezone.utc)
+    if utc.date().isoformat() != market["session"]:
+        return None
+    if utc.hour == 21 and 26 <= utc.minute < 46:
+        return "observe"
+    if utc.hour == 22 and 24 <= utc.minute < 54:
+        return "confirm"
+    return None
+
+
+def cycle_backup(state, path, *, clock=lambda: datetime.now(timezone.utc)):
+    """Only wake the existing prospective operator. It owns all data and cutoffs."""
+    now = clock()
+    if now.astimezone(timezone.utc).hour not in (21, 22):
+        return None
+    market = market_window(now)
+    phase = cycle_window(now, market)
+    if not phase:
+        return None
+    session = market["session"]
+    key = f"{session}:il-r003:{phase}"
+    if state.get("cycle_checks", {}).get(key, {}).get("status") == "recorded":
+        return None
+    ledger = remote_file("buy_the_dip_global_cycle_v1/ledger.json")
+    body = {k: v for k, v in ledger.items() if k != "sha256"}
+    raw = json.dumps(body, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    if (ledger.get("schema") != "midas.il-r003.prospective.v1" or
+            ledger.get("id") != "IL-R003" or ledger.get("mode") != "paper" or
+            hashlib.sha256(raw.encode()).hexdigest() != ledger.get("sha256")):
+        raise ValueError("Invalid IL-R003 ledger")
+    last = ledger["closes"][-1]["date"] if ledger["closes"] else ""
+    staged = (ledger["stage"] or {}).get("date") == session
+    if last >= session or (phase == "observe" and staged):
+        return {"status": "recorded", "key": key}
+    if key in state.get("requests", {}):
+        return {"status": "requested_unconfirmed", "key": key}
+    if active(GLOBAL_CYCLE):
+        return {"status": "operator_active", "key": key}
+    again = clock()
+    if cycle_window(again, market) != phase:
+        return {"status": "dispatch_window_elapsed", "key": key}
+    return dispatch(state, path, key, GLOBAL_CYCLE, {}, again)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", required=True, type=Path)
@@ -320,12 +370,21 @@ def main():
             result = tick(state, args.state)
         except Exception as error:
             # Do not log subprocess arguments, output or credentials.
-            state["last_check"] = {"at_utc": timestamp(datetime.now(timezone.utc)),
-                                   "status": "error", "error_type": type(error).__name__}
-            save(args.state, state)
-            raise SystemExit("MIDAS watchdog failed: " + type(error).__name__) from None
+            result = {"status": "error", "error_type": type(error).__name__}
         state["last_check"] = {"at_utc": timestamp(datetime.now(timezone.utc)), **result}
+        # A missing research receipt must never delay the primary capture or
+        # change its result. Retain the latest check for each phase separately.
+        try:
+            cycle = cycle_backup(state, args.state)
+            if cycle:
+                state.setdefault("cycle_checks", {})[cycle["key"]] = {
+                    "at_utc": timestamp(datetime.now(timezone.utc)), **cycle}
+        except Exception as error:
+            state["last_cycle_error"] = {"at_utc": timestamp(datetime.now(timezone.utc)),
+                                         "error_type": type(error).__name__}
         save(args.state, state)
+        if result["status"] == "error":
+            raise SystemExit("MIDAS watchdog failed: " + result["error_type"])
         print(json.dumps(state["last_check"], sort_keys=True))
 
 
