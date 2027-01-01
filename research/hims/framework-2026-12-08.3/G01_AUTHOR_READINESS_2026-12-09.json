@@ -1,0 +1,386 @@
+{
+  "schema": "midas_g01_author_readiness_v1",
+  "ticker": "HIMS",
+  "date": "2026-12-09",
+  "reviewed_commit": "9f68c617c8da575d91923b594dc6aa752c40f482",
+  "reviewed_blobs": {
+    "markdown": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+    "html": "0960c27a0173d2fc98455cce82eccaa19ef5f223",
+    "protocol": "863a76dfb75be160a71f6592fe2e8133e1c84777",
+    "migration": "4dd0d5bcd720b3a0b95992ce4a8f317b707070b6",
+    "document_register": "abba96c0d3d43b5fcfd5187d0a5d2ac9a025bc27"
+  },
+  "scope": "Author technical materiality assessment and exact-source sample; not an independent reviewer. Freeze report for independent examination.",
+  "legacy": {
+    "prior_catalog_blob": "09196d8063d6b0a4bc439218e8e36c06378c780b",
+    "owner_release_blob": "71f4ce1895092f07cebe4a35f3a7776f337d42de",
+    "prior_version": "QA12 · dirección, competencia y trazabilidad · 08/12/2026 · modelo QA11",
+    "source_lines": 1102,
+    "migration_blocks": 66,
+    "contiguous_line_mapping": true,
+    "qualification": "Line allocation only, not semantic completeness or every prior assertion; prior authorization does not extend to this candidate."
+  },
+  "sources": {
+    "FY25": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "form": "10-K",
+      "period_end": "2025-12-31",
+      "accession": "0001773751-26-000022",
+      "archive_file": "HIMS_FY2025_10-K_0001773751-26-000022.html",
+      "read_ascii_characters": 2556600,
+      "locators": "Zero-based HTML tables 8,14,15,17; FCF reconciliation, balance, operations and cash flows."
+    },
+    "Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "form": "10-Q",
+      "period_end": "2026-09-30",
+      "accession": "0001773751-26-000246",
+      "archive_file": "HIMS_FY2026_Q3_10-Q_0001773751-26-000246.html",
+      "read_ascii_characters": 2243736,
+      "previous_hash": "8578fd543febfdb7fbed7c528ce3bafb86acfa83176bc134d27ddf5482cd48c2",
+      "locators": "Zero-based HTML tables 5,6,9,38,39,40,41,42; Note 3 Eucalyptus; MD&A cost of revenue and gross profit."
+    },
+    "PROXY": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+      "form": "DEF 14A",
+      "filed": "2026-04-28",
+      "accession": "0001773751-26-000060",
+      "archive_file": "HIMS_2026-04-28_DEF_14A_0001773751-26-000060.html",
+      "read_ascii_characters": 1185018,
+      "locators": "Zero-based HTML tables 53 ownership, 93 Summary Compensation Table."
+    }
+  },
+  "source_review_limit": "Archived original HTML reopened; selected row values extracted, no fresh whole-file hash or all-line certification asserted.",
+  "raw_observed": {
+    "FY25": {
+      "revenue": 2347637,
+      "cogs": 614259,
+      "gross": 1733378,
+      "opex": 1627765,
+      "ebit": 105613,
+      "net_income": 128365,
+      "da": 54502,
+      "cfo": 300006,
+      "property_capex": 226045,
+      "software_capex": 16546
+    },
+    "9M2025": {
+      "revenue": 1729819,
+      "ebit": 96427,
+      "net_income": 107764,
+      "da": 36410,
+      "cfo": 238694,
+      "property_capex": 166657,
+      "software_capex": 12053
+    },
+    "9M2026": {
+      "revenue": 2251691,
+      "ebit": -241661,
+      "net_income": -211445,
+      "da": 89640,
+      "cfo": 118810,
+      "property_capex": 89050,
+      "software_capex": 18947
+    },
+    "Q3_2025": {
+      "revenue": 598976,
+      "cogs": 156918,
+      "gross": 442058,
+      "marketing": 232150,
+      "ops": 76848,
+      "tech": 40577,
+      "ga": 80676,
+      "opex": 430251,
+      "ebit": 11807,
+      "adjusted_ebitda": 78365,
+      "acquisition_costs": 202574,
+      "sbc": 40172,
+      "cfo": 148721,
+      "property_capex": 65265,
+      "software_capex": 4092
+    },
+    "Q3_2026": {
+      "revenue": 890373,
+      "cogs": 381174,
+      "gross": 509199,
+      "marketing": 247280,
+      "ops": 107196,
+      "tech": 69387,
+      "ga": 151482,
+      "opex": 575345,
+      "ebit": -66146,
+      "adjusted_ebitda": 82388,
+      "acquisition_costs": 214137,
+      "sbc": 64477,
+      "cfo": 65393,
+      "property_capex": 33280,
+      "software_capex": 6139
+    },
+    "liquidity_q3": {
+      "cash": 605604,
+      "short_term_afs": 106617
+    },
+    "CEO_compensation": [
+      494792,
+      10635352,
+      11000000,
+      585763,
+      243000
+    ],
+    "CTO_compensation": [
+      375000,
+      3000000,
+      57216276,
+      278470
+    ]
+  },
+  "sample_checks": [
+    {
+      "id": "FY25-REV",
+      "label": "FY2025 revenue",
+      "calculated": 2347.637,
+      "reported": 2347.637,
+      "formula": "FY25.revenue/1000",
+      "source_ids": [
+        "FY25"
+      ],
+      "unit": "MUSD",
+      "candidate_line": 21,
+      "candidate_needle": "| Ingresos | 2347,637 | MUSD | FY2025 |",
+      "match": true
+    },
+    {
+      "id": "TTM-REV",
+      "label": "TTM revenue",
+      "calculated": 2869.509,
+      "reported": 2869.509,
+      "formula": "(2347637+2251691-1729819)/1000",
+      "source_ids": [
+        "FY25",
+        "Q3"
+      ],
+      "unit": "MUSD",
+      "candidate_line": 22,
+      "candidate_needle": "| Ingresos TTM | 2869,509 |",
+      "match": true
+    },
+    {
+      "id": "TTM-EBIT",
+      "label": "TTM EBIT",
+      "calculated": -232.475,
+      "reported": -232.475,
+      "formula": "(105613-241661-96427)/1000",
+      "source_ids": [
+        "FY25",
+        "Q3"
+      ],
+      "unit": "MUSD",
+      "candidate_line": 24,
+      "candidate_needle": "| EBIT | -232,475 | MUSD | TTM",
+      "match": true
+    },
+    {
+      "id": "TTM-EBITDA",
+      "label": "TTM operating EBITDA proxy",
+      "calculated": -124.743,
+      "reported": -124.743,
+      "formula": "(TTM EBIT+54502+89640-36410)/1000",
+      "source_ids": [
+        "FY25",
+        "Q3"
+      ],
+      "unit": "MUSD",
+      "candidate_line": 23,
+      "candidate_needle": "| EBITDA operativo | -124,743 |",
+      "match": true
+    },
+    {
+      "id": "TTM-NI",
+      "label": "TTM net income",
+      "calculated": -190.844,
+      "reported": -190.844,
+      "formula": "(128365-211445-107764)/1000",
+      "source_ids": [
+        "FY25",
+        "Q3"
+      ],
+      "unit": "MUSD",
+      "candidate_line": 25,
+      "candidate_needle": "| Beneficio neto | -190,844 |",
+      "match": true
+    },
+    {
+      "id": "FY25-FCF",
+      "label": "FY2025 cash FCF",
+      "calculated": 57.415,
+      "reported": 57.415,
+      "formula": "(300006-226045-16546)/1000",
+      "source_ids": [
+        "FY25"
+      ],
+      "unit": "MUSD",
+      "candidate_line": 859,
+      "candidate_needle": "| 2025 | 300,006 | 242,591 | 47,346 | 195,245 | 57,415 |",
+      "match": true
+    },
+    {
+      "id": "TTM-FCF",
+      "label": "TTM cash FCF",
+      "calculated": 8.244,
+      "reported": 8.244,
+      "formula": "(57415+10813-59984)/1000",
+      "source_ids": [
+        "FY25",
+        "Q3"
+      ],
+      "unit": "MUSD",
+      "candidate_line": 26,
+      "candidate_needle": "| FCF de caja | 8,244 |",
+      "match": true
+    },
+    {
+      "id": "Q3-CASH",
+      "label": "Q3 liquidity",
+      "calculated": 712.221,
+      "reported": 712.221,
+      "formula": "(605604+106617)/1000",
+      "source_ids": [
+        "Q3"
+      ],
+      "unit": "MUSD",
+      "candidate_line": 27,
+      "candidate_needle": "| Caja e inversiones | 712,221 |",
+      "match": true
+    },
+    {
+      "id": "Q3-REV",
+      "label": "Q3 2026 revenue",
+      "calculated": 890.373,
+      "reported": 890.373,
+      "formula": "890373/1000",
+      "source_ids": [
+        "Q3"
+      ],
+      "unit": "MUSD",
+      "candidate_line": 642,
+      "candidate_needle": "| Ingresos | 890,373 | + |",
+      "match": true
+    },
+    {
+      "id": "Q3-EBIT",
+      "label": "Q3 2026 EBIT",
+      "calculated": -66.146,
+      "reported": -66.146,
+      "formula": "(509199-575345)/1000",
+      "source_ids": [
+        "Q3"
+      ],
+      "unit": "MUSD",
+      "candidate_line": 649,
+      "candidate_needle": "| EBIT | -66,146 |",
+      "match": true
+    },
+    {
+      "id": "Q3-FCF",
+      "label": "Q3 2026 cash FCF",
+      "calculated": 25.974,
+      "reported": 25.974,
+      "formula": "(65393-33280-6139)/1000",
+      "source_ids": [
+        "Q3"
+      ],
+      "unit": "MUSD",
+      "candidate_line": 863,
+      "candidate_needle": "| Q3 2026 | 65,393 | 39,419 | N/D | N/D | 25,974 |",
+      "match": true
+    },
+    {
+      "id": "Q3-25-FCF",
+      "label": "Q3 2025 cash FCF",
+      "calculated": 79.364,
+      "reported": 79.364,
+      "formula": "(148721-65265-4092)/1000",
+      "source_ids": [
+        "Q3"
+      ],
+      "unit": "MUSD",
+      "candidate_line": 862,
+      "candidate_needle": "| Q3 2025 | 148,721 | 69,357 | N/D | N/D | 79,364 |",
+      "match": true
+    },
+    {
+      "id": "CEO-SCT",
+      "label": "Dudum FY2025 compensation",
+      "calculated": 22958907,
+      "reported": 22958907,
+      "formula": "494792+10635352+11000000+585763+243000",
+      "source_ids": [
+        "PROXY"
+      ],
+      "unit": "USD",
+      "candidate_line": 1156,
+      "candidate_needle": "| Dudum (CEO) | 494.792 | 21.635.352 | 22.958.907 |",
+      "match": true
+    },
+    {
+      "id": "CTO-SCT",
+      "label": "Elshenawy FY2025 compensation",
+      "calculated": 60869746,
+      "reported": 60869746,
+      "formula": "375000+3000000+57216276+278470",
+      "source_ids": [
+        "PROXY"
+      ],
+      "unit": "USD",
+      "candidate_line": 1158,
+      "candidate_needle": "| Elshenawy (CTO) | 375.000 | 57.216.276 | 60.869.746 |",
+      "match": true
+    }
+  ],
+  "ci": {
+    "head_sha": "9f68c617c8da575d91923b594dc6aa752c40f482",
+    "preview": {
+      "run_id": 48330546868,
+      "conclusion": "success",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/actions/runs/48330546868",
+      "scope": "Actual Chromium editorial candidate and arithmetic preview; does not certify G01–G05."
+    },
+    "production": {
+      "run_id": 48330546761,
+      "conclusion": "failure",
+      "failed_step": "Check publication boundary",
+      "deploy": "skipped",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/actions/runs/48330546761"
+    },
+    "github_review_submissions": 0
+  },
+  "proposed_author_materiality": {
+    "R1": {
+      "classification": "BOUNDED_RESERVATION_PROPOSED",
+      "reason": "Monthly/horizon triangulation supports historical diagnostic use subject to incomplete primary adjustment chain. Alpha not a QA11 valuation input; reviewer must confirm adequacy."
+    },
+    "R2": {
+      "classification": "BOUNDED_RESERVATION_PROPOSED",
+      "reason": "Historical financial cutoff explicit; proposed Form144 indexed content checked, original/live completeness unavailable. No newer material report located in consulted indices; not proof of absence, execution or December acquisition settlement."
+    },
+    "R3": {
+      "classification": "CORE_SOURCES_AVAILABLE_RESIDUALS_DISCLOSED",
+      "reason": "Material issuer/contract sources and selected competitive/governance evidence retrieved; redacted schedules, private unit economics, court calendar and actual later settlements remain uncertain. Restrict or stress assumptions in G02/G03; reviewer must evaluate material coverage."
+    },
+    "R4": {
+      "classification": "SAMPLED_SOURCE_TRACE_PASS_FULL_COVERAGE_PENDING",
+      "reason": "14 selected displayed values reconcile; earlier local link checks and contiguous legacy allocation are not exhaustive source or operand trace. Independent G01 reviewer assesses source sufficiency; full G03/G05 checks remain."
+    },
+    "R5": {
+      "classification": "FORMAL_BLOCKER",
+      "reason": "No independent reviewer decision documented for this version; same analyst cannot self-ratify. CI and QA12 authorization are not substitutes."
+    }
+  },
+  "author_assessment": "READY_FOR_INDEPENDENT_G01_DECISION_WITH_PROPOSED_RESERVATIONS",
+  "gate": "pending",
+  "other_gates": "unchanged",
+  "g02_parallel_work": "G02_GROWTH_QUALITY_2026-12-09.json",
+  "valuation": "unchanged",
+  "report": "unchanged",
+  "publication": "unchanged"
+}

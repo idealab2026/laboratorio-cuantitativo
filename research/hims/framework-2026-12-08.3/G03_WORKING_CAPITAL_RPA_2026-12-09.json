@@ -1,0 +1,1894 @@
+{
+  "schema": "midas_g03_working_capital_rpa_v1",
+  "company": "Hims & Hers Health, Inc.",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-09",
+  "status": "author_work_in_progress",
+  "base_commit": "744002a18e7d4d9e559236efec483f8e7591221a",
+  "report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "scope": "G03-02: reconstruct matching balance and cash-flow scopes, analyze receivable composition and contractual RPA limits, quantify isolated incremental cash-timing diagnostics. No new valuation, liquidity forecast, independent gate decision or publication.",
+  "units": "USD thousands unless explicitly percent or times; some receivable components rounded to disclosed 0.1 MUSD.",
+  "sources": [
+    {
+      "id": "Q2",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm",
+      "locator": "Condensed consolidated balance sheets (p.1), statements of cash flows (p.5), Note 2 Receivables and Inventory, MD&A Cash flows, Subsequent Events RPA",
+      "review": "SEC indexed exact tables and note reopened in current iteration; no fresh archive hash."
+    },
+    {
+      "id": "Q3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "locator": "Balance sheets p.1; cash flows p.5 incl supplemental noncash disclosure; Note2 Receivables, sale of receivables and inventory; MD&A Liquidity",
+      "review": "Official SEC HTML opened and indexed passages read; cross-check prior registered exact input."
+    },
+    {
+      "id": "FY25",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "locator": "Note 2 Accounts Receivable; audited statements",
+      "review": "Original opened; annual cash flow categories from prior G03; no assumption annual receivable cash-flow lines match 2026 reclassified interim presentation."
+    },
+    {
+      "id": "RPA",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000146/a101masterreceivablespurch.htm",
+      "locator": "§1(c)–(f), §2(e)–(g), §§5–6, §8(b), Annex A Eligible Receivable(e), Outstanding Purchase Price, Program Limit, Purchase Discount, Purchase Termination Date",
+      "review": "Original SEC HTML opened; selected contract terms retrieved in indexed original. No complete legal review or private schedules."
+    },
+    {
+      "id": "8K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000146/hims-20260626.htm",
+      "locator": "Item1.01, July1 RPA",
+      "review": "Official indexed filing inspected."
+    },
+    {
+      "id": "cash",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/744002a18e7d4d9e559236efec483f8e7591221a/research/hims/framework-2026-12-08.3/G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "blob_sha": "06a0735a30b7ec4d6b6f474836fcc1e186c1a5ac",
+      "review": "Exact prior source-linked workpaper or model read in this iteration"
+    },
+    {
+      "id": "norm",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/744002a18e7d4d9e559236efec483f8e7591221a/research/hims/framework-2026-12-08.3/G03_EARNINGS_CASH_NORMALIZATION_2026-12-09.json",
+      "blob_sha": "a11ff4bfe7947666f5590f009dcddf7a04390484",
+      "review": "Exact prior source-linked workpaper or model read in this iteration"
+    },
+    {
+      "id": "contract",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/744002a18e7d4d9e559236efec483f8e7591221a/research/hims/framework-2026-12-08.3/G01_CONTRACT_LEGAL_RECONCILIATION_2026-12-09.json",
+      "blob_sha": "5e408cf692761eca6e6e6bab8b67bcfc375af8c0",
+      "review": "Exact prior source-linked workpaper or model read in this iteration"
+    },
+    {
+      "id": "model",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/744002a18e7d4d9e559236efec483f8e7591221a/research/hims/2026-12-08/model/qa11/continuity_inputs.json",
+      "blob_sha": "1b69f2c477324b899665c0d2d73444a47eee2603",
+      "review": "Exact prior source-linked workpaper or model read in this iteration"
+    },
+    {
+      "id": "report",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/744002a18e7d4d9e559236efec483f8e7591221a/research/hims/framework-2026-12-08.3/HIMS.md",
+      "blob_sha": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+      "review": "Exact prior source-linked workpaper or model read in this iteration"
+    }
+  ],
+  "inputs": {
+    "balance": {
+      "2025-12-31": {
+        "receivables": 32149,
+        "inventory": 80128,
+        "payables": 143278,
+        "deferred_revenue": 127160,
+        "accrued_liabilities": 77039,
+        "prepaid_other": 77869,
+        "current_assets": 767638,
+        "current_liabilities": 404431,
+        "cash": 228616,
+        "afs_current": 348876,
+        "afs_noncurrent": 351263,
+        "deferred_acquisition_current": 1479,
+        "earnout_current": 50632,
+        "lease_current": 4843,
+        "rebates_rounded": null,
+        "source": "Q2 and Q3 comparative balance; immaterial Dec2025 rebates, not assumed zero"
+      },
+      "2026-06-30": {
+        "receivables": 375291,
+        "inventory": 87781,
+        "payables": 501297,
+        "deferred_revenue": 141384,
+        "accrued_liabilities": 210255,
+        "prepaid_other": 80493,
+        "current_assets": 1384613,
+        "current_liabilities": 1483232,
+        "cash": 609811,
+        "afs_current": 231237,
+        "afs_noncurrent": 0,
+        "deferred_acquisition_current": 537381,
+        "earnout_current": 81364,
+        "lease_current": 11551,
+        "rebates_rounded": 347400,
+        "source": "Q2 SEC Form 10-Q, balance sheet and Note2"
+      },
+      "2026-09-30": {
+        "receivables": 427847,
+        "inventory": 107848,
+        "payables": 515690,
+        "deferred_revenue": 144074,
+        "accrued_liabilities": 200100,
+        "prepaid_other": 73186,
+        "current_assets": 1321102,
+        "current_liabilities": 1435947,
+        "cash": 605604,
+        "short_term_afs": 106617,
+        "manufacturer_discount_rebate_receivables_rounded": 345300,
+        "loss_recovery_receivables_rounded": 26000,
+        "afs_current": 106617,
+        "afs_noncurrent": 0,
+        "deferred_acquisition_current": 478595,
+        "earnout_current": 86638,
+        "lease_current": 10850,
+        "rebates_rounded": 345300,
+        "equity_sale_receivables": 33583,
+        "source": "Q3 SEC Form 10-Q, balance sheet, Note2 and supplemental noncash investing disclosure"
+      }
+    },
+    "h1_operating_changes": {
+      "2025": {
+        "receivables": -654,
+        "inventory": -77373,
+        "prepaid_other": -37427,
+        "other_long_term_assets": -10,
+        "payables": 5146,
+        "accrued_liabilities": 11737,
+        "deferred_revenue": 23132,
+        "earnout": 0,
+        "deferred_acquisition": 0,
+        "lease_liabilities": -1798,
+        "other_long_term_liabilities": 0
+      },
+      "2026": {
+        "receivables": -328987,
+        "inventory": -14255,
+        "prepaid_other": 80,
+        "other_long_term_assets": -30553,
+        "payables": 323795,
+        "accrued_liabilities": 89526,
+        "deferred_revenue": 2960,
+        "earnout": -7058,
+        "deferred_acquisition": 472,
+        "lease_liabilities": -4894,
+        "other_long_term_liabilities": 620
+      }
+    },
+    "m9_operating_changes": {
+      "2025": {
+        "receivables": -16119,
+        "inventory": -40103,
+        "prepaid_other": -38263,
+        "other_long_term_assets": -5,
+        "payables": 76098,
+        "accrued_liabilities": -41146,
+        "deferred_revenue": 43079,
+        "earnout": 0,
+        "deferred_acquisition": 0,
+        "lease_liabilities": -664,
+        "other_long_term_liabilities": 0
+      },
+      "2026": {
+        "receivables": -323919,
+        "inventory": -35218,
+        "prepaid_other": 12040,
+        "other_long_term_assets": -25305,
+        "payables": 351189,
+        "accrued_liabilities": 76737,
+        "deferred_revenue": 5195,
+        "earnout": -12058,
+        "deferred_acquisition": -9089,
+        "lease_liabilities": -9405,
+        "other_long_term_liabilities": 1519
+      }
+    },
+    "quarter_operating_changes_derived": {
+      "2025": {
+        "receivables": -15465,
+        "inventory": 37270,
+        "prepaid_other": -836,
+        "other_long_term_assets": 5,
+        "payables": 70952,
+        "accrued_liabilities": -52883,
+        "deferred_revenue": 19947,
+        "earnout": 0,
+        "deferred_acquisition": 0,
+        "lease_liabilities": 1134,
+        "other_long_term_liabilities": 0
+      },
+      "2026": {
+        "receivables": 5068,
+        "inventory": -20963,
+        "prepaid_other": 11960,
+        "other_long_term_assets": 5248,
+        "payables": 27394,
+        "accrued_liabilities": -12789,
+        "deferred_revenue": 2235,
+        "earnout": -5000,
+        "deferred_acquisition": -9561,
+        "lease_liabilities": -4511,
+        "other_long_term_liabilities": 899
+      }
+    },
+    "cfo": {
+      "H1_2025": 89973,
+      "H1_2026": 53417,
+      "M9_2025": 238694,
+      "M9_2026": 118810,
+      "Q3_2025": 148721,
+      "Q3_2026": 65393
+    },
+    "terms": {
+      "program_limit": 400000,
+      "gross_carrying_sold": 434500,
+      "net_cash_proceeds": 433300,
+      "discount": 1200,
+      "contract_date": "2026-07-01",
+      "scheduled_new_purchase_termination": "2027-06-30",
+      "termination_notice_business_days": 3,
+      "eligible_invoice_due_max_days": 30,
+      "discount_day_count": 360,
+      "outstanding_definition": "Aggregate purchase prices paid less collections received by purchaser, not original face/cumulative transfers; per-debtor limits and eligibility also apply.",
+      "discount_definition": "Discount Margin × Purchase Percentage × Net Receivables Balance × Discount Period/360; margin and actual payment interval not established.",
+      "termination_effect": "Stops new purchases; existing receivables remain with purchaser until collection; repurchase/indemnity and servicing obligations survive per terms. Not general repayment demand for aggregate historical proceeds.",
+      "eligibility": "Annex A: qualifying ordinary-course receivable, payable in full, due no later than 30 days from issuance; eligible US debtor, USD, no specified disputes/dilution other than known dilution reflected at purchase; purchaser can refuse. Do not equate retained vendor rebate accruals to eligible invoices."
+    },
+    "sensitivity": {
+      "rpa_timing_gap": [
+        0,
+        100000,
+        200000,
+        400000
+      ],
+      "retained_rebate_collection_delay_fractions": [
+        0,
+        0.25,
+        0.5,
+        1
+      ],
+      "separate_pools_note": "RPA timing gaps are hypothetical incremental self-funding needs relative to continuation, not actual outstanding balance or automatic cash payment at termination. Delayed retained-rebate collections apply to on-balance-sheet receivables only, conditional on assumed cash receipt by test date. Do not add across scenarios unless source/period proves disjoint incremental cash effects. Do not deduct any from opening balance absent a dated counterfactual.",
+      "rcf_historical": 161000,
+      "model_reserve": 200000
+    }
+  },
+  "calculations": [
+    {
+      "id": "2025-12-31.narrow_wc",
+      "type": "calculated",
+      "formula": "receivables+inventory-payables-deferred_revenue",
+      "operands": {
+        "receivables": 32149,
+        "inventory": 80128,
+        "payables": 143278,
+        "deferred_revenue": 127160
+      },
+      "result": -158161,
+      "unit": "USD thousands",
+      "period": "2025-12-31",
+      "limit": "QA11 balance proxy, includes nontrade receivables, excludes other accrued operating balances and acquisition liabilities; not pure trade WC."
+    },
+    {
+      "id": "2025-12-31.wide_wc_proxy",
+      "type": "calculated",
+      "formula": "narrow_wc+prepaid_other-accrued_liabilities",
+      "operands": {
+        "narrow_wc": -158161,
+        "prepaid_other": 77869,
+        "accrued_liabilities": 77039
+      },
+      "result": -157331,
+      "unit": "USD thousands",
+      "period": "2025-12-31",
+      "limit": "Expanded balance proxy; prepaid and accrued categories contain mixed operating and nonoperating items, not definitive economic WC."
+    },
+    {
+      "id": "2025-12-31.net_current_assets",
+      "type": "calculated",
+      "formula": "current_assets-current_liabilities",
+      "operands": {
+        "current_assets": 767638,
+        "current_liabilities": 404431
+      },
+      "result": 363207,
+      "unit": "USD thousands",
+      "period": "2025-12-31",
+      "limit": "GAAP balance-sheet liquidity snapshot; not narrow WC."
+    },
+    {
+      "id": "2025-12-31.current_acquisition_liabilities",
+      "type": "calculated",
+      "formula": "deferred_acquisition_current+earnout_current",
+      "operands": {
+        "deferred_acquisition_current": 1479,
+        "earnout_current": 50632
+      },
+      "result": 52111,
+      "unit": "USD thousands",
+      "period": "2025-12-31",
+      "limit": "Carrying amounts not exact cash schedule, may include service-conditioned portions; do not treat as all immediately payable."
+    },
+    {
+      "id": "2025-12-31.current_assets_net_ex_acq",
+      "type": "calculated",
+      "formula": "net_current_assets+current_acquisition_liabilities",
+      "operands": {
+        "net_current_assets": 363207,
+        "current_acquisition_liabilities": 52111
+      },
+      "result": 415318,
+      "unit": "USD thousands",
+      "period": "2025-12-31",
+      "limit": "Classification diagnostic only, not cash available; obligations still economically payable."
+    },
+    {
+      "id": "2025-12-31.cash_and_afs",
+      "type": "calculated",
+      "formula": "cash+afs_current+afs_noncurrent",
+      "operands": {
+        "cash": 228616,
+        "afs_current": 348876,
+        "afs_noncurrent": 351263
+      },
+      "result": 928755,
+      "unit": "USD thousands",
+      "period": "2025-12-31",
+      "limit": "Includes investment balances, not necessarily instantly usable cash or all excess."
+    },
+    {
+      "id": "2025-12-31.current_ratio",
+      "type": "calculated",
+      "formula": "current_assets/current_liabilities",
+      "operands": {
+        "current_assets": 767638,
+        "current_liabilities": 404431
+      },
+      "result": 1.8980691391114923,
+      "unit": "times",
+      "period": "2025-12-31",
+      "limit": "Does not determine solvency or available credit."
+    },
+    {
+      "id": "2026-06-30.narrow_wc",
+      "type": "calculated",
+      "formula": "receivables+inventory-payables-deferred_revenue",
+      "operands": {
+        "receivables": 375291,
+        "inventory": 87781,
+        "payables": 501297,
+        "deferred_revenue": 141384
+      },
+      "result": -179609,
+      "unit": "USD thousands",
+      "period": "2026-06-30",
+      "limit": "QA11 balance proxy, includes nontrade receivables, excludes other accrued operating balances and acquisition liabilities; not pure trade WC."
+    },
+    {
+      "id": "2026-06-30.wide_wc_proxy",
+      "type": "calculated",
+      "formula": "narrow_wc+prepaid_other-accrued_liabilities",
+      "operands": {
+        "narrow_wc": -179609,
+        "prepaid_other": 80493,
+        "accrued_liabilities": 210255
+      },
+      "result": -309371,
+      "unit": "USD thousands",
+      "period": "2026-06-30",
+      "limit": "Expanded balance proxy; prepaid and accrued categories contain mixed operating and nonoperating items, not definitive economic WC."
+    },
+    {
+      "id": "2026-06-30.net_current_assets",
+      "type": "calculated",
+      "formula": "current_assets-current_liabilities",
+      "operands": {
+        "current_assets": 1384613,
+        "current_liabilities": 1483232
+      },
+      "result": -98619,
+      "unit": "USD thousands",
+      "period": "2026-06-30",
+      "limit": "GAAP balance-sheet liquidity snapshot; not narrow WC."
+    },
+    {
+      "id": "2026-06-30.current_acquisition_liabilities",
+      "type": "calculated",
+      "formula": "deferred_acquisition_current+earnout_current",
+      "operands": {
+        "deferred_acquisition_current": 537381,
+        "earnout_current": 81364
+      },
+      "result": 618745,
+      "unit": "USD thousands",
+      "period": "2026-06-30",
+      "limit": "Carrying amounts not exact cash schedule, may include service-conditioned portions; do not treat as all immediately payable."
+    },
+    {
+      "id": "2026-06-30.current_assets_net_ex_acq",
+      "type": "calculated",
+      "formula": "net_current_assets+current_acquisition_liabilities",
+      "operands": {
+        "net_current_assets": -98619,
+        "current_acquisition_liabilities": 618745
+      },
+      "result": 520126,
+      "unit": "USD thousands",
+      "period": "2026-06-30",
+      "limit": "Classification diagnostic only, not cash available; obligations still economically payable."
+    },
+    {
+      "id": "2026-06-30.cash_and_afs",
+      "type": "calculated",
+      "formula": "cash+afs_current+afs_noncurrent",
+      "operands": {
+        "cash": 609811,
+        "afs_current": 231237,
+        "afs_noncurrent": 0
+      },
+      "result": 841048,
+      "unit": "USD thousands",
+      "period": "2026-06-30",
+      "limit": "Includes investment balances, not necessarily instantly usable cash or all excess."
+    },
+    {
+      "id": "2026-06-30.current_ratio",
+      "type": "calculated",
+      "formula": "current_assets/current_liabilities",
+      "operands": {
+        "current_assets": 1384613,
+        "current_liabilities": 1483232
+      },
+      "result": 0.9335107387111389,
+      "unit": "times",
+      "period": "2026-06-30",
+      "limit": "Does not determine solvency or available credit."
+    },
+    {
+      "id": "2026-06-30.rebate_share",
+      "type": "calculated",
+      "formula": "100*rebates_rounded/receivables",
+      "operands": {
+        "rebates_rounded": 347400,
+        "receivables": 375291
+      },
+      "result": 92.56816710232859,
+      "unit": "percent",
+      "period": "2026-06-30",
+      "limit": "Rounded issuer rebate disclosure; not counterparty concentration."
+    },
+    {
+      "id": "2026-06-30.nonrebate_receivables",
+      "type": "calculated",
+      "formula": "receivables-rebates_rounded",
+      "operands": {
+        "receivables": 375291,
+        "rebates_rounded": 347400
+      },
+      "result": 27891,
+      "unit": "USD thousands",
+      "period": "2026-06-30",
+      "limit": "Residual includes tax, trade and other claims; not pure trade receivables."
+    },
+    {
+      "id": "2026-09-30.narrow_wc",
+      "type": "calculated",
+      "formula": "receivables+inventory-payables-deferred_revenue",
+      "operands": {
+        "receivables": 427847,
+        "inventory": 107848,
+        "payables": 515690,
+        "deferred_revenue": 144074
+      },
+      "result": -124069,
+      "unit": "USD thousands",
+      "period": "2026-09-30",
+      "limit": "QA11 balance proxy, includes nontrade receivables, excludes other accrued operating balances and acquisition liabilities; not pure trade WC."
+    },
+    {
+      "id": "2026-09-30.wide_wc_proxy",
+      "type": "calculated",
+      "formula": "narrow_wc+prepaid_other-accrued_liabilities",
+      "operands": {
+        "narrow_wc": -124069,
+        "prepaid_other": 73186,
+        "accrued_liabilities": 200100
+      },
+      "result": -250983,
+      "unit": "USD thousands",
+      "period": "2026-09-30",
+      "limit": "Expanded balance proxy; prepaid and accrued categories contain mixed operating and nonoperating items, not definitive economic WC."
+    },
+    {
+      "id": "2026-09-30.net_current_assets",
+      "type": "calculated",
+      "formula": "current_assets-current_liabilities",
+      "operands": {
+        "current_assets": 1321102,
+        "current_liabilities": 1435947
+      },
+      "result": -114845,
+      "unit": "USD thousands",
+      "period": "2026-09-30",
+      "limit": "GAAP balance-sheet liquidity snapshot; not narrow WC."
+    },
+    {
+      "id": "2026-09-30.current_acquisition_liabilities",
+      "type": "calculated",
+      "formula": "deferred_acquisition_current+earnout_current",
+      "operands": {
+        "deferred_acquisition_current": 478595,
+        "earnout_current": 86638
+      },
+      "result": 565233,
+      "unit": "USD thousands",
+      "period": "2026-09-30",
+      "limit": "Carrying amounts not exact cash schedule, may include service-conditioned portions; do not treat as all immediately payable."
+    },
+    {
+      "id": "2026-09-30.current_assets_net_ex_acq",
+      "type": "calculated",
+      "formula": "net_current_assets+current_acquisition_liabilities",
+      "operands": {
+        "net_current_assets": -114845,
+        "current_acquisition_liabilities": 565233
+      },
+      "result": 450388,
+      "unit": "USD thousands",
+      "period": "2026-09-30",
+      "limit": "Classification diagnostic only, not cash available; obligations still economically payable."
+    },
+    {
+      "id": "2026-09-30.cash_and_afs",
+      "type": "calculated",
+      "formula": "cash+afs_current+afs_noncurrent",
+      "operands": {
+        "cash": 605604,
+        "afs_current": 106617,
+        "afs_noncurrent": 0
+      },
+      "result": 712221,
+      "unit": "USD thousands",
+      "period": "2026-09-30",
+      "limit": "Includes investment balances, not necessarily instantly usable cash or all excess."
+    },
+    {
+      "id": "2026-09-30.current_ratio",
+      "type": "calculated",
+      "formula": "current_assets/current_liabilities",
+      "operands": {
+        "current_assets": 1321102,
+        "current_liabilities": 1435947
+      },
+      "result": 0.9200214214034362,
+      "unit": "times",
+      "period": "2026-09-30",
+      "limit": "Does not determine solvency or available credit."
+    },
+    {
+      "id": "2026-09-30.rebate_share",
+      "type": "calculated",
+      "formula": "100*rebates_rounded/receivables",
+      "operands": {
+        "rebates_rounded": 345300,
+        "receivables": 427847
+      },
+      "result": 80.70642075321318,
+      "unit": "percent",
+      "period": "2026-09-30",
+      "limit": "Rounded issuer rebate disclosure; not counterparty concentration."
+    },
+    {
+      "id": "2026-09-30.nonrebate_receivables",
+      "type": "calculated",
+      "formula": "receivables-rebates_rounded",
+      "operands": {
+        "receivables": 427847,
+        "rebates_rounded": 345300
+      },
+      "result": 82547,
+      "unit": "USD thousands",
+      "period": "2026-09-30",
+      "limit": "Residual includes tax, trade and other claims; not pure trade receivables."
+    },
+    {
+      "id": "2026-09-30.residual_after_known_nontrade_receivables",
+      "type": "calculated",
+      "formula": "receivables-rebates-loss_recovery-equity_sale_receivables",
+      "operands": {
+        "receivables": 427847,
+        "rebates": 345300,
+        "loss_recovery": 26000,
+        "equity_sale_receivables": 33583
+      },
+      "result": 22964,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Conditional residual treating separately described rebate, supplier loss recovery and equity-security-sale receivables as disjoint categories. Rounded values; may contain taxes/other assets; NOT a verified trade balance or basis for DSO."
+    },
+    {
+      "id": "Q3_2026.retained_rebate_balance_change",
+      "type": "calculated",
+      "formula": "Sep_rebates-Jun_rebates",
+      "operands": {
+        "Sep_rebates": 345300,
+        "Jun_rebates": 347400
+      },
+      "result": -2100,
+      "unit": "USD thousands",
+      "period": "Q3 2026",
+      "limit": "Net change in recognized balance despite RPA inception, not gross rebate generation/collections or proof of delinquency."
+    },
+    {
+      "id": "H1_2025.narrow_cashflow_changes",
+      "type": "calculated",
+      "formula": "sum(four comparable cash-flow lines)",
+      "operands": {
+        "receivables": -654,
+        "inventory": -77373,
+        "payables": 5146,
+        "deferred_revenue": 23132
+      },
+      "result": -49749,
+      "unit": "USD thousands",
+      "period": "H1_2025",
+      "limit": "Same named lines as QA11 balance proxy. Receivables, net still contains rebates and other claims. Does not isolate organic trade WC or remove RPA timing effect."
+    },
+    {
+      "id": "H1_2025.wide_cashflow_changes",
+      "type": "calculated",
+      "formula": "sum(six selected cash-flow lines)",
+      "operands": {
+        "receivables": -654,
+        "inventory": -77373,
+        "payables": 5146,
+        "deferred_revenue": 23132,
+        "prepaid_other": -37427,
+        "accrued_liabilities": 11737
+      },
+      "result": -75439,
+      "unit": "USD thousands",
+      "period": "H1_2025",
+      "limit": "Adds prepaid/other and accrued, neither purely operating; diagnostic."
+    },
+    {
+      "id": "H1_2025.all_operating_changes",
+      "type": "calculated",
+      "formula": "sum(all reported operating changes)",
+      "operands": {
+        "receivables": -654,
+        "inventory": -77373,
+        "prepaid_other": -37427,
+        "other_long_term_assets": -10,
+        "payables": 5146,
+        "accrued_liabilities": 11737,
+        "deferred_revenue": 23132,
+        "earnout": 0,
+        "deferred_acquisition": 0,
+        "lease_liabilities": -1798,
+        "other_long_term_liabilities": 0
+      },
+      "result": -77247,
+      "unit": "USD thousands",
+      "period": "H1_2025",
+      "limit": "Reported reconciliation of changes in operating assets/liabilities, wider than narrow WC."
+    },
+    {
+      "id": "H1_2025.acquisition_related_operating_changes",
+      "type": "calculated",
+      "formula": "earnout+deferred_acquisition",
+      "operands": {
+        "earnout": 0,
+        "deferred_acquisition": 0
+      },
+      "result": 0,
+      "unit": "USD thousands",
+      "period": "H1_2025",
+      "limit": "Reported cash-flow reconciliation lines, not necessarily all acquisition cash costs; do not treat these as recurring working capital or add to CFO again."
+    },
+    {
+      "id": "H1_2025.other_operating_changes",
+      "type": "calculated",
+      "formula": "all_operating_changes-wide_cashflow_changes",
+      "operands": {
+        "all_operating_changes": -77247,
+        "wide_cashflow_changes": -75439
+      },
+      "result": -1808,
+      "unit": "USD thousands",
+      "period": "H1_2025",
+      "limit": "Includes lease, long-term balances and acquisition-related operating changes; do not substitute for trade WC."
+    },
+    {
+      "id": "H1_2025.cfo_before_operating_changes",
+      "type": "calculated",
+      "formula": "cfo-all_operating_changes",
+      "operands": {
+        "cfo": 89973,
+        "all_operating_changes": -77247
+      },
+      "result": 167220,
+      "unit": "USD thousands",
+      "period": "H1_2025",
+      "limit": "Mechanical CFO decomposition before reported changes; not normalized FCF."
+    },
+    {
+      "id": "Q3_2025.narrow_cashflow_changes",
+      "type": "calculated",
+      "formula": "sum(four comparable cash-flow lines)",
+      "operands": {
+        "receivables": -15465,
+        "inventory": 37270,
+        "payables": 70952,
+        "deferred_revenue": 19947
+      },
+      "result": 112704,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Same named lines as QA11 balance proxy. Receivables, net still contains rebates and other claims. Does not isolate organic trade WC or remove RPA timing effect."
+    },
+    {
+      "id": "Q3_2025.wide_cashflow_changes",
+      "type": "calculated",
+      "formula": "sum(six selected cash-flow lines)",
+      "operands": {
+        "receivables": -15465,
+        "inventory": 37270,
+        "payables": 70952,
+        "deferred_revenue": 19947,
+        "prepaid_other": -836,
+        "accrued_liabilities": -52883
+      },
+      "result": 58985,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Adds prepaid/other and accrued, neither purely operating; diagnostic."
+    },
+    {
+      "id": "Q3_2025.all_operating_changes",
+      "type": "calculated",
+      "formula": "sum(all reported operating changes)",
+      "operands": {
+        "receivables": -15465,
+        "inventory": 37270,
+        "prepaid_other": -836,
+        "other_long_term_assets": 5,
+        "payables": 70952,
+        "accrued_liabilities": -52883,
+        "deferred_revenue": 19947,
+        "earnout": 0,
+        "deferred_acquisition": 0,
+        "lease_liabilities": 1134,
+        "other_long_term_liabilities": 0
+      },
+      "result": 60124,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Reported reconciliation of changes in operating assets/liabilities, wider than narrow WC."
+    },
+    {
+      "id": "Q3_2025.acquisition_related_operating_changes",
+      "type": "calculated",
+      "formula": "earnout+deferred_acquisition",
+      "operands": {
+        "earnout": 0,
+        "deferred_acquisition": 0
+      },
+      "result": 0,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Reported cash-flow reconciliation lines, not necessarily all acquisition cash costs; do not treat these as recurring working capital or add to CFO again."
+    },
+    {
+      "id": "Q3_2025.other_operating_changes",
+      "type": "calculated",
+      "formula": "all_operating_changes-wide_cashflow_changes",
+      "operands": {
+        "all_operating_changes": 60124,
+        "wide_cashflow_changes": 58985
+      },
+      "result": 1139,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Includes lease, long-term balances and acquisition-related operating changes; do not substitute for trade WC."
+    },
+    {
+      "id": "Q3_2025.cfo_before_operating_changes",
+      "type": "calculated",
+      "formula": "cfo-all_operating_changes",
+      "operands": {
+        "cfo": 148721,
+        "all_operating_changes": 60124
+      },
+      "result": 88597,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Mechanical CFO decomposition before reported changes; not normalized FCF."
+    },
+    {
+      "id": "M9_2025.narrow_cashflow_changes",
+      "type": "calculated",
+      "formula": "sum(four comparable cash-flow lines)",
+      "operands": {
+        "receivables": -16119,
+        "inventory": -40103,
+        "payables": 76098,
+        "deferred_revenue": 43079
+      },
+      "result": 62955,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Same named lines as QA11 balance proxy. Receivables, net still contains rebates and other claims. Does not isolate organic trade WC or remove RPA timing effect."
+    },
+    {
+      "id": "M9_2025.wide_cashflow_changes",
+      "type": "calculated",
+      "formula": "sum(six selected cash-flow lines)",
+      "operands": {
+        "receivables": -16119,
+        "inventory": -40103,
+        "payables": 76098,
+        "deferred_revenue": 43079,
+        "prepaid_other": -38263,
+        "accrued_liabilities": -41146
+      },
+      "result": -16454,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Adds prepaid/other and accrued, neither purely operating; diagnostic."
+    },
+    {
+      "id": "M9_2025.all_operating_changes",
+      "type": "calculated",
+      "formula": "sum(all reported operating changes)",
+      "operands": {
+        "receivables": -16119,
+        "inventory": -40103,
+        "prepaid_other": -38263,
+        "other_long_term_assets": -5,
+        "payables": 76098,
+        "accrued_liabilities": -41146,
+        "deferred_revenue": 43079,
+        "earnout": 0,
+        "deferred_acquisition": 0,
+        "lease_liabilities": -664,
+        "other_long_term_liabilities": 0
+      },
+      "result": -17123,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Reported reconciliation of changes in operating assets/liabilities, wider than narrow WC."
+    },
+    {
+      "id": "M9_2025.acquisition_related_operating_changes",
+      "type": "calculated",
+      "formula": "earnout+deferred_acquisition",
+      "operands": {
+        "earnout": 0,
+        "deferred_acquisition": 0
+      },
+      "result": 0,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Reported cash-flow reconciliation lines, not necessarily all acquisition cash costs; do not treat these as recurring working capital or add to CFO again."
+    },
+    {
+      "id": "M9_2025.other_operating_changes",
+      "type": "calculated",
+      "formula": "all_operating_changes-wide_cashflow_changes",
+      "operands": {
+        "all_operating_changes": -17123,
+        "wide_cashflow_changes": -16454
+      },
+      "result": -669,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Includes lease, long-term balances and acquisition-related operating changes; do not substitute for trade WC."
+    },
+    {
+      "id": "M9_2025.cfo_before_operating_changes",
+      "type": "calculated",
+      "formula": "cfo-all_operating_changes",
+      "operands": {
+        "cfo": 238694,
+        "all_operating_changes": -17123
+      },
+      "result": 255817,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Mechanical CFO decomposition before reported changes; not normalized FCF."
+    },
+    {
+      "id": "H1_2026.narrow_cashflow_changes",
+      "type": "calculated",
+      "formula": "sum(four comparable cash-flow lines)",
+      "operands": {
+        "receivables": -328987,
+        "inventory": -14255,
+        "payables": 323795,
+        "deferred_revenue": 2960
+      },
+      "result": -16487,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Same named lines as QA11 balance proxy. Receivables, net still contains rebates and other claims. Does not isolate organic trade WC or remove RPA timing effect."
+    },
+    {
+      "id": "H1_2026.wide_cashflow_changes",
+      "type": "calculated",
+      "formula": "sum(six selected cash-flow lines)",
+      "operands": {
+        "receivables": -328987,
+        "inventory": -14255,
+        "payables": 323795,
+        "deferred_revenue": 2960,
+        "prepaid_other": 80,
+        "accrued_liabilities": 89526
+      },
+      "result": 73119,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Adds prepaid/other and accrued, neither purely operating; diagnostic."
+    },
+    {
+      "id": "H1_2026.all_operating_changes",
+      "type": "calculated",
+      "formula": "sum(all reported operating changes)",
+      "operands": {
+        "receivables": -328987,
+        "inventory": -14255,
+        "prepaid_other": 80,
+        "other_long_term_assets": -30553,
+        "payables": 323795,
+        "accrued_liabilities": 89526,
+        "deferred_revenue": 2960,
+        "earnout": -7058,
+        "deferred_acquisition": 472,
+        "lease_liabilities": -4894,
+        "other_long_term_liabilities": 620
+      },
+      "result": 31706,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Reported reconciliation of changes in operating assets/liabilities, wider than narrow WC."
+    },
+    {
+      "id": "H1_2026.acquisition_related_operating_changes",
+      "type": "calculated",
+      "formula": "earnout+deferred_acquisition",
+      "operands": {
+        "earnout": -7058,
+        "deferred_acquisition": 472
+      },
+      "result": -6586,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Reported cash-flow reconciliation lines, not necessarily all acquisition cash costs; do not treat these as recurring working capital or add to CFO again."
+    },
+    {
+      "id": "H1_2026.other_operating_changes",
+      "type": "calculated",
+      "formula": "all_operating_changes-wide_cashflow_changes",
+      "operands": {
+        "all_operating_changes": 31706,
+        "wide_cashflow_changes": 73119
+      },
+      "result": -41413,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Includes lease, long-term balances and acquisition-related operating changes; do not substitute for trade WC."
+    },
+    {
+      "id": "H1_2026.cfo_before_operating_changes",
+      "type": "calculated",
+      "formula": "cfo-all_operating_changes",
+      "operands": {
+        "cfo": 53417,
+        "all_operating_changes": 31706
+      },
+      "result": 21711,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Mechanical CFO decomposition before reported changes; not normalized FCF."
+    },
+    {
+      "id": "Q3_2026.narrow_cashflow_changes",
+      "type": "calculated",
+      "formula": "sum(four comparable cash-flow lines)",
+      "operands": {
+        "receivables": 5068,
+        "inventory": -20963,
+        "payables": 27394,
+        "deferred_revenue": 2235
+      },
+      "result": 13734,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Same named lines as QA11 balance proxy. Receivables, net still contains rebates and other claims. Does not isolate organic trade WC or remove RPA timing effect."
+    },
+    {
+      "id": "Q3_2026.wide_cashflow_changes",
+      "type": "calculated",
+      "formula": "sum(six selected cash-flow lines)",
+      "operands": {
+        "receivables": 5068,
+        "inventory": -20963,
+        "payables": 27394,
+        "deferred_revenue": 2235,
+        "prepaid_other": 11960,
+        "accrued_liabilities": -12789
+      },
+      "result": 12905,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Adds prepaid/other and accrued, neither purely operating; diagnostic."
+    },
+    {
+      "id": "Q3_2026.all_operating_changes",
+      "type": "calculated",
+      "formula": "sum(all reported operating changes)",
+      "operands": {
+        "receivables": 5068,
+        "inventory": -20963,
+        "prepaid_other": 11960,
+        "other_long_term_assets": 5248,
+        "payables": 27394,
+        "accrued_liabilities": -12789,
+        "deferred_revenue": 2235,
+        "earnout": -5000,
+        "deferred_acquisition": -9561,
+        "lease_liabilities": -4511,
+        "other_long_term_liabilities": 899
+      },
+      "result": -20,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Reported reconciliation of changes in operating assets/liabilities, wider than narrow WC."
+    },
+    {
+      "id": "Q3_2026.acquisition_related_operating_changes",
+      "type": "calculated",
+      "formula": "earnout+deferred_acquisition",
+      "operands": {
+        "earnout": -5000,
+        "deferred_acquisition": -9561
+      },
+      "result": -14561,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Reported cash-flow reconciliation lines, not necessarily all acquisition cash costs; do not treat these as recurring working capital or add to CFO again."
+    },
+    {
+      "id": "Q3_2026.other_operating_changes",
+      "type": "calculated",
+      "formula": "all_operating_changes-wide_cashflow_changes",
+      "operands": {
+        "all_operating_changes": -20,
+        "wide_cashflow_changes": 12905
+      },
+      "result": -12925,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Includes lease, long-term balances and acquisition-related operating changes; do not substitute for trade WC."
+    },
+    {
+      "id": "Q3_2026.cfo_before_operating_changes",
+      "type": "calculated",
+      "formula": "cfo-all_operating_changes",
+      "operands": {
+        "cfo": 65393,
+        "all_operating_changes": -20
+      },
+      "result": 65413,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Mechanical CFO decomposition before reported changes; not normalized FCF."
+    },
+    {
+      "id": "M9_2026.narrow_cashflow_changes",
+      "type": "calculated",
+      "formula": "sum(four comparable cash-flow lines)",
+      "operands": {
+        "receivables": -323919,
+        "inventory": -35218,
+        "payables": 351189,
+        "deferred_revenue": 5195
+      },
+      "result": -2753,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Same named lines as QA11 balance proxy. Receivables, net still contains rebates and other claims. Does not isolate organic trade WC or remove RPA timing effect."
+    },
+    {
+      "id": "M9_2026.wide_cashflow_changes",
+      "type": "calculated",
+      "formula": "sum(six selected cash-flow lines)",
+      "operands": {
+        "receivables": -323919,
+        "inventory": -35218,
+        "payables": 351189,
+        "deferred_revenue": 5195,
+        "prepaid_other": 12040,
+        "accrued_liabilities": 76737
+      },
+      "result": 86024,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Adds prepaid/other and accrued, neither purely operating; diagnostic."
+    },
+    {
+      "id": "M9_2026.all_operating_changes",
+      "type": "calculated",
+      "formula": "sum(all reported operating changes)",
+      "operands": {
+        "receivables": -323919,
+        "inventory": -35218,
+        "prepaid_other": 12040,
+        "other_long_term_assets": -25305,
+        "payables": 351189,
+        "accrued_liabilities": 76737,
+        "deferred_revenue": 5195,
+        "earnout": -12058,
+        "deferred_acquisition": -9089,
+        "lease_liabilities": -9405,
+        "other_long_term_liabilities": 1519
+      },
+      "result": 31686,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Reported reconciliation of changes in operating assets/liabilities, wider than narrow WC."
+    },
+    {
+      "id": "M9_2026.acquisition_related_operating_changes",
+      "type": "calculated",
+      "formula": "earnout+deferred_acquisition",
+      "operands": {
+        "earnout": -12058,
+        "deferred_acquisition": -9089
+      },
+      "result": -21147,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Reported cash-flow reconciliation lines, not necessarily all acquisition cash costs; do not treat these as recurring working capital or add to CFO again."
+    },
+    {
+      "id": "M9_2026.other_operating_changes",
+      "type": "calculated",
+      "formula": "all_operating_changes-wide_cashflow_changes",
+      "operands": {
+        "all_operating_changes": 31686,
+        "wide_cashflow_changes": 86024
+      },
+      "result": -54338,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Includes lease, long-term balances and acquisition-related operating changes; do not substitute for trade WC."
+    },
+    {
+      "id": "M9_2026.cfo_before_operating_changes",
+      "type": "calculated",
+      "formula": "cfo-all_operating_changes",
+      "operands": {
+        "cfo": 118810,
+        "all_operating_changes": 31686
+      },
+      "result": 87124,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Mechanical CFO decomposition before reported changes; not normalized FCF."
+    },
+    {
+      "id": "H1_2026.balance_implied_wc_cash_contribution",
+      "type": "calculated",
+      "formula": "opening_narrow_wc-closing_narrow_wc",
+      "operands": {
+        "opening_narrow_wc": -158161,
+        "closing_narrow_wc": -179609
+      },
+      "result": 21448,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Negative change in narrow balance proxy, not observed cash flow."
+    },
+    {
+      "id": "H1_2026.cashflow_minus_balance_proxy",
+      "type": "calculated",
+      "formula": "narrow_cashflow_changes-balance_implied_wc_cash_contribution",
+      "operands": {
+        "narrow_cashflow_changes": -16487,
+        "balance_implied_wc_cash_contribution": 21448
+      },
+      "result": -37935,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Residual includes M&A, FX, noncash effects, timing and classification differences. Not an accounting error or isolated causal allocation."
+    },
+    {
+      "id": "H1_2026.receivables.balance_implied_cash",
+      "type": "calculated",
+      "formula": "sign*(closing-opening)",
+      "operands": {
+        "sign": -1,
+        "closing": 375291,
+        "opening": 32149
+      },
+      "result": -343142,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Signed balance variation, including noncash changes."
+    },
+    {
+      "id": "H1_2026.receivables.cash_vs_balance_residual",
+      "type": "calculated",
+      "formula": "cashflow_line-balance_implied_cash",
+      "operands": {
+        "cashflow_line": -328987,
+        "balance_implied_cash": -343142
+      },
+      "result": 14155,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Unallocated reconciliation residual; not exact M&A, FX, RPA or fraud attribution."
+    },
+    {
+      "id": "H1_2026.inventory.balance_implied_cash",
+      "type": "calculated",
+      "formula": "sign*(closing-opening)",
+      "operands": {
+        "sign": -1,
+        "closing": 87781,
+        "opening": 80128
+      },
+      "result": -7653,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Signed balance variation, including noncash changes."
+    },
+    {
+      "id": "H1_2026.inventory.cash_vs_balance_residual",
+      "type": "calculated",
+      "formula": "cashflow_line-balance_implied_cash",
+      "operands": {
+        "cashflow_line": -14255,
+        "balance_implied_cash": -7653
+      },
+      "result": -6602,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Unallocated reconciliation residual; not exact M&A, FX, RPA or fraud attribution."
+    },
+    {
+      "id": "H1_2026.payables.balance_implied_cash",
+      "type": "calculated",
+      "formula": "sign*(closing-opening)",
+      "operands": {
+        "sign": 1,
+        "closing": 501297,
+        "opening": 143278
+      },
+      "result": 358019,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Signed balance variation, including noncash changes."
+    },
+    {
+      "id": "H1_2026.payables.cash_vs_balance_residual",
+      "type": "calculated",
+      "formula": "cashflow_line-balance_implied_cash",
+      "operands": {
+        "cashflow_line": 323795,
+        "balance_implied_cash": 358019
+      },
+      "result": -34224,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Unallocated reconciliation residual; not exact M&A, FX, RPA or fraud attribution."
+    },
+    {
+      "id": "H1_2026.deferred_revenue.balance_implied_cash",
+      "type": "calculated",
+      "formula": "sign*(closing-opening)",
+      "operands": {
+        "sign": 1,
+        "closing": 141384,
+        "opening": 127160
+      },
+      "result": 14224,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Signed balance variation, including noncash changes."
+    },
+    {
+      "id": "H1_2026.deferred_revenue.cash_vs_balance_residual",
+      "type": "calculated",
+      "formula": "cashflow_line-balance_implied_cash",
+      "operands": {
+        "cashflow_line": 2960,
+        "balance_implied_cash": 14224
+      },
+      "result": -11264,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Unallocated reconciliation residual; not exact M&A, FX, RPA or fraud attribution."
+    },
+    {
+      "id": "Q3_2026.balance_implied_wc_cash_contribution",
+      "type": "calculated",
+      "formula": "opening_narrow_wc-closing_narrow_wc",
+      "operands": {
+        "opening_narrow_wc": -179609,
+        "closing_narrow_wc": -124069
+      },
+      "result": -55540,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Negative change in narrow balance proxy, not observed cash flow."
+    },
+    {
+      "id": "Q3_2026.cashflow_minus_balance_proxy",
+      "type": "calculated",
+      "formula": "narrow_cashflow_changes-balance_implied_wc_cash_contribution",
+      "operands": {
+        "narrow_cashflow_changes": 13734,
+        "balance_implied_wc_cash_contribution": -55540
+      },
+      "result": 69274,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Residual includes M&A, FX, noncash effects, timing and classification differences. Not an accounting error or isolated causal allocation."
+    },
+    {
+      "id": "Q3_2026.receivables.balance_implied_cash",
+      "type": "calculated",
+      "formula": "sign*(closing-opening)",
+      "operands": {
+        "sign": -1,
+        "closing": 427847,
+        "opening": 375291
+      },
+      "result": -52556,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Signed balance variation, including noncash changes."
+    },
+    {
+      "id": "Q3_2026.receivables.cash_vs_balance_residual",
+      "type": "calculated",
+      "formula": "cashflow_line-balance_implied_cash",
+      "operands": {
+        "cashflow_line": 5068,
+        "balance_implied_cash": -52556
+      },
+      "result": 57624,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Unallocated reconciliation residual; not exact M&A, FX, RPA or fraud attribution."
+    },
+    {
+      "id": "Q3_2026.inventory.balance_implied_cash",
+      "type": "calculated",
+      "formula": "sign*(closing-opening)",
+      "operands": {
+        "sign": -1,
+        "closing": 107848,
+        "opening": 87781
+      },
+      "result": -20067,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Signed balance variation, including noncash changes."
+    },
+    {
+      "id": "Q3_2026.inventory.cash_vs_balance_residual",
+      "type": "calculated",
+      "formula": "cashflow_line-balance_implied_cash",
+      "operands": {
+        "cashflow_line": -20963,
+        "balance_implied_cash": -20067
+      },
+      "result": -896,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Unallocated reconciliation residual; not exact M&A, FX, RPA or fraud attribution."
+    },
+    {
+      "id": "Q3_2026.payables.balance_implied_cash",
+      "type": "calculated",
+      "formula": "sign*(closing-opening)",
+      "operands": {
+        "sign": 1,
+        "closing": 515690,
+        "opening": 501297
+      },
+      "result": 14393,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Signed balance variation, including noncash changes."
+    },
+    {
+      "id": "Q3_2026.payables.cash_vs_balance_residual",
+      "type": "calculated",
+      "formula": "cashflow_line-balance_implied_cash",
+      "operands": {
+        "cashflow_line": 27394,
+        "balance_implied_cash": 14393
+      },
+      "result": 13001,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Unallocated reconciliation residual; not exact M&A, FX, RPA or fraud attribution."
+    },
+    {
+      "id": "Q3_2026.deferred_revenue.balance_implied_cash",
+      "type": "calculated",
+      "formula": "sign*(closing-opening)",
+      "operands": {
+        "sign": 1,
+        "closing": 144074,
+        "opening": 141384
+      },
+      "result": 2690,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Signed balance variation, including noncash changes."
+    },
+    {
+      "id": "Q3_2026.deferred_revenue.cash_vs_balance_residual",
+      "type": "calculated",
+      "formula": "cashflow_line-balance_implied_cash",
+      "operands": {
+        "cashflow_line": 2235,
+        "balance_implied_cash": 2690
+      },
+      "result": -455,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Unallocated reconciliation residual; not exact M&A, FX, RPA or fraud attribution."
+    },
+    {
+      "id": "M9_2026.balance_implied_wc_cash_contribution",
+      "type": "calculated",
+      "formula": "opening_narrow_wc-closing_narrow_wc",
+      "operands": {
+        "opening_narrow_wc": -158161,
+        "closing_narrow_wc": -124069
+      },
+      "result": -34092,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Negative change in narrow balance proxy, not observed cash flow."
+    },
+    {
+      "id": "M9_2026.cashflow_minus_balance_proxy",
+      "type": "calculated",
+      "formula": "narrow_cashflow_changes-balance_implied_wc_cash_contribution",
+      "operands": {
+        "narrow_cashflow_changes": -2753,
+        "balance_implied_wc_cash_contribution": -34092
+      },
+      "result": 31339,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Residual includes M&A, FX, noncash effects, timing and classification differences. Not an accounting error or isolated causal allocation."
+    },
+    {
+      "id": "M9_2026.receivables.balance_implied_cash",
+      "type": "calculated",
+      "formula": "sign*(closing-opening)",
+      "operands": {
+        "sign": -1,
+        "closing": 427847,
+        "opening": 32149
+      },
+      "result": -395698,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Signed balance variation, including noncash changes."
+    },
+    {
+      "id": "M9_2026.receivables.cash_vs_balance_residual",
+      "type": "calculated",
+      "formula": "cashflow_line-balance_implied_cash",
+      "operands": {
+        "cashflow_line": -323919,
+        "balance_implied_cash": -395698
+      },
+      "result": 71779,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Unallocated reconciliation residual; not exact M&A, FX, RPA or fraud attribution."
+    },
+    {
+      "id": "M9_2026.inventory.balance_implied_cash",
+      "type": "calculated",
+      "formula": "sign*(closing-opening)",
+      "operands": {
+        "sign": -1,
+        "closing": 107848,
+        "opening": 80128
+      },
+      "result": -27720,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Signed balance variation, including noncash changes."
+    },
+    {
+      "id": "M9_2026.inventory.cash_vs_balance_residual",
+      "type": "calculated",
+      "formula": "cashflow_line-balance_implied_cash",
+      "operands": {
+        "cashflow_line": -35218,
+        "balance_implied_cash": -27720
+      },
+      "result": -7498,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Unallocated reconciliation residual; not exact M&A, FX, RPA or fraud attribution."
+    },
+    {
+      "id": "M9_2026.payables.balance_implied_cash",
+      "type": "calculated",
+      "formula": "sign*(closing-opening)",
+      "operands": {
+        "sign": 1,
+        "closing": 515690,
+        "opening": 143278
+      },
+      "result": 372412,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Signed balance variation, including noncash changes."
+    },
+    {
+      "id": "M9_2026.payables.cash_vs_balance_residual",
+      "type": "calculated",
+      "formula": "cashflow_line-balance_implied_cash",
+      "operands": {
+        "cashflow_line": 351189,
+        "balance_implied_cash": 372412
+      },
+      "result": -21223,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Unallocated reconciliation residual; not exact M&A, FX, RPA or fraud attribution."
+    },
+    {
+      "id": "M9_2026.deferred_revenue.balance_implied_cash",
+      "type": "calculated",
+      "formula": "sign*(closing-opening)",
+      "operands": {
+        "sign": 1,
+        "closing": 144074,
+        "opening": 127160
+      },
+      "result": 16914,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Signed balance variation, including noncash changes."
+    },
+    {
+      "id": "M9_2026.deferred_revenue.cash_vs_balance_residual",
+      "type": "calculated",
+      "formula": "cashflow_line-balance_implied_cash",
+      "operands": {
+        "cashflow_line": 5195,
+        "balance_implied_cash": 16914
+      },
+      "result": -11719,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Unallocated reconciliation residual; not exact M&A, FX, RPA or fraud attribution."
+    },
+    {
+      "id": "RPA.discount_on_cumulative_face_pct",
+      "type": "calculated",
+      "formula": "100*discount/gross_carrying_sold",
+      "operands": {
+        "discount": 1200,
+        "gross_carrying_sold": 434500
+      },
+      "result": 0.2761795166858458,
+      "unit": "percent",
+      "period": "Q3 2026",
+      "limit": "Aggregate price discount, not annualized rate or current balance."
+    },
+    {
+      "id": "RPA.net_proceeds_above_program_limit",
+      "type": "calculated",
+      "formula": "net_proceeds-program_limit",
+      "operands": {
+        "net_proceeds": 433300,
+        "program_limit": 400000
+      },
+      "result": 33300,
+      "unit": "USD thousands",
+      "period": "Q3 2026",
+      "limit": "Cumulative volume exceeds limit; demonstrates turnover not capacity. Under unchanged limit, matching definition and no other adjustments, at least this amount of collections would be required to keep outstanding purchase price within limit. Not directly observed collections or exact live exposure."
+    },
+    {
+      "id": "Sep2026.static_buffer_above_model_floor",
+      "type": "calculated",
+      "formula": "cash_and_afs-model_cash_floor",
+      "operands": {
+        "cash_and_afs": 712221,
+        "model_cash_floor": 200000
+      },
+      "result": 512221,
+      "unit": "USD thousands",
+      "period": "Sep2026 static",
+      "limit": "Snapshot before all future operating, purchase and debt obligations; reserve is analyst assumption, not current required minimum. No RCF draw assumed."
+    },
+    {
+      "id": "RPA.timing_gap_0.static_buffer_after_gap",
+      "type": "calculated",
+      "formula": "buffer-gap",
+      "operands": {
+        "buffer": 512221,
+        "gap": 0
+      },
+      "result": 512221,
+      "unit": "USD thousands",
+      "period": "Illustrative Sep2026 snapshot",
+      "limit": "Static isolated timing stress, no forecast of actual 2027 liquidity, no borrowing or other obligations. Program cap bounds outstanding purchase price, not all future funding losses or recourse."
+    },
+    {
+      "id": "RPA.timing_gap_0.gap_as_pct_historical_rcf",
+      "type": "calculated",
+      "formula": "100*gap/historical_rcf",
+      "operands": {
+        "gap": 0,
+        "historical_rcf": 161000
+      },
+      "result": 0,
+      "unit": "percent",
+      "period": "Illustrative",
+      "limit": "Historical undrawn RCF is not committed replacement liquidity in this scenario; covenant/eligibility and availability must be retested."
+    },
+    {
+      "id": "RPA.timing_gap_100000.static_buffer_after_gap",
+      "type": "calculated",
+      "formula": "buffer-gap",
+      "operands": {
+        "buffer": 512221,
+        "gap": 100000
+      },
+      "result": 412221,
+      "unit": "USD thousands",
+      "period": "Illustrative Sep2026 snapshot",
+      "limit": "Static isolated timing stress, no forecast of actual 2027 liquidity, no borrowing or other obligations. Program cap bounds outstanding purchase price, not all future funding losses or recourse."
+    },
+    {
+      "id": "RPA.timing_gap_100000.gap_as_pct_historical_rcf",
+      "type": "calculated",
+      "formula": "100*gap/historical_rcf",
+      "operands": {
+        "gap": 100000,
+        "historical_rcf": 161000
+      },
+      "result": 62.11180124223603,
+      "unit": "percent",
+      "period": "Illustrative",
+      "limit": "Historical undrawn RCF is not committed replacement liquidity in this scenario; covenant/eligibility and availability must be retested."
+    },
+    {
+      "id": "RPA.timing_gap_200000.static_buffer_after_gap",
+      "type": "calculated",
+      "formula": "buffer-gap",
+      "operands": {
+        "buffer": 512221,
+        "gap": 200000
+      },
+      "result": 312221,
+      "unit": "USD thousands",
+      "period": "Illustrative Sep2026 snapshot",
+      "limit": "Static isolated timing stress, no forecast of actual 2027 liquidity, no borrowing or other obligations. Program cap bounds outstanding purchase price, not all future funding losses or recourse."
+    },
+    {
+      "id": "RPA.timing_gap_200000.gap_as_pct_historical_rcf",
+      "type": "calculated",
+      "formula": "100*gap/historical_rcf",
+      "operands": {
+        "gap": 200000,
+        "historical_rcf": 161000
+      },
+      "result": 124.22360248447205,
+      "unit": "percent",
+      "period": "Illustrative",
+      "limit": "Historical undrawn RCF is not committed replacement liquidity in this scenario; covenant/eligibility and availability must be retested."
+    },
+    {
+      "id": "RPA.timing_gap_400000.static_buffer_after_gap",
+      "type": "calculated",
+      "formula": "buffer-gap",
+      "operands": {
+        "buffer": 512221,
+        "gap": 400000
+      },
+      "result": 112221,
+      "unit": "USD thousands",
+      "period": "Illustrative Sep2026 snapshot",
+      "limit": "Static isolated timing stress, no forecast of actual 2027 liquidity, no borrowing or other obligations. Program cap bounds outstanding purchase price, not all future funding losses or recourse."
+    },
+    {
+      "id": "RPA.timing_gap_400000.gap_as_pct_historical_rcf",
+      "type": "calculated",
+      "formula": "100*gap/historical_rcf",
+      "operands": {
+        "gap": 400000,
+        "historical_rcf": 161000
+      },
+      "result": 248.4472049689441,
+      "unit": "percent",
+      "period": "Illustrative",
+      "limit": "Historical undrawn RCF is not committed replacement liquidity in this scenario; covenant/eligibility and availability must be retested."
+    },
+    {
+      "id": "rebates.delay_fraction_0.cash_timing_gap",
+      "type": "calculated",
+      "formula": "retained_rebates*delayed_fraction",
+      "operands": {
+        "retained_rebates": 345300,
+        "delayed_fraction": 0
+      },
+      "result": 0,
+      "unit": "USD thousands",
+      "period": "Illustrative Sep2026 balance",
+      "limit": "Delay relative to hypothetical scheduled collection, no evidence of dates, aging or impairment. Rounded starting balance; not a new loss or subtraction from actual Sep cash."
+    },
+    {
+      "id": "rebates.delay_fraction_0.static_buffer_after_gap",
+      "type": "calculated",
+      "formula": "buffer-gap",
+      "operands": {
+        "buffer": 512221,
+        "gap": 0
+      },
+      "result": 512221,
+      "unit": "USD thousands",
+      "period": "Illustrative",
+      "limit": "Same static reserve test, no other obligations; not liquidity forecast or additive with RPA without disjoint counterfactual."
+    },
+    {
+      "id": "rebates.delay_fraction_25.cash_timing_gap",
+      "type": "calculated",
+      "formula": "retained_rebates*delayed_fraction",
+      "operands": {
+        "retained_rebates": 345300,
+        "delayed_fraction": 0.25
+      },
+      "result": 86325,
+      "unit": "USD thousands",
+      "period": "Illustrative Sep2026 balance",
+      "limit": "Delay relative to hypothetical scheduled collection, no evidence of dates, aging or impairment. Rounded starting balance; not a new loss or subtraction from actual Sep cash."
+    },
+    {
+      "id": "rebates.delay_fraction_25.static_buffer_after_gap",
+      "type": "calculated",
+      "formula": "buffer-gap",
+      "operands": {
+        "buffer": 512221,
+        "gap": 86325
+      },
+      "result": 425896,
+      "unit": "USD thousands",
+      "period": "Illustrative",
+      "limit": "Same static reserve test, no other obligations; not liquidity forecast or additive with RPA without disjoint counterfactual."
+    },
+    {
+      "id": "rebates.delay_fraction_50.cash_timing_gap",
+      "type": "calculated",
+      "formula": "retained_rebates*delayed_fraction",
+      "operands": {
+        "retained_rebates": 345300,
+        "delayed_fraction": 0.5
+      },
+      "result": 172650,
+      "unit": "USD thousands",
+      "period": "Illustrative Sep2026 balance",
+      "limit": "Delay relative to hypothetical scheduled collection, no evidence of dates, aging or impairment. Rounded starting balance; not a new loss or subtraction from actual Sep cash."
+    },
+    {
+      "id": "rebates.delay_fraction_50.static_buffer_after_gap",
+      "type": "calculated",
+      "formula": "buffer-gap",
+      "operands": {
+        "buffer": 512221,
+        "gap": 172650
+      },
+      "result": 339571,
+      "unit": "USD thousands",
+      "period": "Illustrative",
+      "limit": "Same static reserve test, no other obligations; not liquidity forecast or additive with RPA without disjoint counterfactual."
+    },
+    {
+      "id": "rebates.delay_fraction_100.cash_timing_gap",
+      "type": "calculated",
+      "formula": "retained_rebates*delayed_fraction",
+      "operands": {
+        "retained_rebates": 345300,
+        "delayed_fraction": 1
+      },
+      "result": 345300,
+      "unit": "USD thousands",
+      "period": "Illustrative Sep2026 balance",
+      "limit": "Delay relative to hypothetical scheduled collection, no evidence of dates, aging or impairment. Rounded starting balance; not a new loss or subtraction from actual Sep cash."
+    },
+    {
+      "id": "rebates.delay_fraction_100.static_buffer_after_gap",
+      "type": "calculated",
+      "formula": "buffer-gap",
+      "operands": {
+        "buffer": 512221,
+        "gap": 345300
+      },
+      "result": 166921,
+      "unit": "USD thousands",
+      "period": "Illustrative",
+      "limit": "Same static reserve test, no other obligations; not liquidity forecast or additive with RPA without disjoint counterfactual."
+    }
+  ],
+  "checks": {
+    "2025-12-31_assets_reconcile": true,
+    "2025-12-31_liabilities_reconcile": true,
+    "2026-06-30_assets_reconcile": true,
+    "2026-06-30_liabilities_reconcile": true,
+    "2026-09-30_assets_reconcile": true,
+    "2026-09-30_liabilities_reconcile": true,
+    "2025_quarter_cfo_reconciles": true,
+    "2025_quarter_lines_reconcile": true,
+    "2026_quarter_cfo_reconciles": true,
+    "2026_quarter_lines_reconcile": true,
+    "H1_2026_residual_components_reconcile": true,
+    "Q3_2026_residual_components_reconcile": true,
+    "M9_2026_residual_components_reconcile": true,
+    "M9_2026_full_changes_matches_G02": true,
+    "M9_2025_full_changes_matches_G02": true,
+    "q3_balance_residual_rollforward": true,
+    "previous_narrow_proxy": true,
+    "rpa_discount_matches": true,
+    "unique_ids": true,
+    "finite_values": true
+  },
+  "findings": [
+    {
+      "id": "G03-WC-01",
+      "severity": "material",
+      "finding": "Comparable four-line cash-flow subtotal differs materially from the negative change in corresponding balance-sheet WC, even before broad categories are included. Q3 discrepancy remains positive while H1 is negative; differences are unallocated, not estimates of organic WC or RPA impact. FY2025 annual cash-flow presentation does not isolate a comparable receivable change, so do not import interim reclassification to full FY2025 without exact reconciliation.",
+      "action": "Retest the historical IDC denominator and forward WC assumptions in G03-05/06 using consistent scope. Retain all balance, matching-flow and broad-flow diagnostics separately."
+    },
+    {
+      "id": "G03-WC-02",
+      "severity": "material",
+      "finding": "Vendor rebate balances are economically important, and they stayed near their June level at September despite Q3 RPA activity. Other receivables include supplier recovery and receivables from equity-security sales. No net change implies gross collections, and no residual is certified trade-only. Inventory cost is net of qualifying manufacturer discounts/rebates under company policy; no double counting of rebates as separate revenue or cash.",
+      "action": "Track actual settlement dates, gross additions, collections, disputes, manufacturer concentration and nonoperating receivable breakout. Do not publish trade DSO or rebate collection period from mixed receivables."
+    },
+    {
+      "id": "G03-RPA-01",
+      "severity": "material",
+      "finding": "RPA limit applies to Outstanding Purchase Price, not cumulative sales, face of all receivables or committed bank liquidity. Eligibility includes invoiced maturity within 30 days of issuance and per-debtor conditions. The agreement uses a day-count discount formula but undisclosed margin and duration preclude inferring annual rate. Termination stops new purchases; already purchased receivables remain with purchaser, with distinct surviving limited recourse obligations. Do not treat 433.3 cumulative net proceeds as outstanding debt or repayment.",
+      "action": "Model lost acceleration as incremental timing need from new retained claims, separate from actual recourse event. Track opening derecognized balance, debtor remittances, eligibility, notice and maturity; avoid automatic repeat funding benefit."
+    },
+    {
+      "id": "G03-RPA-02",
+      "severity": "material",
+      "finding": "QA11 starts with observed September cash and AFS; some prior cash acceleration may already be included. Frozen model does not assume new RPA plug; unwind parameter zero is not proof of zero outstanding exposure. Isolated gap grid and retained rebate delay grid quantify sensitivity relative to a hypothetical continuation and receipt schedule. No immediate repayment modeled, no automatic subtraction of past proceeds, no addition of overlapping cash shocks, no implied access to historical RCF.",
+      "action": "G03-04 construct dated counterfactual with disjoint retained vs purchased receivables and renewal/nonrenewal scenarios; incorporate only incremental amounts not already in WC or opening cash. Re-run monthly funding/stock-dilution model after assumptions justified. Do not treat static reserve comparison as 2027 solvency."
+    }
+  ],
+  "next": [
+    "G03-03: reconcile acquisition consideration, service-linked earn-outs and actual payment timing to cash ledger. Note 12 states ZAVA FY2026/FY2027 earn-out amounts fixed following amendment; verify exact remaining payment schedule and treatment.",
+    "G03-04: implement dated financing sensitivity for RPA expiry/nonrenewal, delayed rebates, separate contractual repurchase events and financing availability; preserve frozen QA11 baseline."
+  ],
+  "limitations": [
+    "No disclosed actual RPA outstanding purchase price, receivable aging, manufacturer-specific eligible receivables, historical acceleration relative to counterfactual, actual later settlement dates or current balance. Program limit not maximum all liquidity risk. Current 2026-12 balances not inferred.",
+    "Static reserve sensitivity is an illustrative timing test at Sep30; no annual model rerun, no financing forecast, no impairment assumption, no automatic addition of overlapping stress.",
+    "No full new archive hash, no legal advice or independent review. Historical annual comparability unresolved where receivables are aggregated. Report, HTML, frozen model and publication unchanged."
+  ],
+  "gate": "pending",
+  "report": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}

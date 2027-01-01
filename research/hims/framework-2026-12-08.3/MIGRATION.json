@@ -1,0 +1,2696 @@
+{
+  "schema": "midas_hims_framework_candidate_v1",
+  "ticker": "HIMS",
+  "framework_version": "2026-12-11.1",
+  "source_version": "QA12 · dirección, competencia y trazabilidad · 08/12/2026 · modelo QA11",
+  "source_blob_sha": "09196d8063d6b0a4bc439218e8e36c06378c780b",
+  "source_sha256_authorized": "293e11401d4a011b263ac59bc7178836d4dd5b4af31807a0065d340c8c34004f",
+  "source_line_count": 1102,
+  "legacy_mapping": [
+    {
+      "start": 1,
+      "end": 6,
+      "kind": "editorial",
+      "reason": "Portada y encabezado de resumen sustituidos por el marco maestro."
+    },
+    {
+      "start": 7,
+      "end": 8,
+      "section": "summary",
+      "subsection": "Descripción breve de la empresa"
+    },
+    {
+      "start": 9,
+      "end": 20,
+      "section": "summary",
+      "subsection": "Precio, valoración y rentabilidad esperada"
+    },
+    {
+      "start": 21,
+      "end": 22,
+      "section": "summary",
+      "subsection": "Principales magnitudes financieras"
+    },
+    {
+      "start": 23,
+      "end": 24,
+      "section": "summary",
+      "subsection": "Conclusión preliminar"
+    },
+    {
+      "start": 25,
+      "end": 26,
+      "kind": "editorial",
+      "reason": "Encabezado y espacio sustituidos."
+    },
+    {
+      "start": 27,
+      "end": 32,
+      "section": "business",
+      "subsection": "Productos y servicios"
+    },
+    {
+      "start": 33,
+      "end": 38,
+      "section": "internal",
+      "subsection": "Ventajas competitivas (MOAT)"
+    },
+    {
+      "start": 39,
+      "end": 42,
+      "section": "competition",
+      "subsection": "Porter — rivalidad entre competidores"
+    },
+    {
+      "start": 43,
+      "end": 44,
+      "section": "business",
+      "subsection": "Segmentos de actividad y distribución geográfica"
+    },
+    {
+      "start": 45,
+      "end": 54,
+      "section": "drivers",
+      "subsection": "Motores de crecimiento"
+    },
+    {
+      "start": 55,
+      "end": 60,
+      "section": "competition",
+      "subsection": "PESTEL — entorno legal"
+    },
+    {
+      "start": 61,
+      "end": 75,
+      "section": "competition",
+      "subsection": "Análisis individualizado de competidores"
+    },
+    {
+      "start": 76,
+      "end": 82,
+      "section": "drivers",
+      "subsection": "Catalizadores e indicadores de seguimiento"
+    },
+    {
+      "start": 83,
+      "end": 88,
+      "section": "calculations",
+      "subsection": "Datos de partida y fuentes"
+    },
+    {
+      "start": 89,
+      "end": 92,
+      "section": "competition",
+      "subsection": "Cuotas de mercado y posicionamiento competitivo"
+    },
+    {
+      "start": 93,
+      "end": 117,
+      "section": "competition",
+      "subsection": "Tamaño de mercado: TAM, SAM y SOM"
+    },
+    {
+      "start": 118,
+      "end": 123,
+      "section": "drivers",
+      "subsection": "Crecimiento orgánico e inorgánico"
+    },
+    {
+      "start": 124,
+      "end": 125,
+      "section": "drivers",
+      "subsection": "Nuevas oportunidades de negocio"
+    },
+    {
+      "start": 126,
+      "end": 133,
+      "section": "internal",
+      "subsection": "Capacidades comerciales"
+    },
+    {
+      "start": 134,
+      "end": 137,
+      "section": "financial",
+      "subsection": "Estructura de costes y márgenes"
+    },
+    {
+      "start": 138,
+      "end": 139,
+      "section": "financial",
+      "subsection": "Generación de flujo de caja libre"
+    },
+    {
+      "start": 140,
+      "end": 162,
+      "section": "financial",
+      "subsection": "Estructura de costes y márgenes"
+    },
+    {
+      "start": 163,
+      "end": 180,
+      "section": "management",
+      "subsection": "Análisis individual de los principales directivos"
+    },
+    {
+      "start": 181,
+      "end": 186,
+      "section": "management",
+      "subsection": "Skin in the game y estructura accionarial"
+    },
+    {
+      "start": 187,
+      "end": 196,
+      "section": "management",
+      "subsection": "Remuneración e incentivos"
+    },
+    {
+      "start": 197,
+      "end": 205,
+      "section": "management",
+      "subsection": "Política de asignación de capital"
+    },
+    {
+      "start": 206,
+      "end": 222,
+      "section": "management",
+      "subsection": "Cumplimiento histórico de objetivos y guidance"
+    },
+    {
+      "start": 223,
+      "end": 238,
+      "section": "calculations",
+      "subsection": "Datos de partida y fuentes"
+    },
+    {
+      "start": 239,
+      "end": 246,
+      "section": "management",
+      "subsection": "Política de asignación de capital"
+    },
+    {
+      "start": 247,
+      "end": 263,
+      "section": "management",
+      "subsection": "Remuneración e incentivos"
+    },
+    {
+      "start": 264,
+      "end": 267,
+      "section": "management",
+      "subsection": "Trayectoria profesional y reputación"
+    },
+    {
+      "start": 268,
+      "end": 271,
+      "section": "management",
+      "subsection": "Skin in the game y estructura accionarial"
+    },
+    {
+      "start": 272,
+      "end": 281,
+      "section": "financial",
+      "subsection": "Dilución y evolución del beneficio por acción"
+    },
+    {
+      "start": 282,
+      "end": 291,
+      "section": "management",
+      "subsection": "Política de asignación de capital"
+    },
+    {
+      "start": 292,
+      "end": 314,
+      "section": "financial",
+      "subsection": "Balance y endeudamiento"
+    },
+    {
+      "start": 315,
+      "end": 356,
+      "section": "valuation",
+      "subsection": "Escenarios Bear, Base y Bull"
+    },
+    {
+      "start": 357,
+      "end": 364,
+      "section": "risks",
+      "subsection": "Tesis bajista y argumentos contrarios"
+    },
+    {
+      "start": 365,
+      "end": 393,
+      "section": "valuation",
+      "subsection": "Valoración por múltiplos"
+    },
+    {
+      "start": 394,
+      "end": 411,
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos"
+    },
+    {
+      "start": 412,
+      "end": 419,
+      "section": "valuation",
+      "subsection": "Análisis de sensibilidad"
+    },
+    {
+      "start": 420,
+      "end": 429,
+      "section": "valuation",
+      "subsection": "Descuento de flujos de caja (DCF)"
+    },
+    {
+      "start": 430,
+      "end": 433,
+      "section": "risks",
+      "subsection": "Tesis bajista y argumentos contrarios"
+    },
+    {
+      "start": 434,
+      "end": 439,
+      "section": "calculations",
+      "subsection": "Datos de partida y fuentes"
+    },
+    {
+      "start": 440,
+      "end": 457,
+      "section": "calculations",
+      "subsection": "Desarrollo reproducible de los cálculos"
+    },
+    {
+      "start": 458,
+      "end": 467,
+      "section": "calculations",
+      "subsection": "Fórmulas utilizadas"
+    },
+    {
+      "start": 468,
+      "end": 566,
+      "section": "valuation",
+      "subsection": "Proyecciones financieras a cinco años"
+    },
+    {
+      "start": 567,
+      "end": 667,
+      "section": "valuation",
+      "subsection": "Necesidades de inversión y financiación"
+    },
+    {
+      "start": 668,
+      "end": 705,
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos"
+    },
+    {
+      "start": 706,
+      "end": 723,
+      "section": "valuation",
+      "subsection": "Valoración por múltiplos"
+    },
+    {
+      "start": 724,
+      "end": 734,
+      "section": "valuation",
+      "subsection": "Margen de seguridad y precios de entrada"
+    },
+    {
+      "start": 735,
+      "end": 805,
+      "section": "valuation",
+      "subsection": "Descuento de flujos de caja (DCF)"
+    },
+    {
+      "start": 806,
+      "end": 822,
+      "section": "risks",
+      "subsection": "Tesis bajista y argumentos contrarios"
+    },
+    {
+      "start": 823,
+      "end": 875,
+      "section": "valuation",
+      "subsection": "Análisis de sensibilidad"
+    },
+    {
+      "start": 876,
+      "end": 886,
+      "section": "calculations",
+      "subsection": "Desarrollo reproducible de los cálculos"
+    },
+    {
+      "start": 887,
+      "end": 917,
+      "section": "calculations",
+      "subsection": "Justificación de hipótesis"
+    },
+    {
+      "start": 918,
+      "end": 990,
+      "section": "valuation",
+      "subsection": "Necesidades de inversión y financiación"
+    },
+    {
+      "start": 991,
+      "end": 1002,
+      "section": "calculations",
+      "subsection": "Desarrollo reproducible de los cálculos"
+    },
+    {
+      "start": 1003,
+      "end": 1026,
+      "section": "monitoring",
+      "subsection": "Informes oficiales"
+    },
+    {
+      "start": 1027,
+      "end": 1046,
+      "section": "risks",
+      "subsection": "Riesgos estructurales y coyunturales"
+    },
+    {
+      "start": 1047,
+      "end": 1057,
+      "section": "drivers",
+      "subsection": "Catalizadores e indicadores de seguimiento"
+    },
+    {
+      "start": 1058,
+      "end": 1059,
+      "kind": "editorial",
+      "reason": "Encabezado de conclusión sustituido."
+    },
+    {
+      "start": 1060,
+      "end": 1061,
+      "section": "conclusion",
+      "subsection": "Evaluación de la calidad del negocio"
+    },
+    {
+      "start": 1062,
+      "end": 1063,
+      "section": "conclusion",
+      "subsection": "Evaluación de la oportunidad bursátil"
+    },
+    {
+      "start": 1064,
+      "end": 1065,
+      "section": "conclusion",
+      "subsection": "Conclusión definitiva"
+    },
+    {
+      "start": 1066,
+      "end": 1102,
+      "section": "monitoring",
+      "subsection": "Informes oficiales"
+    }
+  ],
+  "valuation_unchanged": {
+    "referencePrice": 14.87,
+    "referenceDate": "2026-12-04",
+    "targetDate": "2031-12-31",
+    "bearTarget": 1.5372492262158297,
+    "baseTarget": 13.765475921153598,
+    "bullTarget": 46.43403937520034,
+    "bearCagr": -36.06595228381334,
+    "baseCagr": -1.5098427081898236,
+    "bullCagr": 25.16338513219025,
+    "priceFor15": 6.77417903921769
+  },
+  "framework_counts": {
+    "sections": 13,
+    "subsections": 99,
+    "tables": {
+      "populated_review_pending": 20,
+      "partial": 50
+    },
+    "charts": {
+      "populated_review_pending": 19,
+      "partial": 13
+    }
+  },
+  "gates": {
+    "G01": "pending",
+    "G02": "pending",
+    "G03": "pending",
+    "G04": "pending",
+    "G05": "pending"
+  },
+  "tables": [
+    {
+      "id": "business_flows",
+      "section": "business",
+      "subsection": "Diagrama Sankey del modelo de negocio",
+      "title": "Flujos del modelo de negocio",
+      "columns": [
+        "Origen",
+        "Destino",
+        "Actividad o flujo monetario",
+        "Valor",
+        "Unidad",
+        "Período",
+        "Fuente",
+        "Límite"
+      ],
+      "status": "populated_review_pending",
+      "note": "Esquema de actividad con enlaces no cuantitativos; este panel recoge Q3 2026 por geografía. Los desgloses exactos FY2025 por canal y geografía y la evidencia comercial se amplían a continuación.",
+      "row_count": 6
+    },
+    {
+      "id": "company_milestones",
+      "section": "business",
+      "subsection": "Historia y evolución de la compañía",
+      "title": "Hitos corporativos",
+      "columns": [
+        "Fecha",
+        "Hito",
+        "Tipo",
+        "Impacto en el negocio",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Cronología de hitos documentados; no representa todos los cambios societarios. Fechas de cierre y condiciones exactas de adquisiciones más recientes en disclosures respectivos.",
+      "row_count": 6,
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "products_economics",
+      "section": "business",
+      "subsection": "Productos y servicios",
+      "title": "Productos y servicios",
+      "columns": [
+        "Producto o servicio",
+        "Segmento",
+        "Cliente",
+        "Necesidad",
+        "Precio y condiciones",
+        "Monetización",
+        "Ingreso o contribución publicada",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "No usar precio promocional como ARPU ni sumar Hers/personalización como especialidades independientes.",
+      "row_count": 6
+    },
+    {
+      "id": "geography_mix",
+      "section": "business",
+      "subsection": "Segmentos de actividad y distribución geográfica",
+      "title": "Ingresos por geografía",
+      "columns": [
+        "Ejercicio o trimestre",
+        "País o región",
+        "Ingresos",
+        "Peso en ventas",
+        "Crecimiento",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "MUSD. FY2023–25 y trimestres 2025–Q3 2026; Q4 2025=FY−9M. Peso y YoY calculados con el mismo perímetro. No se dispone de desglose por especialidad y no se extrapola a 2021–22.",
+      "row_count": 20,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "segment_mix",
+      "section": "business",
+      "subsection": "Segmentos de actividad y distribución geográfica",
+      "title": "Ingresos y resultados por segmento",
+      "columns": [
+        "Ejercicio o trimestre",
+        "Segmento",
+        "Ingresos",
+        "Peso en ventas",
+        "Crecimiento",
+        "Margen o beneficio segmentario",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Canales de FY2021–25, no segmentos operativos independientes. Un segmento operativo reportado; no se inventa P&L por especialidad. Desde Q1 2026 cambio de reporting; no se prolonga la serie online/wholesale sin disclosure. Otras ventas = consolidado−online.",
+      "row_count": 10,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "canvas_evidence",
+      "section": "business",
+      "subsection": "Business Model Canvas",
+      "title": "Canvas documentado",
+      "columns": [
+        "Bloque Canvas",
+        "Contenido específico de la empresa",
+        "Evidencia",
+        "Implicación económica"
+      ],
+      "status": "populated_review_pending",
+      "note": "Análisis del modelo a partir de fuentes; no representa un plan de gestión ni afirmaciones de márgenes por producto.",
+      "row_count": 9
+    },
+    {
+      "id": "pestel_factors",
+      "section": "competition",
+      "subsection": "PESTEL — entorno legal",
+      "title": "Matriz de factores PESTEL",
+      "columns": [
+        "Dimensión",
+        "Hecho o tendencia",
+        "Exposición",
+        "Impacto potencial",
+        "Horizonte",
+        "Variable afectada",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Juicios de exposición y transmisión financiera; no scores. Ecológico pendiente de evidencia específica.",
+      "row_count": 6
+    },
+    {
+      "id": "market_sizing",
+      "section": "competition",
+      "subsection": "Tamaño de mercado: TAM, SAM y SOM",
+      "title": "Mercado total, accesible y obtenible",
+      "columns": [
+        "Mercado y geografía",
+        "Período",
+        "TAM",
+        "SAM",
+        "SOM o cuota actual",
+        "Unidad",
+        "Método y supuestos",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "No equiparar TAM farmacéutico con ingreso accesible de HIMS.",
+      "row_count": 2
+    },
+    {
+      "id": "porter_forces",
+      "section": "competition",
+      "subsection": "Porter — poder de negociación de los proveedores",
+      "title": "Cinco fuerzas de Porter",
+      "columns": [
+        "Fuerza",
+        "Agentes o mecanismo",
+        "Evidencia",
+        "Intensidad cualitativa",
+        "Efecto sobre márgenes o crecimiento",
+        "Fuente"
+      ],
+      "status": "populated_review_pending",
+      "note": "Intensidad cualitativa razonada; no puntuación ni ranking de competencia.",
+      "row_count": 5
+    },
+    {
+      "id": "peer_comparison",
+      "section": "competition",
+      "subsection": "Análisis individualizado de competidores",
+      "title": "Comparativa de competidores",
+      "columns": [
+        "Empresa o ticker",
+        "Mercado y segmento",
+        "Productos y canales",
+        "Precio comparable",
+        "Ingresos",
+        "Crecimiento",
+        "Margen EBIT",
+        "FCF",
+        "ROIC",
+        "EV y múltiplos",
+        "Período",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "MUSD; comparación consolidada TTM y EV proxies de balance/fechas mixtas. No atribuir ventas totales de pares a la vertical DTC; ROIC no homogéneo. FCF caja, no IDC. Ro y Amazon sin denominador comparable. Matriz de fabricantes/proveedores y sustitutos permanece en el texto y demás tablas.",
+      "row_count": 7,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "moat_evidence",
+      "section": "internal",
+      "subsection": "Ventajas competitivas (MOAT)",
+      "title": "MOAT: evidencia, resistencia y comparación",
+      "columns": [
+        "Mecanismo de ventaja",
+        "Evidencia y KPI",
+        "Emisor",
+        "Competidor de referencia",
+        "Diferencial observable",
+        "Durabilidad y erosión",
+        "Prueba de invalidación",
+        "Fuente"
+      ],
+      "status": "populated_review_pending",
+      "note": "Conclusión: candidatos a ventajas, no moat amplio demostrado. No se incorpora prima automática al múltiplo.",
+      "row_count": 5
+    },
+    {
+      "id": "vrio_resources",
+      "section": "internal",
+      "subsection": "Análisis VRIO",
+      "title": "Recursos y capacidades VRIO",
+      "columns": [
+        "Recurso",
+        "Valioso",
+        "Raro",
+        "Difícil de imitar",
+        "Organización para explotarlo",
+        "Conclusión",
+        "Evidencia"
+      ],
+      "status": "populated_review_pending",
+      "note": "Evaluación cualitativa; no traducir a puntuaciones ni al múltiplo sin evidencia.",
+      "row_count": 4
+    },
+    {
+      "id": "productive_capacity",
+      "section": "internal",
+      "subsection": "Capacidades técnicas y productivas",
+      "title": "Capacidades técnicas y productivas",
+      "columns": [
+        "Activo o proceso",
+        "Capacidad",
+        "Utilización",
+        "Coste unitario",
+        "Dependencia o cuello de botella",
+        "Período",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "CapEx y activos en construcción no son unidades productivas ni capacidad utilizada.",
+      "row_count": 2
+    },
+    {
+      "id": "innovation_investment",
+      "section": "internal",
+      "subsection": "Capacidad de innovación e I+D",
+      "title": "Innovación e I+D",
+      "columns": [
+        "Período",
+        "Gasto I+D",
+        "I+D sobre ventas",
+        "Proyecto o producto",
+        "Hito",
+        "Resultado o monetización",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Serie de tecnología, no I+D puro. Completar proyectos y resultados.",
+      "row_count": 11
+    },
+    {
+      "id": "commercial_kpis",
+      "section": "internal",
+      "subsection": "Capacidades comerciales",
+      "title": "Capacidad comercial y economía unitaria",
+      "columns": [
+        "Período",
+        "Segmento",
+        "Clientes o usuarios",
+        "Retención o churn",
+        "ARPU o ticket",
+        "CAC",
+        "LTV",
+        "Canal",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Suscriptores a cierre. ARPU online histórico y total no son intercambiables; series y frecuencias separadas. Cambio neto de suscriptores no es churn. Cohortes CAC/LTV y contribución homogéneas no divulgadas; no se fabrican ratios.",
+      "row_count": 8,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "pricing_power",
+      "section": "internal",
+      "subsection": "Escalabilidad y poder de fijación de precios",
+      "title": "Escala y poder de fijación de precios",
+      "columns": [
+        "Período",
+        "Producto o segmento",
+        "Precio o mix",
+        "Volumen",
+        "Margen o coste unitario",
+        "Retención",
+        "Evidencia de elasticidad",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "No sustituir precio comparable por ingresos medios; no inferir elasticidad causal.",
+      "row_count": 2
+    },
+    {
+      "id": "income_bridge",
+      "section": "financial",
+      "subsection": "Diagrama Sankey de la cuenta de resultados",
+      "title": "Conciliación de la cuenta de resultados",
+      "columns": [
+        "Partida",
+        "Importe",
+        "Signo",
+        "Porcentaje de ingresos",
+        "Período",
+        "Moneda",
+        "Fuente"
+      ],
+      "status": "populated_review_pending",
+      "note": "El EBIT y el neto negativos se representan como déficit, no como flujo positivo de beneficio. Otros ingresos incluyen cambios de valor razonable; no se equiparan a ingresos financieros recurrentes.",
+      "row_count": 12
+    },
+    {
+      "id": "summary_metrics",
+      "section": "summary",
+      "subsection": "Principales magnitudes financieras",
+      "title": "Ficha financiera y bursátil",
+      "columns": [
+        "Métrica",
+        "Valor",
+        "Unidad o moneda",
+        "Período o fecha",
+        "Fuente"
+      ],
+      "status": "populated_review_pending",
+      "note": "Métricas TTM calculadas FY2025+9M2026−9M2025. EV proxy de fechas mixtas: no EV contemporáneo, omite arrendamientos y pagos diferidos. No es el múltiplo de salida de la valoración.",
+      "row_count": 16,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "summary_cases",
+      "section": "summary",
+      "subsection": "Precio, valoración y rentabilidad esperada",
+      "title": "Resumen de valoración",
+      "columns": [
+        "Escenario",
+        "Precio objetivo",
+        "Fecha objetivo",
+        "CAGR precio",
+        "P15",
+        "Supuestos decisivos"
+      ],
+      "status": "populated_review_pending",
+      "note": "Escenarios QA11 preservados; USD, CAGR de precio sin dividendos. Estrés separado, no se redefine el Bear.",
+      "row_count": 3
+    },
+    {
+      "id": "income_history",
+      "section": "financial",
+      "subsection": "Evolución histórica de ingresos y beneficios",
+      "title": "Cuenta de resultados histórica",
+      "columns": [
+        "Período",
+        "Ingresos",
+        "Crecimiento interanual",
+        "Coste de ventas",
+        "Beneficio bruto",
+        "EBITDA",
+        "D&A",
+        "EBIT",
+        "Resultado financiero",
+        "Impuestos",
+        "Beneficio neto",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "MUSD; EBITDA operativo = EBIT+D&A, no ajustado. Cifras GAAP, impuestos negativos son beneficios fiscales; resultado financiero anual recoge otros ingresos netos, no solo intereses. 2024–26 trimestre de cierre reconstruido por diferencias cuando corresponde; D&A y resultado financiero/impuesto trimestral se dejan N/D donde no se extrajeron. TTM Q3 2026 en base homogénea de 12 meses.",
+      "row_count": 17,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "margin_cost_history",
+      "section": "financial",
+      "subsection": "Estructura de costes y márgenes",
+      "title": "Costes y márgenes históricos",
+      "columns": [
+        "Período",
+        "Margen bruto",
+        "Margen EBITDA",
+        "Margen EBIT",
+        "Margen neto",
+        "I+D",
+        "Ventas y marketing",
+        "G&A",
+        "Otros costes",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "MUSD para gastos; márgenes calculados sobre ingresos y EBITDA operativo = EBIT+D&A. Tecnología no equivale a I+D. Totales anuales extraídos de estados; trimestres faltantes quedan N/D, no se inventan.",
+      "row_count": 16,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "cash_flow_history",
+      "section": "financial",
+      "subsection": "Generación de flujo de caja libre",
+      "title": "Flujos de caja y conciliación FCF",
+      "columns": [
+        "Período",
+        "CFO",
+        "CapEx total",
+        "CapEx mantenimiento",
+        "CapEx crecimiento",
+        "FCF de caja",
+        "FCF normalizado",
+        "FCFF",
+        "SBC",
+        "Ajustes",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "MUSD. FCF caja=CFO−CapEx caja total; normalizado IDC prefinanciación del modelo anterior, distinto de IDC literal. Mantenimiento es proxy anterior, no divulgado. No se estima FCFF histórico homogéneo sin clasificación de impuestos/intereses/cambios de perímetro; no se sustituye por FCF normalizado.",
+      "row_count": 10,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "balance_history",
+      "section": "financial",
+      "subsection": "Balance y endeudamiento",
+      "title": "Balance y endeudamiento histórico",
+      "columns": [
+        "Período",
+        "Activos",
+        "Caja e inversiones líquidas",
+        "Deuda financiera",
+        "Arrendamientos",
+        "Deuda neta",
+        "Patrimonio",
+        "Deuda neta sobre EBITDA",
+        "Fuente"
+      ],
+      "status": "populated_review_pending",
+      "note": "MUSD, ratio en veces. Deuda financiera a principal, resta caja e inversiones líquidas AFS. No incorpora arrendamientos ni contraprestación de adquisición a deuda neta. Los ratios 2021–23 y TTM negativo no son significativos; la fila septiembre 2026 usa EBITDA TTM.",
+      "row_count": 6,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "debt_schedule",
+      "section": "financial",
+      "subsection": "Balance y endeudamiento",
+      "title": "Calendario de deuda y compromisos",
+      "columns": [
+        "Instrumento",
+        "Principal",
+        "Moneda",
+        "Tipo de interés",
+        "Vencimiento",
+        "Garantías o covenants",
+        "Conversión o dilución",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "MUSD. Cupón no equivale a coste efectivo. No sumar compromiso revolver como deuda dispuesta. Pagos de adquisición sujetos a calendario y términos; modelo de liquidez 9.3.",
+      "row_count": 4,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "working_capital",
+      "section": "financial",
+      "subsection": "Capital circulante",
+      "title": "Capital circulante y conversión",
+      "columns": [
+        "Período",
+        "Clientes",
+        "Inventarios",
+        "Proveedores",
+        "Otros saldos operativos",
+        "Capital circulante",
+        "Variación",
+        "DSO",
+        "DIO",
+        "DPO",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "MUSD; WC = clientes+inventarios−proveedores−ingresos diferidos. ΔWC incluye cambios de perímetro; no confundir con flujo orgánico.",
+      "row_count": 5
+    },
+    {
+      "id": "per_share_history",
+      "section": "financial",
+      "subsection": "Dilución y evolución del beneficio por acción",
+      "title": "Acciones, BPA y FCF por acción",
+      "columns": [
+        "Período",
+        "Acciones básicas",
+        "Acciones diluidas",
+        "Acciones al cierre",
+        "SBC",
+        "Emisiones",
+        "Recompras",
+        "BPA diluido",
+        "FCF por acción",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Acciones millones, SBC y recompra MUSD, BPA y FCF/acción USD. FCF/acción usa acciones básicas medias, no fin de período; BPA GAAP publicado diluido. Recompras brutas standalone; no netas. Emisiones/ejercicios/RSU requieren puente de movimientos, no se imputan a cambio neto de acciones.",
+      "row_count": 9,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "accounting_flags",
+      "section": "financial",
+      "subsection": "Banderas rojas contables",
+      "title": "Banderas rojas contables",
+      "columns": [
+        "Hallazgo",
+        "Período",
+        "Importe o métrica",
+        "Conciliación",
+        "Materialidad",
+        "Explicación alternativa",
+        "Fuente",
+        "Estado"
+      ],
+      "status": "partial",
+      "note": "Señales a investigar, no acusaciones de fraude.",
+      "row_count": 4
+    },
+    {
+      "id": "management_individual",
+      "section": "management",
+      "subsection": "Análisis individual de los principales directivos",
+      "title": "Equipo directivo de la empresa",
+      "columns": [
+        "Directivo",
+        "Cargo",
+        "Fecha de nombramiento",
+        "Antigüedad",
+        "Trayectoria y empresas anteriores",
+        "Experiencia sectorial",
+        "Responsabilidades",
+        "Hitos y resultados verificables",
+        "Riesgos o incidencias acreditadas",
+        "Fuente y fecha"
+      ],
+      "status": "partial",
+      "note": "Mandatos verificados con directorio, DEF14A de 28/04/2026 y 8-K de 28/09/2025. Diferenciar fecha de entrada y cargo. Consejo y funciones menores requieren contrastar vigencia y antecedentes; no atribución individual de resultados sin evidencia.",
+      "row_count": 11,
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "management_peers",
+      "section": "management",
+      "subsection": "Comparación de equipos directivos con competidores",
+      "title": "Comparación de equipos directivos de competidores",
+      "columns": [
+        "Empresa",
+        "Directivo",
+        "Cargo equivalente",
+        "Fecha de nombramiento y antigüedad",
+        "Experiencia sectorial y trayectoria",
+        "Resultados durante su mandato",
+        "Incentivos y propiedad divulgados",
+        "Fortalezas y riesgos comparables",
+        "Fuente y fecha"
+      ],
+      "status": "partial",
+      "note": "Dated appointments and profile evidence expanded. Eight previous company-level placeholders replaced with relevant disclosed personnel, with source-quality and role-date qualifications. Full private-company ownership/compensation, history, and Ro CFO/COO/CTO remain incomplete. No individual result attribution.",
+      "row_count": 31,
+      "updated_in": "author_review_2026-12-09_competitor_leadership"
+    },
+    {
+      "id": "executive_track_record",
+      "section": "management",
+      "subsection": "Trayectoria profesional y reputación",
+      "title": "Trayectoria y ejecución directiva",
+      "columns": [
+        "Directivo",
+        "Empresa o mandato",
+        "Período",
+        "Decisión o hito",
+        "Resultado verificable",
+        "Contexto y atribución",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Mandatos contrastados con proxy y 8-K; hitos de organizaciones anteriores no acreditan desempeño individual. Seguimiento de controles, retorno del capital y resultados de cada función, no ranking subjetivo.",
+      "row_count": 8,
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "executive_pay",
+      "section": "management",
+      "subsection": "Remuneración e incentivos",
+      "title": "Remuneración e incentivos",
+      "columns": [
+        "Empresa",
+        "Directivo",
+        "Ejercicio",
+        "Salario",
+        "Bonus",
+        "Equity y opciones",
+        "Retribución total",
+        "KPIs y condiciones",
+        "Vesting",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "USD. SCT a valor de concesión; se separan bonus discrecionales/alta/retención/transacción e incentivo no-equity cuando disponibles. Total incluye otros conceptos. DOCS cierra en marzo, no año calendario. No atribuir remuneración FY anterior al CFO actual. N/D no es cero. Ro privada sin proxy comparable. Comparación de 14 filas nuevas con reconciliación de componentes en management_extension_inputs.json; no ranking por retribución.",
+      "row_count": 21,
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "ownership_governance",
+      "section": "management",
+      "subsection": "Skin in the game y estructura accionarial",
+      "title": "Propiedad, voto y gobierno",
+      "columns": [
+        "Titular",
+        "Cargo o tipo de accionista",
+        "Acciones económicas",
+        "Porcentaje económico",
+        "Derechos de voto",
+        "Opciones o instrumentos",
+        "Fecha",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "HIMS y CEOs/ejecutivos de pares a fechas específicas de proxies. Acciones existentes, titularidad atribuible y beneficial SEC no equivalen a patrimonio neto; porcentajes de distintas clases y opciones no son homogéneos. No sumar trusts compartidos como riqueza personal ni inferir votos desde acciones económicas.",
+      "row_count": 13,
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "guidance_record",
+      "section": "management",
+      "subsection": "Cumplimiento histórico de objetivos y guidance",
+      "title": "Guidance frente a ejecución",
+      "columns": [
+        "Fecha del anuncio",
+        "Ejercicio objetivo",
+        "Métrica",
+        "Guía inicial",
+        "Revisiones",
+        "Resultado",
+        "Desviación",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Desviación contra punto medio de guía inicial uniforme según expediente; no presume perímetro constante ni prueba de creación de valor.",
+      "row_count": 7
+    },
+    {
+      "id": "acquisition_returns",
+      "section": "management",
+      "subsection": "Política de asignación de capital",
+      "title": "Adquisiciones e inversiones materiales",
+      "columns": [
+        "Operación",
+        "Fecha",
+        "Capital comprometido",
+        "Objetivo declarado",
+        "Retorno o resultado observado",
+        "Deterioro o desviación",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "No sumar valor razonable y máximo nominal del mismo earn-out; completar ROIC de adquisiciones.",
+      "row_count": 2
+    },
+    {
+      "id": "swot_evidence",
+      "section": "strategy",
+      "subsection": "Matriz DAFO",
+      "title": "DAFO: síntesis documentada",
+      "columns": [
+        "Cuadrante",
+        "Factor",
+        "Evidencia",
+        "Impacto",
+        "Variable financiera",
+        "Fuente"
+      ],
+      "status": "populated_review_pending",
+      "note": "Síntesis de evidencia previa, no ratings ni probabilidades.",
+      "row_count": 8
+    },
+    {
+      "id": "came_actions",
+      "section": "strategy",
+      "subsection": "Matriz CAME — corregir, afrontar, mantener y explotar",
+      "title": "CAME: acciones estratégicas",
+      "columns": [
+        "Categoría CAME",
+        "Factor DAFO",
+        "Acción",
+        "Dirección o propuesta del analista",
+        "Estado",
+        "KPI",
+        "Impacto",
+        "Fuente"
+      ],
+      "status": "populated_review_pending",
+      "note": "Acciones de evaluación, no se atribuyen a la dirección planes no anunciados.",
+      "row_count": 4
+    },
+    {
+      "id": "strategic_execution",
+      "section": "strategy",
+      "subsection": "Evaluación crítica de la estrategia de la dirección",
+      "title": "Estrategia y objetivos frente a ejecución",
+      "columns": [
+        "Objetivo",
+        "Fecha y horizonte",
+        "KPI objetivo",
+        "Ejecución observada",
+        "Desviación",
+        "Implicación",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "No tratar guía revisada como incumplimiento anual ni atribuir causalidad individual.",
+      "row_count": 3
+    },
+    {
+      "id": "growth_drivers",
+      "section": "drivers",
+      "subsection": "Motores de crecimiento",
+      "title": "Motores de crecimiento",
+      "columns": [
+        "Driver",
+        "Segmento",
+        "Mecanismo",
+        "Base observada",
+        "Hipótesis",
+        "Capital requerido",
+        "Riesgo",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Ver matriz de motores integrada y supuestos por escenario.",
+      "row_count": 4
+    },
+    {
+      "id": "growth_bridge",
+      "section": "drivers",
+      "subsection": "Crecimiento orgánico e inorgánico",
+      "title": "Puente de crecimiento orgánico e inorgánico",
+      "columns": [
+        "Período",
+        "Crecimiento reportado",
+        "Volumen",
+        "Precio y mix",
+        "Adquisiciones",
+        "Divisas",
+        "Residual",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "No atribuir el residual a crecimiento orgánico; completar demás adquisiciones, FX, volumen y mix.",
+      "row_count": 1
+    },
+    {
+      "id": "optionality",
+      "section": "drivers",
+      "subsection": "Opcionalidades futuras",
+      "title": "Opcionalidades y nuevos negocios",
+      "columns": [
+        "Oportunidad",
+        "Evidencia",
+        "TAM accesible",
+        "Hitos",
+        "Inversión requerida",
+        "Escenario que la incorpora",
+        "Límite",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "No sumar valor opcional a flujos ya incorporados.",
+      "row_count": 2
+    },
+    {
+      "id": "operating_kpi_watch",
+      "section": "drivers",
+      "subsection": "Catalizadores e indicadores de seguimiento",
+      "title": "KPIs, catalizadores e hitos",
+      "columns": [
+        "KPI o evento",
+        "Último dato",
+        "Período",
+        "Objetivo o umbral",
+        "Próxima fecha",
+        "Escenario afectado",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Criterios analíticos, no alertas automatizadas ni probabilidades.",
+      "row_count": 4
+    },
+    {
+      "id": "valuation_inputs",
+      "section": "valuation",
+      "subsection": "Hipótesis de partida",
+      "title": "Hipótesis del modelo por escenario",
+      "columns": [
+        "Escenario",
+        "Ejercicio",
+        "Variable",
+        "Hipótesis",
+        "Unidad",
+        "Dato ancla",
+        "Justificación",
+        "Rango o sensibilidad",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Se mantienen ratios del modelo aprobado históricamente; faltan extracción de cada fuente/alternativa individual y registro formal de operandos.",
+      "row_count": 75
+    },
+    {
+      "id": "projected_income",
+      "section": "valuation",
+      "subsection": "Proyecciones financieras a cinco años",
+      "title": "Cuenta de resultados proyectada",
+      "columns": [
+        "Escenario",
+        "Ejercicio",
+        "Ingresos",
+        "Crecimiento",
+        "Beneficio bruto",
+        "EBITDA",
+        "D&A",
+        "EBIT",
+        "Intereses",
+        "Impuestos",
+        "Beneficio neto",
+        "BPA"
+      ],
+      "status": "partial",
+      "note": "MUSD. EBITDA operativo = EBIT+D&A. Bruto 2031 según margen terminal QA11; no interpolación anual sin hipótesis. Impuesto operativo normalizado no equivale a gasto GAAP. Intereses P&L, beneficio neto y BPA quedan N/D: modelo no proyecta esos estados contables completos.",
+      "row_count": 15,
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "projected_cash_balance",
+      "section": "valuation",
+      "subsection": "Proyecciones financieras a cinco años",
+      "title": "Flujo de caja y balance proyectados",
+      "columns": [
+        "Escenario",
+        "Ejercicio",
+        "CFO",
+        "CapEx mantenimiento",
+        "CapEx crecimiento",
+        "Variación circulante",
+        "FCF",
+        "Caja",
+        "Deuda",
+        "Acciones diluidas"
+      ],
+      "status": "partial",
+      "note": "MUSD y millones de acciones. FCFF económico, no CFO ni cash FCF contable. Las acciones son ordinarias al cierre del ledger, NO medias diluidas GAAP. Derechos de opciones/convertible tratados en puente terminal. No inventar CFO, EPS diluido ni estados contables completos.",
+      "row_count": 15,
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "scenario_comparison",
+      "section": "valuation",
+      "subsection": "Escenarios Bear, Base y Bull",
+      "title": "Contraste económico de escenarios",
+      "columns": [
+        "Escenario",
+        "Crecimiento",
+        "Margen",
+        "Reinversión",
+        "Financiación",
+        "Múltiplo",
+        "Supuestos diferenciadores",
+        "Condiciones de invalidación"
+      ],
+      "status": "populated_review_pending",
+      "note": "Hipótesis, no probabilidades; referencias [MODEL] [MODEL-QA11].",
+      "row_count": 3
+    },
+    {
+      "id": "price_cagr",
+      "section": "valuation",
+      "subsection": "Precios objetivos y CAGR",
+      "title": "Objetivos y CAGR",
+      "columns": [
+        "Escenario",
+        "Precio de referencia",
+        "Fecha de referencia",
+        "Precio objetivo",
+        "Fecha objetivo",
+        "Años efectivos",
+        "CAGR precio",
+        "Retorno total si procede"
+      ],
+      "status": "populated_review_pending",
+      "note": "USD. CAGR=(precio objetivo/precio referencia)^(1/años)−1; 1853/365,25 años. No cotización actual.",
+      "row_count": 3
+    },
+    {
+      "id": "entry_thresholds",
+      "section": "valuation",
+      "subsection": "Margen de seguridad y precios de entrada",
+      "title": "Precios de entrada y margen de seguridad",
+      "columns": [
+        "Escenario",
+        "Objetivo",
+        "P10",
+        "P12",
+        "P15",
+        "P20",
+        "Precio de referencia",
+        "Margen de seguridad",
+        "Fórmula"
+      ],
+      "status": "populated_review_pending",
+      "note": "USD. Se define margen respecto al precio de entrada P15, no descuento a valor intrínseco presente; puede ser negativo. No recomendación.",
+      "row_count": 3
+    },
+    {
+      "id": "alpha_history",
+      "section": "valuation",
+      "subsection": "Alfa histórico y rentabilidad relativa",
+      "title": "Rentabilidad relativa, alfa y riesgo",
+      "columns": [
+        "Ventana y frecuencia",
+        "Índice de referencia",
+        "Moneda",
+        "Observaciones",
+        "Rentabilidad total anualizada acción",
+        "Rentabilidad total anualizada índice",
+        "Exceso anualizado",
+        "Beta",
+        "Alfa Jensen anualizado",
+        "R²",
+        "Intervalo de confianza del alfa",
+        "Fuente"
+      ],
+      "status": "populated_review_pending",
+      "note": "OLS de retornos totales mensuales redondeados, BIL como proxy libre de riesgo. Alfa anualizado = 12 × intercepto mensual, no CAGR. IC clásico no robusto a heterocedasticidad; SPY ventana completa 60 meses y contraste de 58 meses para XLV; octubre/noviembre sectorial no validado. IC incluye cero en las tres regresiones. No implica capacidad persistente ni alfa futuro.",
+      "row_count": 3,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "alpha_thesis",
+      "section": "valuation",
+      "subsection": "Fuentes de alfa potencial",
+      "title": "Fuentes de alfa potencial",
+      "columns": [
+        "Expectativa del mercado y evidencia",
+        "Hipótesis propia",
+        "Diferencia",
+        "Mecanismo de reconocimiento",
+        "Efecto en flujo o múltiplo",
+        "Catalizador",
+        "Riesgo e invalidación",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "El alfa potencial es una hipótesis de visión diferencial, no un pronóstico de rentabilidad ajustada por riesgo. Falta contraste de consenso.",
+      "row_count": 2
+    },
+    {
+      "id": "risk_register",
+      "section": "risks",
+      "subsection": "Riesgos estructurales y coyunturales",
+      "title": "Matriz de riesgos",
+      "columns": [
+        "Riesgo",
+        "Origen",
+        "Impacto",
+        "Horizonte",
+        "Probabilidad cualitativa justificada",
+        "Escenario o variable",
+        "Mitigación",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Mantener la matriz histórica detallada; no asignar probabilidades numéricas.",
+      "row_count": 5
+    },
+    {
+      "id": "contrarian_case",
+      "section": "risks",
+      "subsection": "Tesis bajista y argumentos contrarios",
+      "title": "Argumentos contrarios a la tesis",
+      "columns": [
+        "Afirmación",
+        "Evidencia contraria",
+        "Mecanismo",
+        "Implicación",
+        "Respuesta o reserva",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "No añadir un precio objetivo alternativo sin modelar.",
+      "row_count": 2
+    },
+    {
+      "id": "invalidation_rules",
+      "section": "risks",
+      "subsection": "Condiciones de invalidación",
+      "title": "Condiciones de invalidación",
+      "columns": [
+        "Hipótesis",
+        "Indicador",
+        "Umbral o condición verificable",
+        "Fuente",
+        "Acción analítica",
+        "Puerta afectada"
+      ],
+      "status": "partial",
+      "note": "Criterios verificables, sin umbrales numéricos arbitrarios.",
+      "row_count": 4
+    },
+    {
+      "id": "document_index",
+      "section": "monitoring",
+      "subsection": "Informes oficiales",
+      "title": "Índice documental y de fuentes",
+      "columns": [
+        "ID",
+        "Documento o fuente",
+        "Tipo",
+        "Ejercicio o fecha",
+        "Localizador",
+        "Estado de revisión",
+        "Enlace"
+      ],
+      "status": "partial",
+      "note": "Índice ampliado con proxies de pares y 8-K; fuentes históricas y mensuales en el registro complementario. Enlaces/localizadores sustentan las extracciones de autor; no equivale a auditoría del corpus de Drive completo.",
+      "row_count": 75,
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "event_calendar",
+      "section": "monitoring",
+      "subsection": "Calendario de próximos acontecimientos",
+      "title": "Calendario de seguimiento",
+      "columns": [
+        "Fecha",
+        "Evento",
+        "Confirmado o estimado",
+        "KPI o documento esperado",
+        "Implicación",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "No inventar fecha de resultados; revisar actos jurídicos y contratos.",
+      "row_count": 4
+    },
+    {
+      "id": "revision_history",
+      "section": "conclusion",
+      "subsection": "Historial de actualizaciones",
+      "title": "Historial de actualizaciones",
+      "columns": [
+        "Fecha",
+        "Cambio material",
+        "Evidencia o motivo",
+        "Efecto en supuestos o conclusión"
+      ],
+      "status": "populated_review_pending",
+      "note": "Historial de actualizaciones exclusivamente al final.",
+      "row_count": 4,
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "industry_history",
+      "section": "competition",
+      "subsection": "Evolución y perspectivas del sector",
+      "title": "Historia y previsión sectorial",
+      "columns": [
+        "Período",
+        "Mercado",
+        "Tamaño",
+        "Crecimiento",
+        "Concentración",
+        "Observado o estimado",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "Separa adopción de telemedicina, reembolso Medicare y mercado privado de pago directo. No se convierte prevalencia o uso en dólares sin conversión, frecuencia y ticket comparables. Falta serie de tamaño, crecimiento y concentración del mercado DTC; gap de evidencia real.",
+      "row_count": 3,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "market_share",
+      "section": "competition",
+      "subsection": "Cuotas de mercado y posicionamiento competitivo",
+      "title": "Cuotas y posicionamiento",
+      "columns": [
+        "Empresa",
+        "Mercado delimitado",
+        "Período",
+        "Cuota o posición documentada",
+        "Variación",
+        "Unidad",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "No se atribuyen cuotas a partir de ventas de grupos con negocios y perímetros diferentes. La posición documentada cumple la descripción competitiva, pero cuota y concentración comparables siguen N/D.",
+      "row_count": 6,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "human_capital",
+      "section": "internal",
+      "subsection": "Recursos humanos y organizativos",
+      "title": "Recursos humanos y organizativos",
+      "columns": [
+        "Período",
+        "Plantilla",
+        "Función o geografía",
+        "Rotación publicada",
+        "Productividad",
+        "Dependencia crítica",
+        "Fuente"
+      ],
+      "status": "populated_review_pending",
+      "note": "Plantilla a cierre según 10-K: los primeros años indican full-time; posteriores empleados reportados. Ventas/plantilla de cierre es ratio de escala, no productividad laboral ni FTE medio. La adquisición y subcontratación cambian el perímetro. No imputar rotación a partir del aumento de plantilla.",
+      "row_count": 5,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "roic_history",
+      "section": "financial",
+      "subsection": "ROIC y tasa de reinversión",
+      "title": "Rentabilidad del capital y reinversión",
+      "columns": [
+        "Período",
+        "NOPAT",
+        "Capital invertido medio",
+        "ROIC",
+        "Reinversión",
+        "Tasa de reinversión",
+        "ROIC incremental",
+        "Definición y ajustes",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "MUSD. ROIC analítico sobre IC medio, no ROIC reportado ni orgánico. 2021 sin capital inicial comparable tras SPAC. Incluye efectos adquiridos, excluye obligaciones de adquisición no clasificadas como deuda financiera, y usa caja total como no operativa; puede sobreestimar ROIC. Reinversión proxy = CapEx caja−D&A+ΔWC del balance; ΔWC incorpora cambios de perímetro; no sumar M&A de nuevo a esta cifra. Tasa no significativa cuando NOPAT ≤0. ROIC incremental ΔNOPAT/ΔIC de cierre solo con ΔIC positivo. No altera ROIC terminal seleccionado.",
+      "row_count": 5,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "capital_allocation",
+      "section": "management",
+      "subsection": "Política de asignación de capital",
+      "title": "Asignación de capital",
+      "columns": [
+        "Período",
+        "FCF de caja",
+        "CapEx crecimiento",
+        "Adquisiciones",
+        "Recompras netas",
+        "Dividendos",
+        "Amortización de deuda",
+        "Financiación o emisión",
+        "Variación de caja",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "MUSD; FCF ya deduce TODO CapEx. Crecimiento = total−proxy mantenimiento anterior, no uso adicional al FCF; compras de activos pueden estar incluidas en CapEx 2025. M&A de negocios suma pagos identificados en inversión/financiación sin doble cómputo; recompra standalone bruta no es recompra neta de emisión; financiación es CFF total no una fuente adicional a sus componentes. 2021 incluye recompra precombinación; 2022 sin línea standalone. Cuadro de conciliación CFO+CFI+CFF+FX = variación caja y restringida en 10.4. No confundir caja con cartera líquida. Falta reconciliación de neto de emisión/recompras y amortizaciones por instrumento.",
+      "row_count": 6,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "financing_projection",
+      "section": "valuation",
+      "subsection": "Necesidades de inversión y financiación",
+      "title": "Inversión, financiación y dilución",
+      "columns": [
+        "Escenario",
+        "Período",
+        "Caja inicial",
+        "Flujo disponible",
+        "Inversión",
+        "Vencimientos",
+        "Deuda nueva",
+        "Emisión",
+        "Recompras",
+        "Caja final",
+        "Acciones finales"
+      ],
+      "status": "partial",
+      "note": "MUSD y millones de acciones. Saldos y flujos extraídos de los cuadros anuales QA11; 2026 corresponde a Q4. La inversión es CapEx total anual cuando está disponible. Caja inicial Q4: liquidez de 712,221 MUSD (incluye inversiones disponibles). Obligaciones y principal antiguo se muestran por separado. Faltan conciliación homogénea del flujo disponible y detalle Q4; no se usa el FCFF económico como sustituto del flujo del ledger.",
+      "row_count": 18
+    },
+    {
+      "id": "multiples_history",
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos",
+      "title": "Múltiplos históricos, actuales y pares",
+      "columns": [
+        "Empresa",
+        "Fecha o ejercicio",
+        "Precio",
+        "Capitalización",
+        "EV",
+        "BPA",
+        "EBITDA",
+        "EBIT",
+        "FCF pertinente",
+        "PER",
+        "EV/EBITDA",
+        "EV/EBIT",
+        "EV/FCF",
+        "Fuente"
+      ],
+      "status": "partial",
+      "note": "MUSD salvo precio, BPA y múltiplos. PER histórico = precio cierre / BPA diluido publicado si positivo; no prueba point-in-time. EV proxy de balance/fechas mixtas. Histórico HIMS IDC normalizado y TTM cash FCF no son el mismo denominador; no usar media de ambos ni pares como benchmark seleccionado. LFMD no incluye préstamo posterior de noviembre. N/M para denominadores negativos. No se recalibra QA11.",
+      "row_count": 10,
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "sales_market_history",
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos",
+      "title": "Serie histórica trimestral de ventas, precio y múltiplos",
+      "columns": [
+        "Período fiscal",
+        "Fecha de publicación",
+        "Fecha de mercado",
+        "Ventas LTM",
+        "Precio ajustado por splits",
+        "Acciones compatibles",
+        "Capitalización",
+        "EV",
+        "P/S LTM",
+        "EV/ventas LTM",
+        "Ventas indexadas",
+        "Precio indexado",
+        "Fuente y ajuste"
+      ],
+      "status": "populated_review_pending",
+      "note": "20 trimestres + referencia adicional; SEC y cierres secundarios posresultados; reconciliación independiente pendiente, límites explícitos; fuente G04_SALES_MARKET_HISTORY_2026-12-11.json",
+      "row_count": 21,
+      "updated_in": "G04_sales_market_extension_2026-12-11"
+    },
+    {
+      "id": "multiple_valuation",
+      "section": "valuation",
+      "subsection": "Valoración por múltiplos",
+      "title": "Puente IDC y valoración por múltiplos",
+      "columns": [
+        "Escenario",
+        "Métrica terminal",
+        "Múltiplo terminal",
+        "EV",
+        "Caja y deuda",
+        "Otros derechos",
+        "Equity",
+        "Acciones diluidas",
+        "Precio por acción",
+        "Justificación"
+      ],
+      "status": "populated_review_pending",
+      "note": "MUSD y millones de acciones; precio USD/acción. Equity de la columna es el importe tras la prima intrínseca del convertible, si procede, y los cobros de ejercicio; acciones incluyen opciones intrínsecamente positivas. El principal del convertible permanece en la deuda neta. El precio seleccionado se resuelve por bisección; no se altera ningún escenario. Fuente: QA12 líneas 698–723 y modelo QA11.",
+      "row_count": 3
+    },
+    {
+      "id": "dcf_valuation",
+      "section": "valuation",
+      "subsection": "Descuento de flujos de caja (DCF)",
+      "title": "Descuento de flujos de caja",
+      "columns": [
+        "Escenario",
+        "Ejercicio",
+        "FCFF o FCFE",
+        "Tasa de descuento",
+        "Factor descuento",
+        "Valor presente",
+        "Valor terminal",
+        "EV o equity",
+        "Precio por acción"
+      ],
+      "status": "populated_review_pending",
+      "note": "Valores a 31/12/2031, NO valores presentes a 04/12/2026. FCFF y valor en MUSD; precio en USD/acción. PV anual = FCFF/(1+0,12)^(año−2031), calculado con los flujos publicados redondeados. Las sumas y valores de perpetuidad proceden del modelo QA11; crecimiento estable Bear 2%, Base/Bull 3%. El control de reinversión adicional se conserva en el texto. No sustituye el método de múltiplos seleccionado.",
+      "row_count": 19
+    },
+    {
+      "id": "sensitivity_grid",
+      "section": "valuation",
+      "subsection": "Análisis de sensibilidad",
+      "title": "Sensibilidades de valoración",
+      "columns": [
+        "Escenario",
+        "Variable A",
+        "Variable B",
+        "Rango A",
+        "Rango B",
+        "Precio o CAGR resultante",
+        "Supuestos fijos"
+      ],
+      "status": "partial",
+      "note": "Conserva DCF Bear y sensibilidades de continuidad. Añade 27 celdas estáticas IDC FCF×múltiplo, ±20% por escenario; no reconstruye financiación ni pronostica probabilidades. Derechos por bisección con principal ya deducido y prima intrínseca. Celdas centrales coinciden con QA11 dentro del redondeo de los operandos (≤0,00002 USD). No financiado ≠ precio cero automático. DCF Base/Bull se conserva como control; cuadrículas adicionales DCF no regeneradas.",
+      "row_count": 79,
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "input_registry",
+      "section": "calculations",
+      "subsection": "Datos de partida y fuentes",
+      "title": "Registro numérico de datos e hipótesis",
+      "columns": [
+        "ID",
+        "Variable",
+        "Valor",
+        "Unidad",
+        "Período",
+        "Tipo de dato",
+        "Fuente y localizador",
+        "Limitación"
+      ],
+      "status": "partial",
+      "note": "Registro de 468 inputs nuevos del histórico y retornos en historical_extension_inputs.json (registry). Registro complementario de 289 operandos numéricos de los dos JSON de configuración congelada en model_operand_registry.json. Cada input retiene puntero y valor sin redondeo. La tabla es muestra; el anexo no pretende capturar cada literal de código o dependencia de todas las salidas. Se preserva inventario QA12 y no se cambian supuestos.",
+      "row_count": 35,
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "formula_registry",
+      "section": "calculations",
+      "subsection": "Fórmulas utilizadas",
+      "title": "Registro de fórmulas",
+      "columns": [
+        "ID",
+        "Resultado",
+        "Fórmula",
+        "Operandos con ID",
+        "Convención",
+        "Unidad",
+        "Resultado reproducido"
+      ],
+      "status": "partial",
+      "note": "Registro operativo de fórmulas nuevas y dos puentes del modelo congelado. Los operandos con IDs se resuelven en el inventario; los símbolos y fórmulas adicionales de QA11 permanecen en 10.2. No es aún grafo completo de dependencias del modelo ni prueba de ejecución integral.",
+      "row_count": 14,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "assumption_register",
+      "section": "calculations",
+      "subsection": "Justificación de hipótesis",
+      "title": "Justificación de hipótesis",
+      "columns": [
+        "ID",
+        "Hipótesis",
+        "Ancla",
+        "Evidencia favorable",
+        "Evidencia contraria",
+        "Sensibilidad",
+        "Juicio"
+      ],
+      "status": "partial",
+      "note": "Matriz de supuestos principales con evidencia contraria; conserva supuestos, tensiones y análisis previos. Falta vincular todos los supuestos operativos de cada celda a identificadores y completar evidencia independiente.",
+      "row_count": 7,
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "calculation_reconciliation",
+      "section": "calculations",
+      "subsection": "Desarrollo reproducible de los cálculos",
+      "title": "Conciliación de cálculos y modelo",
+      "columns": [
+        "ID",
+        "Resultado publicado",
+        "Resultado reproducido",
+        "Diferencia",
+        "Tolerancia",
+        "Ruta del modelo",
+        "Estado"
+      ],
+      "status": "partial",
+      "note": "Comprobaciones aritméticas de autor sobre cifras extraídas y redondeadas, no certificación. Las diferencias de EBIT requieren comprobar partidas excepcionales y clasificación antes de ratificar. Los 69 cuadros y 30 familias aún deben conciliarse con todas las apariciones numéricas y el modelo QA11.",
+      "row_count": 18,
+      "updated_in": "historical_extension"
+    }
+  ],
+  "charts": [
+    {
+      "id": "business_sankey",
+      "section": "business",
+      "subsection": "Diagrama Sankey del modelo de negocio",
+      "title": "Diagrama Sankey del modelo de negocio: clientes, productos, segmentos y monetización",
+      "format": "Sankey de izquierda a derecha",
+      "note": "Cadena de actividad cualitativa, separada del Sankey monetario geográfico [A25] [Q3]. No se imputa ingreso a tratamientos. Pesos y variaciones interanuales calculados con las cifras de Q3 2026 y Q3 2025; ver 2.4 y sankey_inputs.json.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "business_canvas",
+      "section": "business",
+      "subsection": "Business Model Canvas",
+      "title": "Business Model Canvas — nueve bloques",
+      "format": "Lienzo de nueve bloques",
+      "note": "Nueve bloques del Canvas; detalle y fuentes en tabla 2.5.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "pestel",
+      "section": "competition",
+      "subsection": "PESTEL — entorno legal",
+      "title": "Matriz PESTEL — seis dimensiones y efectos materiales",
+      "format": "Matriz de seis dimensiones",
+      "note": "Mapa cualitativo de exposición; dimensión ecológica pendiente de evidencia específica.",
+      "status": "partial"
+    },
+    {
+      "id": "porter",
+      "section": "competition",
+      "subsection": "Porter — poder de negociación de los proveedores",
+      "title": "Diagrama de las cinco fuerzas de Porter",
+      "format": "Diagrama de cinco fuerzas",
+      "note": "Cinco fuerzas con juicios cualitativos, no puntuaciones.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "moat_map",
+      "section": "internal",
+      "subsection": "Ventajas competitivas (MOAT)",
+      "title": "Mapa comparativo de ventajas competitivas (MOAT)",
+      "format": "Matriz cualitativa comparada",
+      "note": "Mecanismos y erosión; el diferencial cuantitativo frente a rivales sigue pendiente.",
+      "status": "partial"
+    },
+    {
+      "id": "vrio",
+      "section": "internal",
+      "subsection": "Análisis VRIO",
+      "title": "Matriz VRIO de recursos y capacidades",
+      "format": "Matriz cualitativa",
+      "note": "Resultados VRIO cualitativos; leer tabla de evidencia.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "income_sankey",
+      "section": "financial",
+      "subsection": "Diagrama Sankey de la cuenta de resultados",
+      "title": "Diagrama Sankey de la cuenta de resultados",
+      "format": "Sankey financiero",
+      "note": "Vista principal del último trimestre: ingresos geográficos, coste de ventas, beneficio bruto, cuatro gastos funcionales y captación incluida en marketing. El exceso contable de gastos no representa financiación. La figura incorpora el puente firmado con todas las partidas no operativas y fiscales hasta el resultado neto, con escala independiente. [Q3], notas 2 y 18 y MD&A; importes exactos en las tablas de 5.1. Los paneles FY2025, gastos por naturaleza y puente comparativo que siguen son vistas complementarias, no sumables.",
+      "status": "partial"
+    },
+    {
+      "id": "revenue_growth",
+      "section": "financial",
+      "subsection": "Evolución histórica de ingresos y beneficios",
+      "title": "Evolución de ingresos y crecimiento interanual",
+      "format": "Barras y línea en paneles",
+      "note": "FY2021–25 y Q1 2024–Q3 2026; 2021/primeros trimestres sin comparable dentro del extracto. Crecimiento consolidado incluye M&A, no orgánico.",
+      "status": "populated_review_pending",
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "profit_margins",
+      "section": "financial",
+      "subsection": "Estructura de costes y márgenes",
+      "title": "Evolución de beneficios y márgenes bruto, EBITDA, EBIT y neto",
+      "format": "Líneas y barras",
+      "note": "EBITDA operativo=EBIT+D&A, no EBITDA ajustado. Trimestres faltantes de D&A no se imputan. Beneficio neto afectado por fiscalidad y financieros. Figuras originales preservadas en su apartado.",
+      "status": "populated_review_pending",
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "cash_conversion",
+      "section": "financial",
+      "subsection": "Generación de flujo de caja libre",
+      "title": "Flujo operativo, CapEx, FCF de caja y FCF normalizado",
+      "format": "Barras agrupadas y puente",
+      "note": "Mantenimiento histórico proxy QA11; no dato divulgado. FCFF homogéneo sigue N/D por clasificación, no sustituir por FCF normalizado. Ver conciliación 5.4 y 10.4.",
+      "status": "partial",
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "leverage",
+      "section": "financial",
+      "subsection": "Balance y endeudamiento",
+      "title": "Caja, deuda neta, deuda neta/EBITDA y vencimientos",
+      "format": "Barras y líneas en paneles",
+      "note": "Deuda a principal, no carrying. Sep26 ratio N/M por EBITDA TTM negativo; vencimientos no son amortización garantizada. No sumar revolver no dispuesto.",
+      "status": "populated_review_pending",
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "dilution",
+      "section": "financial",
+      "subsection": "Dilución y evolución del beneficio por acción",
+      "title": "Evolución de acciones diluidas, SBC y recompras",
+      "format": "Barras y línea",
+      "note": "Las diferencias de acciones medias reflejan instrumentos dilutivos y pérdidas antidilutivas, no solo emisión. Falta puente por tipo de emisión/ejercicio y recompra neta.",
+      "status": "partial",
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "guidance_actual",
+      "section": "management",
+      "subsection": "Cumplimiento histórico de objetivos y guidance",
+      "title": "Guidance de la dirección frente a resultados realizados",
+      "format": "Barras comparativas o puntos con rangos",
+      "note": "Guía inicial frente a realizado; revisar guías intermedias.",
+      "status": "partial"
+    },
+    {
+      "id": "swot",
+      "section": "strategy",
+      "subsection": "Matriz DAFO",
+      "title": "Matriz gráfica DAFO — cuatro cuadrantes",
+      "format": "Matriz 2 × 2",
+      "note": "Cuadrantes y evidencia en tabla 7.5.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "came",
+      "section": "strategy",
+      "subsection": "Matriz CAME — corregir, afrontar, mantener y explotar",
+      "title": "Matriz CAME — respuestas estratégicas",
+      "format": "Matriz 2 × 2",
+      "note": "Propuestas del analista; estado y KPI en tabla 7.6.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "scenario_fundamentals",
+      "section": "valuation",
+      "subsection": "Proyecciones financieras a cinco años",
+      "title": "Proyección de ingresos, márgenes y FCF por escenario a cinco años",
+      "format": "Líneas por escenario",
+      "note": "Tres paneles: ingresos, margen EBIT y FCFF económico de escenarios congelados QA11 (Bear continuidad). FCFF no FCF caja reportado. Las trayectorias dependen de financiación, margen, inversión y dilución; no son probabilidades.",
+      "status": "populated_review_pending",
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "scenario_targets",
+      "section": "valuation",
+      "subsection": "Precios objetivos y CAGR",
+      "title": "Precios objetivo y CAGR de los escenarios bajista, central y alcista",
+      "format": "Barras horizontales",
+      "note": "CAGR en tabla 9.8; no cotización actual.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "scenario_paths",
+      "section": "valuation",
+      "subsection": "Precios objetivos y CAGR",
+      "title": "Trayectorias ilustrativas del precio por escenario",
+      "format": "Trayectorias ilustrativas",
+      "note": "Modelo QA11; tramos equidistantes del horizonte, no ejercicios reales.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "scenario_total_return",
+      "section": "valuation",
+      "subsection": "Precios objetivos y CAGR",
+      "title": "Rentabilidad acumulada por escenario",
+      "format": "Barras divergentes",
+      "note": "Retorno de precio desde referencia 04/12/2026; no total return.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "entry_price",
+      "section": "valuation",
+      "subsection": "Margen de seguridad y precios de entrada",
+      "title": "Precio de referencia frente al precio de entrada para obtener un 15 % anual",
+      "format": "Barras o umbrales",
+      "note": "Fórmula y resultados en 9.9.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "historical_multiples",
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos",
+      "title": "Múltiplos históricos, actuales y comparables",
+      "format": "Líneas y barras comparativas",
+      "note": "Faltan múltiplos actuales y pares comparables. No conectar N/M como cero.",
+      "status": "partial"
+    },
+    {
+      "id": "sales_price_indexed",
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos",
+      "title": "Ventas LTM frente al precio (base común 0 %)",
+      "format": "Barras y línea, eje común indexado",
+      "note": "Barras: crecimiento acumulado de ventas LTM; línea: variación del precio, misma base 0 %. Cierres posresultados; última referencia sombreada. No es rentabilidad total.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "sales_multiple_overlay",
+      "section": "valuation",
+      "subsection": "Análisis histórico de múltiplos",
+      "title": "Ventas LTM y múltiplos P/S y EV/ventas",
+      "format": "Barras y dos líneas, doble eje",
+      "note": "Barras: ventas LTM en MUSD; líneas: EV/ventas y P/S en veces, eje derecho. EV financiero proxy; última referencia sombreada.",
+      "status": "populated_review_pending"
+    },
+    {
+      "id": "revenue_mix",
+      "section": "business",
+      "subsection": "Segmentos de actividad y distribución geográfica",
+      "title": "Distribución de ingresos por segmentos y geografías",
+      "status": "partial",
+      "note": "Distribución geográfica extraída de la tabla 2.4; trimestres comparables disponibles. No hay porcentajes conciliados por especialidades independientes. Q4 no representado."
+    },
+    {
+      "id": "competitive_position",
+      "section": "competition",
+      "subsection": "Cuotas de mercado y posicionamiento competitivo",
+      "title": "Cuotas de mercado y comparativa de competidores",
+      "status": "partial",
+      "note": "Ventas consolidadas de TDOC, LFMD, GDRX y DOCS; no representan cuotas de mercado ni un mismo mercado de producto. Fuente: peer_ttm_comparison.json. Falta serie de cuotas homogénea y comparación completa por vertical."
+    },
+    {
+      "id": "roic_reinvestment",
+      "section": "financial",
+      "subsection": "ROIC y tasa de reinversión",
+      "title": "ROIC y tasa de reinversión",
+      "status": "partial",
+      "note": "Capital invertido proxy, impuesto operativo 25% y reinversión de balance; no orgánico, incorpora efectos M&A. 2021 sin capital inicial comparable y N/M no se conectan como cero. Ver 5.6.",
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "per_share",
+      "section": "financial",
+      "subsection": "Dilución y evolución del beneficio por acción",
+      "title": "Evolución del BPA y FCF por acción",
+      "status": "populated_review_pending",
+      "note": "FY2021–25. BPA GAAP publicado; FCF caja / media ponderada básica A+V. Distintas bases accionarias explícitas, no FCF diluido. Fuentes 10-K.",
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "capital_allocation",
+      "section": "management",
+      "subsection": "Política de asignación de capital",
+      "title": "Asignación de capital: reinversión, adquisiciones, recompras, deuda y dividendos",
+      "status": "partial",
+      "note": "Los usos son subconjuntos de los flujos reportados, no sumarlos de nuevo al FCF. No hay serie homogénea de recompras netas de emisión ni amortización por instrumento; ver tabla 6.7.",
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "operating_kpis",
+      "section": "drivers",
+      "subsection": "Catalizadores e indicadores de seguimiento",
+      "title": "Evolución de los principales indicadores operativos del negocio",
+      "status": "partial",
+      "note": "Suscriptores no son pacientes únicos ni churn; ARPU online y total tienen bases diferentes; Q3 2026 ARPU 105 USD incluye compras no suscritas. CAC/LTV homogéneos no publicados.",
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "valuation_sensitivity",
+      "section": "valuation",
+      "subsection": "Análisis de sensibilidad",
+      "title": "Sensibilidad de la valoración a las hipótesis y al múltiplo de salida",
+      "status": "partial",
+      "note": "Se preserva panel 3×3 DCF Bear; 27 celdas IDC estáticas ±20% del flujo y múltiplo, bisección derechos y centro QA11 conservado. No se recalculan rutas de capital ni cuadrículas DCF Base/Bull.",
+      "updated_in": "author_review_2026-12-08"
+    },
+    {
+      "id": "relative_total_return",
+      "section": "valuation",
+      "subsection": "Alfa histórico y rentabilidad relativa",
+      "title": "Rentabilidad total histórica frente al benchmark",
+      "status": "populated_review_pending",
+      "note": "Reinversión de rentabilidades mensuales totales; 60 meses HIMS/SPY, 58 XLV, base 100 en noviembre 2021. No completar XLV con ceros. Fuente y reproducción en alpha_monthly_inputs.json y alpha_results.json; verificación independiente pendiente.",
+      "updated_in": "historical_extension"
+    },
+    {
+      "id": "rolling_alpha_beta",
+      "section": "valuation",
+      "subsection": "Alfa histórico y rentabilidad relativa",
+      "title": "Evolución histórica del alfa y la beta",
+      "status": "populated_review_pending",
+      "note": "OLS móvil con 36 observaciones mensuales y BIL proxy. Ventanas solapadas, alfa anualizado aritmético; no señales independientes ni prueba de estabilidad.",
+      "updated_in": "historical_extension"
+    }
+  ],
+  "sources_new": [
+    {
+      "id": "NEW-Q3",
+      "title": "HIMS — resultados Q3 2026",
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Health-Inc--Reports-Third-Quarter-2026-Financial-Results/",
+      "locator": "09/11/2026, Key Business Metrics, Statements of Operations, FCF and Adjusted EBITDA reconciliation, geographic revenue."
+    },
+    {
+      "id": "NEW-HIMS-TEAM",
+      "title": "HIMS — equipo ejecutivo",
+      "url": "https://investors.hims.com/governance/executive-management/default.aspx",
+      "locator": "Biografías individuales y fecha de incorporación; directorio consultado 08/12/2026. Incorporación no siempre equivale a nombramiento en cargo actual."
+    },
+    {
+      "id": "NEW-TDOC-CEO",
+      "title": "Teladoc — Chuck Divita",
+      "url": "https://www.teladochealth.com/about/leadership/chuck-divita",
+      "locator": "Biografía CEO, nombramiento junio 2024 y trayectoria GuideWell/FPIC."
+    },
+    {
+      "id": "NEW-TDOC-CFO",
+      "title": "Teladoc — Michael Grasher",
+      "url": "https://www.teladochealth.com/newsroom/press/teladoc-health-appoints-michael-grasher-as-chief-financial-officer",
+      "locator": "Comunicado 31/08/2026, nombramiento y experiencia financiera."
+    },
+    {
+      "id": "NEW-TDOC-CTO",
+      "title": "Teladoc — Dave Ross",
+      "url": "https://www.teladochealth.com/about/leadership/dave-ross",
+      "locator": "Biografía, trayectoria Health Catalyst, Twistle y Albany Medical Center; entrada 2025."
+    },
+    {
+      "id": "NEW-TDOC-TEAM",
+      "title": "Teladoc — liderazgo",
+      "url": "https://www.teladochealth.com/about/leadership",
+      "locator": "Directorio consultado 08/12/2026."
+    },
+    {
+      "id": "NEW-LFMD-TEAM",
+      "title": "LifeMD — dirección",
+      "url": "https://ir.lifemd.com/about-us.php",
+      "locator": "Directorio oficial consultado 08/12/2026. Se utiliza grafía Atul Kavthekar del directorio."
+    },
+    {
+      "id": "NEW-GDRX-TEAM",
+      "title": "GoodRx — dirección",
+      "url": "https://investors.goodrx.com/corporate-governance/Leadership/",
+      "locator": "Biografías, nombramientos y funciones, consultado 08/12/2026."
+    },
+    {
+      "id": "NEW-DOCS-TEAM",
+      "title": "Doximity — dirección",
+      "url": "https://www.doximity.com/about/leadership",
+      "locator": "Jeff Tangney, trayectoria Epocrates y orientación a profesionales; consultado 08/12/2026."
+    },
+    {
+      "id": "NEW-RO-CMO",
+      "title": "Ro — Melynda Barnes",
+      "url": "https://ro.co/dr-melynda-barnes/",
+      "locator": "Biografía y funciones clínicas, incorporación 2018."
+    },
+    {
+      "id": "NEW-RO-CEO",
+      "title": "Ro — Zachariah Reitano",
+      "url": "https://ro.co/perspectives/super-bowl-economics/",
+      "locator": "Artículo firmado, actualizado 29/01/2026, estrategia comercial; cargo contrastado con entrevista AP."
+    },
+    {
+      "id": "NEW-RO-CEO2",
+      "title": "AP — entrevista a cofundador y CEO de Ro",
+      "url": "https://apnews.com/article/e3ec6a6246917e08af1f28a213945e86",
+      "locator": "Entrevista publicada en 2023; confirma identidad histórica y evolución de oferta; no sustituye un directorio completo."
+    },
+    {
+      "id": "NEW-RO-RD",
+      "title": "Ro — estudios ObesityWeek",
+      "url": "https://ro.co/press/obesity-week-2026/",
+      "locator": "Comunicado 14/11/2026, investigación clínica y cita de Chief Medical Officer."
+    },
+    {
+      "id": "NEW-HIMS-MISSION",
+      "title": "HIMS — misión",
+      "url": "https://investors.hims.com/overview/default.aspx",
+      "locator": "Misión y calendario de próximos resultados, consultado 08/12/2026."
+    },
+    {
+      "id": "SL25",
+      "title": "HIMS — carta a accionistas FY2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000019/finalq42025shareholderle.htm",
+      "locator": "23/02/2026, sección de expansión de especialidades; escala anual comunicada, no importes exactos por tratamiento."
+    },
+    {
+      "id": "PRES-NOV26",
+      "title": "Supplemental Investor Presentation — November 2026",
+      "url": "https://investors.hims.com/financials/quarterly-results/",
+      "locator": "Slides 13, 18, 28, 33; original archived PDF SHA-256 5bac4cf737e580621f5b729708aef893f822c80ffe564142b330b8c350360e98; issuer presentation and attributed third-party market sample."
+    },
+    {
+      "id": "G01-SEC-144-MIRROR",
+      "title": "Form 144, accession 0001959173-26-008643",
+      "url": "https://www.stocktitan.net/sec-filings/HIMS/144-hims-hers-health-inc-sec-filing-a6ab47fb94d4.html",
+      "locator": "Securities Information, Securities To Be Sold, Securities Sold During The Past 3 Months; acceptance 16:02 EST; secondary reproduction of regulatory filing; Mirror reproduces filing fields; direct SEC index/submissions inaccessible. Proposed disposal not executed sale; reported prior sale is a distinct event. No inference of motive or current share count.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-SEC-144-INDEX",
+      "title": "Form 144 filing index",
+      "url": "https://s6y.io/c/hims/144-20261207/list",
+      "locator": "Accession number, reporting owner, date; secondary index; Not an independent audit of filing content.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-SEC-144-PRIMARY",
+      "title": "Form 144 original index",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000195917326008643/0001959173-26-008643-index.htm",
+      "locator": "Original index; live submissions https://data.sec.gov/submissions/CIK0001773751.json; primary access attempted; R2 remains open for original and complete live filings.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-IR-Q3",
+      "title": "Quarterly results",
+      "url": "https://investors.hims.com/financials/quarterly-results/",
+      "locator": "Q3 2026 Report, Key Business Metrics and statements; quarterly index; primary issuer; No inference that every SEC event after Q3 was captured. Q4 date not confirmed here.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-CAO-8K",
+      "title": "Form 8-K, Item 5.02, accession 0001773751-26-000220",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000220/hims-20261007.htm",
+      "locator": "Item 5.02, first paragraph and appointment terms; primary filing; Do not infer reason for departure, internal control deficiency, or subsequent employment beyond filing.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-FDA-HIMS",
+      "title": "Warning letter 716567, dba Hims",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hims-hers-health-inc-dba-hims-716567-09092025",
+      "locator": "Body, findings under FDCA 502(a), 502(bb), 301(a), corrective action; primary regulator; Warning letter is agency finding/notice, not judicial determination or proof of continuing violation. No closeout located in consulted FDA list; later interactions not ruled out.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-FDA-HERS",
+      "title": "Warning letter 716825, dba Hers",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hims-hers-health-inc-dba-hers-716825-09092025",
+      "locator": "Body and findings concerning compounded semaglutide; primary regulator; Same scope limits as Hims letter. Two brands, not two independent corporate defendants.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-FDA-2026",
+      "title": "Statement on non-FDA-approved GLP-1 drugs",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-intends-take-action-against-non-fda-approved-glp-1-drugs",
+      "locator": "Statement paragraphs on bulk ingredients and misleading advertising; primary regulator; Distinguish enforcement intent from final rule, specific seizure or court order.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-FTC-STATUS",
+      "title": "Matter X260029, civil action 3:26-cv-07871-VC",
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/x260029-hims-hers-health-inc-ftc-v",
+      "locator": "Case status, case summary, timeline and first amended complaint; primary regulator; Allegations, not established violations; no current court docket certificate or quantified liability.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-Q3-LEGAL",
+      "title": "Q3 2026 Form 10-Q, Commitments and Contingencies, XBRL report R20",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/R20.htm",
+      "locator": "Legal Proceedings; FTC motion to dismiss and Novo litigation; primary filing; Hearing date as of November filing, not reconfirmed after amended complaint. Do not book a legal loss or conclude final resolution.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-NOVO",
+      "title": "US access agreement with Hims & Hers",
+      "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916512",
+      "locator": "Announcement paragraphs on commercial agreement, same self-pay prices and change in promotion; primary counterparty; Announcement not full executed contract; economics and exclusivity not established; no assumed future volumes.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-LILLY",
+      "title": "Access to FDA-approved Lilly medicines",
+      "url": "https://news.hims.com/newsroom/lilly-and-hims-hers-expand-access-to-fda-approved-lilly-medicines",
+      "locator": "Opening paragraphs, eligibility, same self-pay prices; primary corporate announcement; Not full contract; margins and distribution terms not disclosed.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-DEA-FINAL",
+      "title": "Special Registrations for Telemedicine and Limited State Telemedicine Registrations, final rule 2026-24421",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-02/html/2026-24421.htm",
+      "locator": "91 FR 77660–77732; DATES, executive summary, discussion of platform registration, final amendments to 21 CFR 1301.11, 1306.41–47, 1307.42–43; primary official rule; Selected operative text and official summary inspected; not a legal opinion, proof of HIMS compliance or complete review of every provision. Later compliance dates and application criteria must be monitored.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-HIMS-DEA",
+      "title": "Company interpretation of DEA rule for testosterone care",
+      "url": "https://news.hims.com/newsroom/what-the-deas-new-telehealth-prescribing-rule-means-for-testosterone-care",
+      "locator": "Article by SVP Men's Health, opening and conclusion; primary issuer commentary; Interpretation, not regulatory finding; does not show practitioner registrations or incremental sales.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-HHS-NOTICE",
+      "title": "Enforcement Discretion Policy Regarding 503A Compounding Using Certain Peptide Bulk Drug Substances, notice 2026-22192",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-30/html/2026-22192.htm",
+      "locator": "91 FR 68526–68527; Background and Electronic Access; primary regulator notice; Do not treat as FDA approval, guarantee of legal eligibility, exclusivity or permanent regime.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-HHS-APPENDIX",
+      "title": "Enforcement Discretion Policy with Appendices A and B",
+      "url": "https://www.hhs.gov/sites/default/files/hhs-503a-peptide-enforcement-discretion-policy-appendix-b.pdf",
+      "locator": "Physical pp. 1–4, interim conditions 1–10 and Appendix A; Appendix B establishes substance-specific limitations; primary regulator PDF text; Parsed text reviewed; screenshot retrieval failed. No full validation of Appendix B technical detail or original bytes; no conclusion that HIMS meets conditions.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-PEPTIDES-LAUNCH",
+      "title": "Peptides+ launch announcement",
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Launches-Peptides-a-New-Clinically-Guided-Specialty-for-Access-to-Personalized-Proactive-Health/",
+      "locator": "Opening paragraphs, distinction between offerings at launch and future access; primary issuer; Not evidence of achieved sales, launch of latter two or regulatory approval.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-DIVIDEND",
+      "title": "FY2025 Form 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "locator": "Part II Item 5, Dividends; primary filing; Historical through filing date; not a complete corporate-action list for rest of 2026.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-SPLIT-SECONDARY",
+      "title": "HIMS filings and splits",
+      "url": "https://septinvesting.com/stocks/HIMS/filings",
+      "locator": "Stock-split FAQ; secondary; Absence in secondary index not proof of no corporate actions; Nasdaq raw closes not thereby certified total returns.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-PEER-TDOC",
+      "title": "2026 DEF 14A",
+      "url": "https://www.sec.gov/Archives/edgar/data/1477449/000147744926000020/tdoc-20260406.htm",
+      "locator": "Pay versus performance and compensation tables, Charles Divita III, FY2025 SCT total; primary filing; Past CEO compensation, not current salary; not CAP or cash received. Targeted sample only.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-PEER-LFMD",
+      "title": "2026 DEF 14A",
+      "url": "https://www.sec.gov/Archives/edgar/data/948320/000149315226020419/formdef14a.htm",
+      "locator": "Pay versus performance table 2025 and footnote 1; primary filing; SCT total, not necessarily actual cash received; targeted sample only.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-PEER-GDRX",
+      "title": "2026 DEF 14A",
+      "url": "https://www.sec.gov/Archives/edgar/data/1809519/000180951926000091/gdrx-20260429.htm",
+      "locator": "Pay versus performance, pp. 49–50; CEO reconciliation FY2025; primary filing; SCT grant-date total, not cash paid; targeted sample only.",
+      "access_date": "2026-12-09"
+    },
+    {
+      "id": "G01-PEER-DOCS",
+      "title": "FY2026 DEF 14A",
+      "url": "https://www.sec.gov/Archives/edgar/data/1516513/000151651326000032/docs-20260715.htm",
+      "locator": "Cover, fiscal-year scope and executive-compensation sections; primary filing; Fiscal year ends March; do not equate FY2026 to calendar 2026 or substitute newer executive roles into historical compensation.",
+      "access_date": "2026-12-09"
+    }
+  ],
+  "limitations": [
+    "No publication authorization for changed edition. Existing QA12 source, model and prior approval untouched.",
+    "Mapped source ranges exhaust all lines; editorial cover/headings replaced, targeted prose adaptations reuse previously published editorial presentation. No independent review of content equivalence.",
+    "Tables marked populated are author-populated, not verified or certified; partial/blocked/pending explicitly open.",
+    "Review HTML includes author SVGs and restored prior figures; institutional web/PDF migration, visual and numeric evidence verification remain pending.",
+    "Historical alpha calculated using rounded monthly secondary total returns; independent series validation remains pending. Do not infer persistence or future alpha.",
+    "Management comparisons not yet complete for all competitors/roles, dates, pay, ownership, performance and prior-company diligence.",
+    "The extracted historical data are derived from existing author workpapers, not a new independent reread of the entire corpus.",
+    "Segunda iteración: cuadros de financiación, múltiplos, puente IDC, DCF, sensibilidades y tres visualizaciones incorporados; tres SVG del expediente previo restaurados. No implica revisión independiente ni cobertura completa."
+  ],
+  "historical_extension": {
+    "date": "2026-12-08",
+    "status": "author_populated_pending_review",
+    "input_file": "historical_extension_inputs.json",
+    "alpha_files": [
+      "alpha_monthly_inputs.json",
+      "alpha_results.json",
+      "reproduce_alpha.py"
+    ],
+    "registry_rows": 468,
+    "reconciliation_rows": 18,
+    "arithmetic_review": [],
+    "remaining": [
+      "Market sizing and comparable shares unavailable",
+      "ROIC proxy and M&A classification",
+      "Remaining partial tables/charts, especially management and complete numeric dependencies",
+      "Independent G01–G05 reviews"
+    ]
+  },
+  "management_extension": {
+    "source_count": 7,
+    "peer_compensation_rows": 14,
+    "arithmetic_checks": true,
+    "limitations": "No independent review; disclosure and fiscal calendar differences."
+  },
+  "quantitative_extension": {
+    "model_operand_count": 289,
+    "terminal_sensitivity_cells": 27,
+    "central_reconciliation": [
+      {
+        "scenario": "Bear",
+        "computed": 1.5372493086891046,
+        "expected": 1.5372492262158297,
+        "difference": 8.247327487609368e-8
+      },
+      {
+        "scenario": "Base",
+        "computed": 13.765476014108799,
+        "expected": 13.765475921153598,
+        "difference": 9.295520086993747e-8
+      },
+      {
+        "scenario": "Bull",
+        "computed": 46.43403953035424,
+        "expected": 46.43403937520034,
+        "difference": 1.5515389861775475e-7
+      }
+    ],
+    "scope": "static terminal sensitivity, not a financing-path test"
+  },
+  "editorial": {
+    "version": "2026-12-08.1",
+    "scope": "Formatting only; no change to economic figures or gates",
+    "tables": {
+      "blocks": 130,
+      "repaired": 50,
+      "data_rows": 1193
+    },
+    "figures": {
+      "families": 35,
+      "required": 32,
+      "prior_preserved": 3,
+      "panels": 59,
+      "manifest": "FIGURES.json"
+    },
+    "checks": "Markdown structure and exact asset extraction checked by author; actual browser/PDF preview and independent visual review required",
+    "web_pdf_state": "candidate only; not institutional publication",
+    "svg_xml_repaired": {
+      "files": 15,
+      "duplicate_attributes": 107,
+      "policy": "Remove duplicate XML attributes keeping last explicit style; no graphical data or labels changed."
+    },
+    "mobile": "viewport=device-width; overflow allowed only within tables and figures",
+    "followup": {
+      "date": "2026-12-08",
+      "base_commit": "6d2453b158e5fca44a4be0b5bf9dc24bb31031c5",
+      "base_artifact_id": 16221197171,
+      "scope": "Editorial candidate only; no economic inputs, model, figures, or gates changed.",
+      "legacy_labels_removed": [
+        "2. Competencia y posición en la cadena de valor",
+        "3. Calidad financiera y recuperación necesaria",
+        "5. Liquidez: financiación condicionada y reserva operativa",
+        "4. Dirección, incentivos y asignación de capital",
+        "2. Crecimiento: distinguir ventas, compras y beneficio bruto",
+        "9. Qué resultados cambiarían la decisión",
+        "7. Valoración: un múltiplo explícito, con incertidumbre visible",
+        "6. Escenarios: la operación y el capital deben ser coherentes",
+        "8. Riesgos y condiciones de revisión"
+      ],
+      "changes": [
+        "Remove obsolete section numbers from nine preserved narrative labels in Markdown and HTML; retain wording and line mapping.",
+        "Keep table introduction with its first printable table rows where space permits.",
+        "Protect standalone decimal literals in table cells and linkify existing source URLs, preserving visible text."
+      ],
+      "validation": "Targeted Chromium pagination fixture tested in ten configurations (two failures before, none after). Full new candidate Chromium preview and repeat visual check pending."
+    },
+    "sankey_revision": {
+      "date": "2026-12-08",
+      "base_commit": "b8c179f7fb64d63843a40853ef1c31a8093ffdf6",
+      "scope": "Visual redesign; source accounting figures, existing tables, all model assumptions and gates unchanged",
+      "input": "sankey_inputs.json",
+      "generator": "render_sankeys.mjs",
+      "formal_review": "Pending rerender, independent review and institutional integration. G01 receipt refers to earlier exact MD/HTML."
+    },
+    "sankey_disclosure_extension": {
+      "date": "2026-12-08",
+      "base_commit": "253b87b95aa92ea26f79528e9b6865bd362667d8",
+      "scope": "Additional source-derived observed figures, no changes to historical valuation QA11 or its assumptions. Existing tables preserved, new supplemental tables/panels in 2.1 and 5.1.",
+      "raw_inputs": "sankey_detail_inputs.json",
+      "generator": "render_sankey_details.mjs",
+      "source_locators": [
+        {
+          "income": "Part II Item 8, Consolidated Statements of Operations, HTML table 15",
+          "mix": "Part II Item 7, Revenue and Key Business Metrics, table 6",
+          "nature": "Note 18 Segments, table 47",
+          "drivers": "MD&A, Cost of revenue and gross profit; tables numbered zero-based in archived HTML"
+        },
+        {
+          "income": "Part I Item 1, Condensed Consolidated Statements of Operations, HTML table 6",
+          "mix": "Note 2, Revenue, table 10; MD&A table 39",
+          "nature": "Note 18 Segments, table 38",
+          "drivers": "MD&A, Cost of revenue and gross profit; tables numbered zero-based in archived HTML"
+        }
+      ],
+      "tables": [
+        {
+          "id": "table-sankey-revenue-detail",
+          "rows": 6,
+          "title": "Origen cuantitativo de ingresos: canal y geografía"
+        },
+        {
+          "id": "table-sankey-commercial",
+          "rows": 9,
+          "title": "Información comercial publicada por especialidad y marca"
+        },
+        {
+          "id": "table-sankey-income-comparative",
+          "rows": 16,
+          "title": "Conciliación comparativa de resultados GAAP"
+        },
+        {
+          "id": "table-sankey-nature",
+          "rows": 6,
+          "title": "Descomposición alternativa de los gastos operativos"
+        },
+        {
+          "id": "table-sankey-payroll-crosswalk",
+          "rows": 4,
+          "title": "Remuneraciones y SBC incluidas en cada función"
+        },
+        {
+          "id": "table-sankey-cogs-drivers",
+          "rows": 3,
+          "title": "Componentes del coste de ventas: información publicada"
+        }
+      ],
+      "panels": [
+        "figures/business_revenue_detail.svg",
+        "figures/income_sankey_fy2025.svg",
+        "figures/income_sankey_nature.svg",
+        "figures/income_sankey_nonop.svg"
+      ],
+      "notes": "Separate alternative partitions and period scales; signed residual reconciliation. Review pending; all gates remain pending."
+    },
+    "sankey_primary": {
+      "base_commit": "9eb1be681c3a6cff32b26fa30b1b82a039e41aef",
+      "date": "2026-12-09",
+      "principal": "figures/income_sankey.svg",
+      "period": "Q3 2026",
+      "support": "FY2025, nature, comparative signed bridge, commercial disclosure",
+      "source": "sankey_inputs.json and sankey_detail_inputs.json; exact shared fields reconciled",
+      "generator": "render_primary_sankey.mjs",
+      "scope": "Layout only plus already archived detail annotations; no changes to tables, assumptions, valuation or gates; candidate publication pending."
+    },
+    "sales_market_extension": {
+      "date": "2026-12-11",
+      "base_commit": "64a60faeb9a71814b4760010d59d36d60db78afc",
+      "scope": "Correct catalogue counts, align standalone SVG accessibility IDs with inline SVG byte for byte, add comparative EV and valuation control. Preserve historical G01 receipt; new explicit local-link delta.",
+      "local_links": {
+        "added_md_refs": [
+          "figures/sales_price_indexed.svg",
+          "figures/sales_multiple_overlay.svg",
+          "G04_SALES_MARKET_HISTORY_2026-12-11.json",
+          "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json",
+          "G04_SALES_MULTIPLE_COMPARABILITY_2026-12-11.json"
+        ],
+        "added_html_refs": [
+          "G04_SALES_MARKET_HISTORY_2026-12-11.json",
+          "G04_INTEGRATED_DCF_REINVESTMENT_STRESS_2026-12-11.json",
+          "G04_SALES_MULTIPLE_COMPARABILITY_2026-12-11.json"
+        ],
+        "md_unique": 76,
+        "html_unique": 17
+      },
+      "svg_postprocess": "From original sales-history renderer output, trim final whitespace and namespace title/desc IDs with graph ID, retaining aria-labelledby. Exact bytes in HTML and files."
+    }
+  },
+  "documentary_followup": {
+    "date": "2026-12-09",
+    "base_commit": "3a0ee32fb425f3e8b84d2be365f58779bb8d1e6d",
+    "alpha": "G01_ALPHA_CROSSCHECK_2026-12-09.json",
+    "register": "G01_DOCUMENT_REGISTER.json",
+    "review": "G01_FOLLOWUP_2026-12-09.md",
+    "g02_work": "G02_DISCLOSURE_DRIVERS_2026-12-09.json",
+    "scope": "technical evidence and chapter links only; not independent gate approval",
+    "limits": "SEC original, corporate action completeness, further source reviews, numerical occurrences and independent reviewer pending"
+  },
+  "documentary_followup_primary": {
+    "date": "2026-12-09",
+    "base_commit": "dc6c855d86de4905553083b9419eeadaa9720816",
+    "register": "G01_PRIMARY_SOURCE_REVIEW_2026-12-09.json",
+    "act": "G01_PRIMARY_REVIEW_2026-12-09.md",
+    "source_count": 23,
+    "corrected_source_classes": {
+      "TWEET-MATH": "Cálculo derivado del analista",
+      "NUMERIC-REGISTER": "Registro derivado de evidencia y cálculo",
+      "T06": "Fuente primaria/regulador",
+      "MGT-CRUISE": "Fuente primaria/regulador",
+      "MGT-OIG": "Fuente primaria/regulador"
+    },
+    "gate": "pending",
+    "scope": "Supplementary documentary checks and links; no valuation change; no independent approval"
+  },
+  "documentary_followup_leadership": {
+    "date": "2026-12-09",
+    "base_candidate": "179bcb9297906de9c72fe31f95d21dad3fb9b1d4",
+    "record": "G01_COMPETITOR_LEADERSHIP_2026-12-09.json",
+    "changed_rows": 17,
+    "prior_evidence_links": [
+      "G01_SEC_PROXY_RECONCILIATION_2026-12-09.json",
+      "G01_OWNERSHIP_INCENTIVES_2026-12-09.json"
+    ],
+    "scope": "Targeted candidate MD/HTML integration, no new tables, rows, figures, valuation assumptions or gate verdicts.",
+    "remaining": "Rendered preview and independent review, G03 numeric occurrence mapping, remaining R1/R2 and legal/regulatory evidence. AUTHOR_VALIDATION is historical."
+  },
+  "documentary_followup_contracts": {
+    "date": "2026-12-09",
+    "base_candidate": "0e61eb6236146b4acf59fe5c291d98a274cce255",
+    "record": "G01_CONTRACT_LEGAL_RECONCILIATION_2026-12-09.json",
+    "scope": "Targeted candidate paragraphs in balance/liquidity, capital allocation, risks and documentary sources. No scenario, model, table or figure changes.",
+    "remaining": "Final clause-level review of later EUC/RCF amendments, G03 accounting/fee/cash reconciliation, current FTC docket, R1/R2 and independent ratification. Prior PDF preview historical."
+  },
+  "documentary_followup_amendments": {
+    "date": "2026-12-09",
+    "base_candidate": "f688cb99553d0e94b1ce647a74a0e161107c6896",
+    "record": "G01_AMENDMENTS_RECONCILIATION_2026-12-09.json",
+    "scope": "Targeted integration of archived amendment reconciliation; no valuation assumptions, numeric table, figure or gate changes.",
+    "remaining": "Material model checks in G03 (cash-only options/eligible amount, service consideration, contractual vs GAAP and day timing; fees/exit), R1/R2 and legal docket residual, independent ratification and rendered preview."
+  },
+  "documentary_followup_market_handoff": {
+    "date": "2026-12-09",
+    "base_candidate": "9669cd9f251a9b7cbe10736ba97ce56c2392318a",
+    "record": "G01_MARKET_FRESHNESS_CLOSURE_2026-12-09.json",
+    "reviewer_handoff": "G01_REVIEWER_HANDOFF_2026-12-09.md",
+    "scope": "12 issuer horizon windows / 22 comparisons; fresh index attempts; local link inventory and candidate integration. No valuation, table, figure or gate changes.",
+    "remaining": "Independent reviewer must determine materiality and bounded reservations; full primary daily series/SEC direct access remain gaps; G03 semantic coverage, G05 render."
+  },
+  "framework_extension_2026_12_11": {
+    "requested_framework": "2026-12-11.1",
+    "methodology_pr": 261,
+    "base_framework": "2026-12-08.3",
+    "scope": "§9.4 only; 70 tables, 32 charts; methodology PR #261 merged and verified on main; no gate reset or decision change",
+    "workpaper": "G04_SALES_MARKET_HISTORY_2026-12-11.json",
+    "base_report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+    "base_html_blob": "0960c27a0173d2fc98455cce82eccaa19ef5f223",
+    "check_results": {
+      "row_count": true,
+      "source_present": true,
+      "date_order": true,
+      "annual_reconcile": true,
+      "ttm_2026q3": true,
+      "reference_preserved": true,
+      "base_zero": true,
+      "ps_identity": true,
+      "ev_identity": true,
+      "scenario_decomposition": true,
+      "historical_price_decomposition": true
+    },
+    "publication_status": "candidate only; independent full series and gate ratification pending; new editorial CI required",
+    "methodology_merge_commit": "3ba16ee50d924e8bca9fb4f309c0dcf8541def8a",
+    "comparability_workpaper": "G04_SALES_MULTIPLE_COMPARABILITY_2026-12-11.json",
+    "comparability_workpaper_blob": "9f537979ea9cbb38a5b07944d77b8b564a226fd2",
+    "source_crosscheck": [
+      {
+        "period": "2021Q4",
+        "match": true
+      },
+      {
+        "period": "2025Q2",
+        "match": true
+      },
+      {
+        "period": "2026Q1",
+        "match": true
+      },
+      {
+        "period": "2026Q2",
+        "match": true
+      },
+      {
+        "period": "2026Q3",
+        "match": true
+      }
+    ],
+    "checks_comparability": {
+      "all20_market_same_vendor": true,
+      "primary_sample": true,
+      "daily_sample": true,
+      "reference": true,
+      "definition_bridge": true,
+      "cash_margin_identity": true,
+      "dcf_financial_bridge": true,
+      "mat_price_identity": true,
+      "reverse_targets": true,
+      "dcf_reproduction": true,
+      "no_changed_targets": true
+    }
+  }
+}

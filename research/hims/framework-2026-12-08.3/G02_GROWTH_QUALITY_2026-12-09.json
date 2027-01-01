@@ -1,0 +1,167 @@
+{
+  "schema": "midas_g02_growth_quality_workpaper_v1",
+  "date": "2026-12-09",
+  "ticker": "HIMS",
+  "candidate_commit": "9f68c617c8da575d91923b594dc6aa752c40f482",
+  "scope": "Author-side G02 work in parallel, permitted by protocol; no gate ratification or investment recommendation. Exact GAAP Q3 2025/2026 bridge, no change to frozen QA11.",
+  "source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+    "form": "10-Q",
+    "period_end": "2026-09-30",
+    "accession": "0001773751-26-000246",
+    "archive_file": "HIMS_FY2026_Q3_10-Q_0001773751-26-000246.html",
+    "read_ascii_characters": 2243736,
+    "previous_hash": "8578fd543febfdb7fbed7c528ce3bafb86acfa83176bc134d27ddf5482cd48c2",
+    "locators": "Zero-based HTML tables 5,6,9,38,39,40,41,42; Note 3 Eucalyptus; MD&A cost of revenue and gross profit."
+  },
+  "inputs": {
+    "prior_q3_2025": {
+      "revenue": 598976,
+      "cogs": 156918,
+      "gross": 442058,
+      "marketing": 232150,
+      "ops": 76848,
+      "tech": 40577,
+      "ga": 80676,
+      "opex": 430251,
+      "ebit": 11807,
+      "adjusted_ebitda": 78365,
+      "acquisition_costs": 202574,
+      "sbc": 40172,
+      "cfo": 148721,
+      "property_capex": 65265,
+      "software_capex": 4092
+    },
+    "current_q3_2026": {
+      "revenue": 890373,
+      "cogs": 381174,
+      "gross": 509199,
+      "marketing": 247280,
+      "ops": 107196,
+      "tech": 69387,
+      "ga": 151482,
+      "opex": 575345,
+      "ebit": -66146,
+      "adjusted_ebitda": 82388,
+      "acquisition_costs": 214137,
+      "sbc": 64477,
+      "cfo": 65393,
+      "property_capex": 33280,
+      "software_capex": 6139
+    },
+    "unit": "USD thousands",
+    "eucalyptus_q3_revenue_share_reported_approx": 0.15,
+    "eucalyptus_share_locator": "Note 3 Eucalyptus: approximately 15% of Q3 2026 consolidated revenue, approximately 10% of nine months; post-acquisition earnings not considered material by issuer."
+  },
+  "bridge": {
+    "delta": {
+      "revenue": 291397,
+      "cogs": 224256,
+      "gross": 67141,
+      "marketing": 15130,
+      "ops": 30348,
+      "tech": 28810,
+      "ga": 70806,
+      "opex": 145094,
+      "ebit": -77953,
+      "adjusted_ebitda": 4023,
+      "acquisition_costs": 11563,
+      "sbc": 24305,
+      "cfo": -83328,
+      "property_capex": -31985,
+      "software_capex": 2047
+    },
+    "ratios": {
+      "gross": {
+        "prior_pct": 73.80228924030345,
+        "current_pct": 57.18940264361116,
+        "change_pp": -16.612886596692288
+      },
+      "marketing": {
+        "prior_pct": 38.757813334757984,
+        "current_pct": 27.772630122431835,
+        "change_pp": -10.985183212326149
+      },
+      "ops": {
+        "prior_pct": 12.829896356448339,
+        "current_pct": 12.039448635571834,
+        "change_pp": -0.7904477208765054
+      },
+      "tech": {
+        "prior_pct": 6.774394967411048,
+        "current_pct": 7.793026068849796,
+        "change_pp": 1.0186311014387481
+      },
+      "ga": {
+        "prior_pct": 13.468987071268298,
+        "current_pct": 17.013319137035825,
+        "change_pp": 3.5443320657675277
+      },
+      "opex": {
+        "prior_pct": 71.83109172988567,
+        "current_pct": 64.61842396388928,
+        "change_pp": -7.212667765996383
+      },
+      "ebit": {
+        "prior_pct": 1.9711975104177797,
+        "current_pct": -7.429021320278131,
+        "change_pp": -9.40021883069591
+      },
+      "adjusted_ebitda": {
+        "prior_pct": 13.083161929693343,
+        "current_pct": 9.25320062490664,
+        "change_pp": -3.8299613047867025
+      },
+      "acquisition_costs": {
+        "prior_pct": 33.820052890266055,
+        "current_pct": 24.05025758867351,
+        "change_pp": -9.769795301592547
+      },
+      "sbc": {
+        "prior_pct": 6.706779570466931,
+        "current_pct": 7.241571790698954,
+        "change_pp": 0.5347922202320234
+      }
+    },
+    "gross_profit_scale_at_prior_margin": 215057.65677756706,
+    "gross_margin_and_mix_residual": -147916.65677756703,
+    "scale_formula": "(890373-598976)*(442058/598976)",
+    "margin_formula": "890373*(509199/890373-442058/598976)",
+    "reconciliation": "Scale + margin residual = gross profit change; gross change minus operating expense change = EBIT change.",
+    "incremental_gross_margin_pct": 23.041074547781893,
+    "incremental_ebit_margin_pct": -26.751476507994248,
+    "ga_share_of_opex_growth_pct": 48.80008821867203,
+    "ebit_counterfactual_prior_gross_margin_current_opex": 81770.656777567,
+    "qualification": "Mechanical two-factor decomposition using prior-year-quarter margin as baseline, not causal allocation to Eucalyptus, GLP-1, price, volume or management; counterfactual is not forecast or normalized EBIT."
+  },
+  "acquisition_diagnostic": {
+    "approximate_eucalyptus_q3_revenue": 133555.94999999998,
+    "approximate_share_of_consolidated_increase_pct": 45.832987299114265,
+    "approximate_q3_growth_ex_eucalyptus_pct": 26.351815431670044,
+    "formulas": [
+      "0.15*890373",
+      "100*0.15*890373/(890373-598976)",
+      "100*(0.85*890373/598976-1)"
+    ],
+    "qualification": "Illustration based on rounded 15% disclosure, not organic growth; other acquisitions, FX, perimeter and mix remain. Not standalone profit."
+  },
+  "reported_cost_drivers": {
+    "q3_yoy_product_and_packaging_pct": 176,
+    "q3_yoy_shipping_pct": 64,
+    "q3_yoy_consultation_pct": 32,
+    "source_locator": "10-Q MD&A, Cost of revenue and gross profit",
+    "qualification": "Issuer reported cost-category growth rates, not absolute bases. Weight-loss mix and increased activity/acquisitions cited. No dollar causality inferred."
+  },
+  "g02_judgment": "Growth has lowered marketing intensity but deteriorated gross margin enough to offset operating leverage. G&A represents nearly half the OPEX increase, tech expense intensity rises. Adjusted EBITDA increased in absolute amount but its margin fell and GAAP EBIT turned negative. Durable moat and recovery to model margins depend on demonstrated unit contribution, product mix, post-acquisition returns and financing. Next checks: disaggregate acquisition/organic growth when disclosed; track cohorts and fully loaded acquisition economics rather than CAC/revenue alone; reconcile G&A, technology, SBC, integration, D&A and cash; connect findings to G03.",
+  "checks": {
+    "prior_gross_reconciles": true,
+    "current_gross_reconciles": true,
+    "prior_opex_reconciles": true,
+    "current_opex_reconciles": true,
+    "ebit_bridge_reconciles": true,
+    "gross_bridge_reconciles": true
+  },
+  "gate": "pending",
+  "valuation": "unchanged",
+  "report": "unchanged"
+}

@@ -1,0 +1,1991 @@
+{
+  "schema": "midas_g03_earnings_cash_normalization_v1",
+  "company": "Hims & Hers Health, Inc.",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-09",
+  "status": "author_work_in_progress",
+  "base_commit": "9283ab7e68a4d6c776eccee81509298c3b11a199",
+  "report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "scope": "G03-01 author-side exact reported EBITDA and CFO reconciliation, conditional normalized EBIT and cash/IDC/FCFF bridge, historical denominator sensitivity. No independent gate decision, valuation change or publication.",
+  "sources": [
+    {
+      "id": "FY25",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "locator": "MD&A non-GAAP reconciliation printed pp.70–71; cash flow MD&A pp.80–81; audited consolidated statement of cash flows; Note15 SBC capitalized; FY2025 PPE/software note",
+      "review": "Official SEC HTML reopened, material tables and narrative read. No new archive hash."
+    },
+    {
+      "id": "Q3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "locator": "Statements of operations and cash flows pp.2–5; Note8 p.19 intangible amortization; Note3 pp.13–16 compensation/transaction expenses; Note12 fair value; Note15 p.36 capitalized SBC; MD&A pp.44–45 adjusted EBITDA; pp.51–52 G&A",
+      "review": "Official SEC HTML reopened and exact relevant rows inspected."
+    },
+    {
+      "id": "QA11",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/9283ab7e68a4d6c776eccee81509298c3b11a199/research/hims/framework-2026-12-08.3/HIMS.md",
+      "locator": "§§5.4,9.2,9.4,10.2,10.4; exact frozen candidate",
+      "review": "Reopened via GitHub."
+    },
+    {
+      "id": "cash",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/9283ab7e68a4d6c776eccee81509298c3b11a199/research/hims/framework-2026-12-08.3/G02_CASH_QUALITY_AND_REBATES_2026-12-09.json",
+      "blob_sha": "06a0735a30b7ec4d6b6f474836fcc1e186c1a5ac",
+      "review": "Exact workpaper/model inputs retrieved; historical PPE amortization rounded; prior consensus provisional."
+    },
+    {
+      "id": "cons",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/9283ab7e68a4d6c776eccee81509298c3b11a199/research/hims/framework-2026-12-08.3/G02_INTERNATIONAL_CONSENSUS_2026-12-09.json",
+      "blob_sha": "2aa9dd63b57673dc7e99937595030c44401a2a5d",
+      "review": "Exact workpaper/model inputs retrieved; historical PPE amortization rounded; prior consensus provisional."
+    },
+    {
+      "id": "history",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/9283ab7e68a4d6c776eccee81509298c3b11a199/research/hims/2026-12-08/model/qa10/basis/history_inputs.json",
+      "blob_sha": "565be91c1ff2c2a7b054aa47ef67e82a0f29ebb9",
+      "review": "Exact workpaper/model inputs retrieved; historical PPE amortization rounded; prior consensus provisional."
+    }
+  ],
+  "units": "USD thousands unless explicitly MUSD or percent; intangible amortization and SBC capitalized inputs rounded per disclosures; not archived new raw bytes.",
+  "inputs": {
+    "issuer_adjusted_ebitda": {
+      "FY2023": {
+        "rev": 872000,
+        "ebit": -29453,
+        "net": -23546,
+        "da": 9515,
+        "sbc": 66080,
+        "acquisition": 3016,
+        "other_nonrec": 0,
+        "fx": 0,
+        "restructure": 0,
+        "payroll": 0,
+        "interest": -9029,
+        "legal": 0,
+        "impairment": 429,
+        "fv_liabilities": 1075,
+        "tax": 1975,
+        "fv_equity": 0,
+        "reported": 49515,
+        "intang_amort": 3500
+      },
+      "FY2024": {
+        "rev": 1476514,
+        "ebit": 61903,
+        "net": 126038,
+        "da": 17088,
+        "sbc": 92322,
+        "acquisition": 3979,
+        "other_nonrec": 0,
+        "fx": 0,
+        "restructure": 0,
+        "payroll": 0,
+        "interest": -10349,
+        "legal": 2008,
+        "impairment": 114,
+        "fv_liabilities": 0,
+        "tax": -54327,
+        "fv_equity": 0,
+        "reported": 176873,
+        "intang_amort": 3800
+      },
+      "FY2025": {
+        "rev": 2347637,
+        "ebit": 105613,
+        "net": 128365,
+        "da": 54502,
+        "sbc": 135244,
+        "acquisition": 15544,
+        "other_nonrec": 0,
+        "fx": 0,
+        "restructure": 0,
+        "payroll": 6947,
+        "interest": -23526,
+        "legal": 0,
+        "impairment": 531,
+        "fv_liabilities": 9255,
+        "tax": -4441,
+        "fv_equity": -4437,
+        "reported": 317984,
+        "intang_amort": 23700
+      },
+      "M9_2025": {
+        "rev": 1729819,
+        "ebit": 96427,
+        "net": 107764,
+        "da": 36410,
+        "sbc": 100756,
+        "acquisition": 12093,
+        "other_nonrec": 0,
+        "fx": 0,
+        "restructure": 0,
+        "payroll": 5392,
+        "interest": -16721,
+        "legal": 0,
+        "impairment": 531,
+        "fv_liabilities": 7626,
+        "tax": -2193,
+        "fv_equity": 0,
+        "reported": 251658,
+        "intang_amort": 14100
+      },
+      "M9_2026": {
+        "rev": 2251691,
+        "ebit": -241661,
+        "net": -211445,
+        "da": 89640,
+        "sbc": 143455,
+        "acquisition": 77618,
+        "other_nonrec": 5599,
+        "fx": 4064,
+        "restructure": 41939,
+        "payroll": 6166,
+        "interest": -6585,
+        "legal": 62500,
+        "impairment": 1148,
+        "fv_liabilities": 18048,
+        "tax": -28989,
+        "fv_equity": -16167,
+        "reported": 186991,
+        "intang_amort": 58500
+      },
+      "Q3_2025": {
+        "rev": 598976,
+        "ebit": 11807,
+        "net": 15774,
+        "da": 17669,
+        "sbc": 40172,
+        "acquisition": 5838,
+        "other_nonrec": 0,
+        "fx": 0,
+        "restructure": 0,
+        "payroll": 2314,
+        "interest": -8008,
+        "legal": 0,
+        "impairment": 531,
+        "fv_liabilities": 7626,
+        "tax": -3551,
+        "fv_equity": 0,
+        "reported": 78365,
+        "intang_amort": 9200
+      },
+      "Q3_2026": {
+        "rev": 890373,
+        "ebit": -66146,
+        "net": -33040,
+        "da": 38210,
+        "sbc": 64477,
+        "acquisition": 35417,
+        "other_nonrec": 5599,
+        "fx": 4064,
+        "restructure": 3825,
+        "payroll": 1277,
+        "interest": 702,
+        "legal": 0,
+        "impairment": 0,
+        "fv_liabilities": -3821,
+        "tax": -13210,
+        "fv_equity": -21112,
+        "reported": 82388,
+        "intang_amort": 27300
+      }
+    },
+    "cashflow": {
+      "FY2024": {
+        "net": 126038,
+        "da": 17088,
+        "sbc": 92322,
+        "sbc_cap": 2300,
+        "other_noncash": {
+          "fv_equity": 0,
+          "fv_liabilities": 0,
+          "accretion": -4355,
+          "deferred_tax": -61649,
+          "impairment": 114,
+          "debt_amort": 0,
+          "lease_noncash": 2546,
+          "acq_noncash": 0,
+          "other": 357
+        },
+        "changes": {
+          "inventory": -41612,
+          "prepaid_other": -9494,
+          "other_lt_assets": -56,
+          "payables": 43710,
+          "accrued": 23791,
+          "deferred_revenue": 67552,
+          "lease_liabilities": -2443,
+          "earnout": -2825
+        },
+        "cfo": 251084,
+        "capex": 52750,
+        "tax_withheld": 52501,
+        "option_proceeds": 26651,
+        "espp": 3901,
+        "repurchases": 83039
+      },
+      "FY2025": {
+        "net": 128365,
+        "da": 54502,
+        "sbc": 135244,
+        "sbc_cap": 3600,
+        "other_noncash": {
+          "fv_equity": -4437,
+          "fv_liabilities": 9255,
+          "accretion": -2032,
+          "deferred_tax": -12961,
+          "impairment": 531,
+          "debt_amort": 4529,
+          "lease_noncash": 12413,
+          "acq_noncash": 5893,
+          "other": -2135
+        },
+        "changes": {
+          "inventory": -13722,
+          "prepaid_other": -51856,
+          "other_lt_assets": -518,
+          "payables": 30297,
+          "accrued": -43053,
+          "deferred_revenue": 51604,
+          "lease_liabilities": -1913,
+          "earnout": 0
+        },
+        "cfo": 300006,
+        "capex": 242591,
+        "tax_withheld": 116669,
+        "option_proceeds": 11033,
+        "espp": 6440,
+        "repurchases": 89960
+      },
+      "M9_2025": {
+        "net": 107764,
+        "da": 36410,
+        "sbc": 100756,
+        "sbc_cap": 2600,
+        "other_noncash": {
+          "fv_equity": 0,
+          "fv_liabilities": 7626,
+          "accretion": -1313,
+          "deferred_tax": -9484,
+          "impairment": 531,
+          "debt_amortization": 2790,
+          "noncash_lease": 7905,
+          "noncash_acquisition": 4961,
+          "noncash_restructuring": 0,
+          "noncash_other": -2129
+        },
+        "changes": {
+          "receivables": -16119,
+          "inventory": -40103,
+          "prepaid_other": -38263,
+          "other_long_term_assets": -5,
+          "payables": 76098,
+          "accrued_liabilities": -41146,
+          "deferred_revenue": 43079,
+          "earnout": 0,
+          "deferred_acquisition": 0,
+          "lease_liabilities": -664,
+          "other_long_term_liabilities": 0
+        },
+        "cfo": 238694,
+        "capex": 178710,
+        "tax_withheld": 94955,
+        "option_proceeds": 9796,
+        "espp": 2970,
+        "repurchases": 9479
+      },
+      "M9_2026": {
+        "net": -211445,
+        "da": 89640,
+        "sbc": 143455,
+        "sbc_cap": 6800,
+        "other_noncash": {
+          "fv_equity": -16167,
+          "fv_liabilities": 18048,
+          "accretion": -190,
+          "deferred_tax": -36124,
+          "impairment": 1148,
+          "debt_amortization": 5989,
+          "noncash_lease": 15857,
+          "noncash_acquisition": 38345,
+          "noncash_restructuring": 28462,
+          "noncash_other": 10106
+        },
+        "changes": {
+          "receivables": -323919,
+          "inventory": -35218,
+          "prepaid_other": 12040,
+          "other_long_term_assets": -25305,
+          "payables": 351189,
+          "accrued_liabilities": 76737,
+          "deferred_revenue": 5195,
+          "earnout": -12058,
+          "deferred_acquisition": -9089,
+          "lease_liabilities": -9405,
+          "other_long_term_liabilities": 1519
+        },
+        "cfo": 118810,
+        "capex": 107997,
+        "tax_withheld": 81232,
+        "option_proceeds": 13282,
+        "espp": 3846,
+        "repurchases": 0
+      }
+    },
+    "normalization": {
+      "operating_tax_rate": 0.25,
+      "loss_tax_benefit": 0,
+      "remuneration_cost_factor": 1,
+      "maintenance": "Frozen QA11 historical proxy, not disclosed maintenance."
+    },
+    "cash_interest_tax": {
+      "M9_2025": {
+        "cash_interest_paid": 0,
+        "cash_tax_paid_net": 23430
+      },
+      "M9_2026": {
+        "cash_interest_paid": 2121,
+        "cash_tax_paid_net": -2168
+      },
+      "FY2025": {
+        "cash_tax_paid_net": 23162
+      },
+      "limit": "Do not add cash interest to CFO without removing nonoperating interest income and reconciling actual cash taxes/other income. Cash interest income timing not isolated."
+    }
+  },
+  "calculations": [
+    {
+      "id": "FY2023.adj_ebitda_rebuilt",
+      "formula": "net+sum(all issuer adjustments)",
+      "operands": {
+        "net": -23546,
+        "sbc": 66080,
+        "da": 9515,
+        "acquisition": 3016,
+        "other_nonrec": 0,
+        "fx": 0,
+        "restructure": 0,
+        "payroll": 0,
+        "interest": -9029,
+        "legal": 0,
+        "impairment": 429,
+        "fv_liabilities": 1075,
+        "tax": 1975,
+        "fv_equity": 0
+      },
+      "result": 49515,
+      "unit": "USD thousands",
+      "period": "FY2023",
+      "limit": "Reproduction of issuer non-GAAP definition for the period, not analyst-normalized profit."
+    },
+    {
+      "id": "FY2023.operating_ebitda",
+      "formula": "ebit+da",
+      "operands": {
+        "ebit": -29453,
+        "da": 9515
+      },
+      "result": -19938,
+      "unit": "USD thousands",
+      "period": "FY2023",
+      "limit": "Retains SBC and all operating charges; excludes nonoperating income."
+    },
+    {
+      "id": "FY2023.ebit_ex_legal_restructure",
+      "formula": "ebit+legal+restructure",
+      "operands": {
+        "ebit": -29453,
+        "legal": 0,
+        "restructure": 0
+      },
+      "result": -29453,
+      "unit": "USD thousands",
+      "period": "FY2023",
+      "limit": "Illustrative removal of identified finite charges; legal/restructuring can recur, cash still payable. Not a forecast."
+    },
+    {
+      "id": "FY2023.ebita_ex_legal_restructure",
+      "formula": "ebit_ex_legal_restructure+intang_amort",
+      "operands": {
+        "ebit_ex_legal_restructure": -29453,
+        "intang_amort": 3500
+      },
+      "result": -25953,
+      "unit": "USD thousands",
+      "period": "FY2023",
+      "limit": "Intangible amortization is rounded; add back for EBITA only; no addition again when using total D&A."
+    },
+    {
+      "id": "FY2023.ebit_ex_legal_restructure_margin",
+      "formula": "100*adjusted_ebit/rev",
+      "operands": {
+        "adjusted_ebit": -29453,
+        "rev": 872000
+      },
+      "result": -3.377637614678899,
+      "unit": "percent",
+      "period": "FY2023",
+      "limit": "Conditional normalization, not achieved GAAP margin."
+    },
+    {
+      "id": "FY2023.adj_vs_operating_ebitda",
+      "formula": "issuer_adj-operating_ebitda",
+      "operands": {
+        "issuer_adj": 49515,
+        "operating_ebitda": -19938
+      },
+      "result": 69453,
+      "unit": "USD thousands",
+      "period": "FY2023",
+      "limit": "Difference of nonidentical definitions."
+    },
+    {
+      "id": "FY2023.nonoperating_residual_after_issuer_financial_adjustments",
+      "formula": "net+tax-ebit+interest+fv_liabilities+fv_equity+fx",
+      "operands": {
+        "net": -23546,
+        "tax": 1975,
+        "ebit": -29453,
+        "interest": -9029,
+        "fv_liabilities": 1075,
+        "fv_equity": 0,
+        "fx": 0
+      },
+      "result": -72,
+      "unit": "USD thousands",
+      "period": "FY2023",
+      "limit": "Residual of net-to-EBIT bridge after indicated adjustments; includes FX if issuer removed it; no asserted full operating classification."
+    },
+    {
+      "id": "FY2024.adj_ebitda_rebuilt",
+      "formula": "net+sum(all issuer adjustments)",
+      "operands": {
+        "net": 126038,
+        "sbc": 92322,
+        "da": 17088,
+        "acquisition": 3979,
+        "other_nonrec": 0,
+        "fx": 0,
+        "restructure": 0,
+        "payroll": 0,
+        "interest": -10349,
+        "legal": 2008,
+        "impairment": 114,
+        "fv_liabilities": 0,
+        "tax": -54327,
+        "fv_equity": 0
+      },
+      "result": 176873,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Reproduction of issuer non-GAAP definition for the period, not analyst-normalized profit."
+    },
+    {
+      "id": "FY2024.operating_ebitda",
+      "formula": "ebit+da",
+      "operands": {
+        "ebit": 61903,
+        "da": 17088
+      },
+      "result": 78991,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Retains SBC and all operating charges; excludes nonoperating income."
+    },
+    {
+      "id": "FY2024.ebit_ex_legal_restructure",
+      "formula": "ebit+legal+restructure",
+      "operands": {
+        "ebit": 61903,
+        "legal": 2008,
+        "restructure": 0
+      },
+      "result": 63911,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Illustrative removal of identified finite charges; legal/restructuring can recur, cash still payable. Not a forecast."
+    },
+    {
+      "id": "FY2024.ebita_ex_legal_restructure",
+      "formula": "ebit_ex_legal_restructure+intang_amort",
+      "operands": {
+        "ebit_ex_legal_restructure": 63911,
+        "intang_amort": 3800
+      },
+      "result": 67711,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Intangible amortization is rounded; add back for EBITA only; no addition again when using total D&A."
+    },
+    {
+      "id": "FY2024.ebit_ex_legal_restructure_margin",
+      "formula": "100*adjusted_ebit/rev",
+      "operands": {
+        "adjusted_ebit": 63911,
+        "rev": 1476514
+      },
+      "result": 4.3285061977062185,
+      "unit": "percent",
+      "period": "FY2024",
+      "limit": "Conditional normalization, not achieved GAAP margin."
+    },
+    {
+      "id": "FY2024.adj_vs_operating_ebitda",
+      "formula": "issuer_adj-operating_ebitda",
+      "operands": {
+        "issuer_adj": 176873,
+        "operating_ebitda": 78991
+      },
+      "result": 97882,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Difference of nonidentical definitions."
+    },
+    {
+      "id": "FY2024.nonoperating_residual_after_issuer_financial_adjustments",
+      "formula": "net+tax-ebit+interest+fv_liabilities+fv_equity+fx",
+      "operands": {
+        "net": 126038,
+        "tax": -54327,
+        "ebit": 61903,
+        "interest": -10349,
+        "fv_liabilities": 0,
+        "fv_equity": 0,
+        "fx": 0
+      },
+      "result": -541,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Residual of net-to-EBIT bridge after indicated adjustments; includes FX if issuer removed it; no asserted full operating classification."
+    },
+    {
+      "id": "FY2025.adj_ebitda_rebuilt",
+      "formula": "net+sum(all issuer adjustments)",
+      "operands": {
+        "net": 128365,
+        "sbc": 135244,
+        "da": 54502,
+        "acquisition": 15544,
+        "other_nonrec": 0,
+        "fx": 0,
+        "restructure": 0,
+        "payroll": 6947,
+        "interest": -23526,
+        "legal": 0,
+        "impairment": 531,
+        "fv_liabilities": 9255,
+        "tax": -4441,
+        "fv_equity": -4437
+      },
+      "result": 317984,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Reproduction of issuer non-GAAP definition for the period, not analyst-normalized profit."
+    },
+    {
+      "id": "FY2025.operating_ebitda",
+      "formula": "ebit+da",
+      "operands": {
+        "ebit": 105613,
+        "da": 54502
+      },
+      "result": 160115,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Retains SBC and all operating charges; excludes nonoperating income."
+    },
+    {
+      "id": "FY2025.ebit_ex_legal_restructure",
+      "formula": "ebit+legal+restructure",
+      "operands": {
+        "ebit": 105613,
+        "legal": 0,
+        "restructure": 0
+      },
+      "result": 105613,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Illustrative removal of identified finite charges; legal/restructuring can recur, cash still payable. Not a forecast."
+    },
+    {
+      "id": "FY2025.ebita_ex_legal_restructure",
+      "formula": "ebit_ex_legal_restructure+intang_amort",
+      "operands": {
+        "ebit_ex_legal_restructure": 105613,
+        "intang_amort": 23700
+      },
+      "result": 129313,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Intangible amortization is rounded; add back for EBITA only; no addition again when using total D&A."
+    },
+    {
+      "id": "FY2025.ebit_ex_legal_restructure_margin",
+      "formula": "100*adjusted_ebit/rev",
+      "operands": {
+        "adjusted_ebit": 105613,
+        "rev": 2347637
+      },
+      "result": 4.498693792950102,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Conditional normalization, not achieved GAAP margin."
+    },
+    {
+      "id": "FY2025.adj_vs_operating_ebitda",
+      "formula": "issuer_adj-operating_ebitda",
+      "operands": {
+        "issuer_adj": 317984,
+        "operating_ebitda": 160115
+      },
+      "result": 157869,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Difference of nonidentical definitions."
+    },
+    {
+      "id": "FY2025.nonoperating_residual_after_issuer_financial_adjustments",
+      "formula": "net+tax-ebit+interest+fv_liabilities+fv_equity+fx",
+      "operands": {
+        "net": 128365,
+        "tax": -4441,
+        "ebit": 105613,
+        "interest": -23526,
+        "fv_liabilities": 9255,
+        "fv_equity": -4437,
+        "fx": 0
+      },
+      "result": -397,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Residual of net-to-EBIT bridge after indicated adjustments; includes FX if issuer removed it; no asserted full operating classification."
+    },
+    {
+      "id": "M9_2025.adj_ebitda_rebuilt",
+      "formula": "net+sum(all issuer adjustments)",
+      "operands": {
+        "net": 107764,
+        "sbc": 100756,
+        "da": 36410,
+        "acquisition": 12093,
+        "other_nonrec": 0,
+        "fx": 0,
+        "restructure": 0,
+        "payroll": 5392,
+        "interest": -16721,
+        "legal": 0,
+        "impairment": 531,
+        "fv_liabilities": 7626,
+        "tax": -2193,
+        "fv_equity": 0
+      },
+      "result": 251658,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Reproduction of issuer non-GAAP definition for the period, not analyst-normalized profit."
+    },
+    {
+      "id": "M9_2025.operating_ebitda",
+      "formula": "ebit+da",
+      "operands": {
+        "ebit": 96427,
+        "da": 36410
+      },
+      "result": 132837,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Retains SBC and all operating charges; excludes nonoperating income."
+    },
+    {
+      "id": "M9_2025.ebit_ex_legal_restructure",
+      "formula": "ebit+legal+restructure",
+      "operands": {
+        "ebit": 96427,
+        "legal": 0,
+        "restructure": 0
+      },
+      "result": 96427,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Illustrative removal of identified finite charges; legal/restructuring can recur, cash still payable. Not a forecast."
+    },
+    {
+      "id": "M9_2025.ebita_ex_legal_restructure",
+      "formula": "ebit_ex_legal_restructure+intang_amort",
+      "operands": {
+        "ebit_ex_legal_restructure": 96427,
+        "intang_amort": 14100
+      },
+      "result": 110527,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Intangible amortization is rounded; add back for EBITA only; no addition again when using total D&A."
+    },
+    {
+      "id": "M9_2025.ebit_ex_legal_restructure_margin",
+      "formula": "100*adjusted_ebit/rev",
+      "operands": {
+        "adjusted_ebit": 96427,
+        "rev": 1729819
+      },
+      "result": 5.5743982462905075,
+      "unit": "percent",
+      "period": "M9_2025",
+      "limit": "Conditional normalization, not achieved GAAP margin."
+    },
+    {
+      "id": "M9_2025.adj_vs_operating_ebitda",
+      "formula": "issuer_adj-operating_ebitda",
+      "operands": {
+        "issuer_adj": 251658,
+        "operating_ebitda": 132837
+      },
+      "result": 118821,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Difference of nonidentical definitions."
+    },
+    {
+      "id": "M9_2025.nonoperating_residual_after_issuer_financial_adjustments",
+      "formula": "net+tax-ebit+interest+fv_liabilities+fv_equity+fx",
+      "operands": {
+        "net": 107764,
+        "tax": -2193,
+        "ebit": 96427,
+        "interest": -16721,
+        "fv_liabilities": 7626,
+        "fv_equity": 0,
+        "fx": 0
+      },
+      "result": 49,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Residual of net-to-EBIT bridge after indicated adjustments; includes FX if issuer removed it; no asserted full operating classification."
+    },
+    {
+      "id": "M9_2026.adj_ebitda_rebuilt",
+      "formula": "net+sum(all issuer adjustments)",
+      "operands": {
+        "net": -211445,
+        "sbc": 143455,
+        "da": 89640,
+        "acquisition": 77618,
+        "other_nonrec": 5599,
+        "fx": 4064,
+        "restructure": 41939,
+        "payroll": 6166,
+        "interest": -6585,
+        "legal": 62500,
+        "impairment": 1148,
+        "fv_liabilities": 18048,
+        "tax": -28989,
+        "fv_equity": -16167
+      },
+      "result": 186991,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Reproduction of issuer non-GAAP definition for the period, not analyst-normalized profit."
+    },
+    {
+      "id": "M9_2026.operating_ebitda",
+      "formula": "ebit+da",
+      "operands": {
+        "ebit": -241661,
+        "da": 89640
+      },
+      "result": -152021,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Retains SBC and all operating charges; excludes nonoperating income."
+    },
+    {
+      "id": "M9_2026.ebit_ex_legal_restructure",
+      "formula": "ebit+legal+restructure",
+      "operands": {
+        "ebit": -241661,
+        "legal": 62500,
+        "restructure": 41939
+      },
+      "result": -137222,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Illustrative removal of identified finite charges; legal/restructuring can recur, cash still payable. Not a forecast."
+    },
+    {
+      "id": "M9_2026.ebita_ex_legal_restructure",
+      "formula": "ebit_ex_legal_restructure+intang_amort",
+      "operands": {
+        "ebit_ex_legal_restructure": -137222,
+        "intang_amort": 58500
+      },
+      "result": -78722,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Intangible amortization is rounded; add back for EBITA only; no addition again when using total D&A."
+    },
+    {
+      "id": "M9_2026.ebit_ex_legal_restructure_margin",
+      "formula": "100*adjusted_ebit/rev",
+      "operands": {
+        "adjusted_ebit": -137222,
+        "rev": 2251691
+      },
+      "result": -6.094175444143979,
+      "unit": "percent",
+      "period": "M9_2026",
+      "limit": "Conditional normalization, not achieved GAAP margin."
+    },
+    {
+      "id": "M9_2026.adj_vs_operating_ebitda",
+      "formula": "issuer_adj-operating_ebitda",
+      "operands": {
+        "issuer_adj": 186991,
+        "operating_ebitda": -152021
+      },
+      "result": 339012,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Difference of nonidentical definitions."
+    },
+    {
+      "id": "M9_2026.nonoperating_residual_after_issuer_financial_adjustments",
+      "formula": "net+tax-ebit+interest+fv_liabilities+fv_equity+fx",
+      "operands": {
+        "net": -211445,
+        "tax": -28989,
+        "ebit": -241661,
+        "interest": -6585,
+        "fv_liabilities": 18048,
+        "fv_equity": -16167,
+        "fx": 4064
+      },
+      "result": 587,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Residual of net-to-EBIT bridge after indicated adjustments; includes FX if issuer removed it; no asserted full operating classification."
+    },
+    {
+      "id": "Q3_2025.adj_ebitda_rebuilt",
+      "formula": "net+sum(all issuer adjustments)",
+      "operands": {
+        "net": 15774,
+        "sbc": 40172,
+        "da": 17669,
+        "acquisition": 5838,
+        "other_nonrec": 0,
+        "fx": 0,
+        "restructure": 0,
+        "payroll": 2314,
+        "interest": -8008,
+        "legal": 0,
+        "impairment": 531,
+        "fv_liabilities": 7626,
+        "tax": -3551,
+        "fv_equity": 0
+      },
+      "result": 78365,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Reproduction of issuer non-GAAP definition for the period, not analyst-normalized profit."
+    },
+    {
+      "id": "Q3_2025.operating_ebitda",
+      "formula": "ebit+da",
+      "operands": {
+        "ebit": 11807,
+        "da": 17669
+      },
+      "result": 29476,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Retains SBC and all operating charges; excludes nonoperating income."
+    },
+    {
+      "id": "Q3_2025.ebit_ex_legal_restructure",
+      "formula": "ebit+legal+restructure",
+      "operands": {
+        "ebit": 11807,
+        "legal": 0,
+        "restructure": 0
+      },
+      "result": 11807,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Illustrative removal of identified finite charges; legal/restructuring can recur, cash still payable. Not a forecast."
+    },
+    {
+      "id": "Q3_2025.ebita_ex_legal_restructure",
+      "formula": "ebit_ex_legal_restructure+intang_amort",
+      "operands": {
+        "ebit_ex_legal_restructure": 11807,
+        "intang_amort": 9200
+      },
+      "result": 21007,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Intangible amortization is rounded; add back for EBITA only; no addition again when using total D&A."
+    },
+    {
+      "id": "Q3_2025.ebit_ex_legal_restructure_margin",
+      "formula": "100*adjusted_ebit/rev",
+      "operands": {
+        "adjusted_ebit": 11807,
+        "rev": 598976
+      },
+      "result": 1.9711975104177797,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Conditional normalization, not achieved GAAP margin."
+    },
+    {
+      "id": "Q3_2025.adj_vs_operating_ebitda",
+      "formula": "issuer_adj-operating_ebitda",
+      "operands": {
+        "issuer_adj": 78365,
+        "operating_ebitda": 29476
+      },
+      "result": 48889,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Difference of nonidentical definitions."
+    },
+    {
+      "id": "Q3_2025.nonoperating_residual_after_issuer_financial_adjustments",
+      "formula": "net+tax-ebit+interest+fv_liabilities+fv_equity+fx",
+      "operands": {
+        "net": 15774,
+        "tax": -3551,
+        "ebit": 11807,
+        "interest": -8008,
+        "fv_liabilities": 7626,
+        "fv_equity": 0,
+        "fx": 0
+      },
+      "result": 34,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Residual of net-to-EBIT bridge after indicated adjustments; includes FX if issuer removed it; no asserted full operating classification."
+    },
+    {
+      "id": "Q3_2026.adj_ebitda_rebuilt",
+      "formula": "net+sum(all issuer adjustments)",
+      "operands": {
+        "net": -33040,
+        "sbc": 64477,
+        "da": 38210,
+        "acquisition": 35417,
+        "other_nonrec": 5599,
+        "fx": 4064,
+        "restructure": 3825,
+        "payroll": 1277,
+        "interest": 702,
+        "legal": 0,
+        "impairment": 0,
+        "fv_liabilities": -3821,
+        "tax": -13210,
+        "fv_equity": -21112
+      },
+      "result": 82388,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Reproduction of issuer non-GAAP definition for the period, not analyst-normalized profit."
+    },
+    {
+      "id": "Q3_2026.operating_ebitda",
+      "formula": "ebit+da",
+      "operands": {
+        "ebit": -66146,
+        "da": 38210
+      },
+      "result": -27936,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Retains SBC and all operating charges; excludes nonoperating income."
+    },
+    {
+      "id": "Q3_2026.ebit_ex_legal_restructure",
+      "formula": "ebit+legal+restructure",
+      "operands": {
+        "ebit": -66146,
+        "legal": 0,
+        "restructure": 3825
+      },
+      "result": -62321,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Illustrative removal of identified finite charges; legal/restructuring can recur, cash still payable. Not a forecast."
+    },
+    {
+      "id": "Q3_2026.ebita_ex_legal_restructure",
+      "formula": "ebit_ex_legal_restructure+intang_amort",
+      "operands": {
+        "ebit_ex_legal_restructure": -62321,
+        "intang_amort": 27300
+      },
+      "result": -35021,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Intangible amortization is rounded; add back for EBITA only; no addition again when using total D&A."
+    },
+    {
+      "id": "Q3_2026.ebit_ex_legal_restructure_margin",
+      "formula": "100*adjusted_ebit/rev",
+      "operands": {
+        "adjusted_ebit": -62321,
+        "rev": 890373
+      },
+      "result": -6.999426083225794,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Conditional normalization, not achieved GAAP margin."
+    },
+    {
+      "id": "Q3_2026.adj_vs_operating_ebitda",
+      "formula": "issuer_adj-operating_ebitda",
+      "operands": {
+        "issuer_adj": 82388,
+        "operating_ebitda": -27936
+      },
+      "result": 110324,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Difference of nonidentical definitions."
+    },
+    {
+      "id": "Q3_2026.nonoperating_residual_after_issuer_financial_adjustments",
+      "formula": "net+tax-ebit+interest+fv_liabilities+fv_equity+fx",
+      "operands": {
+        "net": -33040,
+        "tax": -13210,
+        "ebit": -66146,
+        "interest": 702,
+        "fv_liabilities": -3821,
+        "fv_equity": -21112,
+        "fx": 4064
+      },
+      "result": -271,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Residual of net-to-EBIT bridge after indicated adjustments; includes FX if issuer removed it; no asserted full operating classification."
+    },
+    {
+      "id": "M9_2026.ebit_broad_hypothetical",
+      "formula": "ebit+legal+restructure+acquisition+other_nonrec+impairment",
+      "operands": {
+        "ebit": -241661,
+        "legal": 62500,
+        "restructure": 41939,
+        "acquisition": 77618,
+        "other_nonrec": 5599,
+        "impairment": 1148
+      },
+      "result": -52857,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "Upper-style arithmetic illustration assuming all listed amounts were operating and removable; category includes service-related compensation/earn-outs and potential nonoperating items, so NOT approved recurring EBIT. Keep SBC and payroll taxes."
+    },
+    {
+      "id": "M9_2026.ebita_broad_hypothetical",
+      "formula": "broad_hypothetical_ebit+intangible_amortization",
+      "operands": {
+        "broad_hypothetical_ebit": -52857,
+        "intangible_amortization": 58500
+      },
+      "result": 5643,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "Same broad illustration with amortization excluded; not normalized economic profit."
+    },
+    {
+      "id": "FY2024.other_noncash_sum",
+      "formula": "sum(other_noncash)",
+      "operands": {
+        "fv_equity": 0,
+        "fv_liabilities": 0,
+        "accretion": -4355,
+        "deferred_tax": -61649,
+        "impairment": 114,
+        "debt_amort": 0,
+        "lease_noncash": 2546,
+        "acq_noncash": 0,
+        "other": 357
+      },
+      "result": -62987,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "All CFO reconciliation items other than D&A and expensed SBC; may include nonoperating and acquisition items."
+    },
+    {
+      "id": "FY2024.cashflow_operating_changes",
+      "formula": "sum(changes)",
+      "operands": {
+        "inventory": -41612,
+        "prepaid_other": -9494,
+        "other_lt_assets": -56,
+        "payables": 43710,
+        "accrued": 23791,
+        "deferred_revenue": 67552,
+        "lease_liabilities": -2443,
+        "earnout": -2825
+      },
+      "result": 78623,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Full reported changes in operating assets/liabilities, wider scope than balance-sheet narrow WC."
+    },
+    {
+      "id": "FY2024.cfo_reconstructed",
+      "formula": "net+da+sbc+other_noncash_sum+operating_changes",
+      "operands": {
+        "net": 126038,
+        "da": 17088,
+        "sbc": 92322,
+        "other_noncash_sum": -62987,
+        "operating_changes": 78623
+      },
+      "result": 251084,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Reported CFO bridge."
+    },
+    {
+      "id": "FY2024.cash_fcf",
+      "formula": "cfo-capex",
+      "operands": {
+        "cfo": 251084,
+        "capex": 52750
+      },
+      "result": 198334,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Issuer FCF, after operating cash items, before financing-classified share settlement."
+    },
+    {
+      "id": "FY2024.cash_fcf_after_tax_withholding",
+      "formula": "cash_fcf-tax_withheld",
+      "operands": {
+        "cash_fcf": 198334,
+        "tax_withheld": 52501
+      },
+      "result": 145833,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Cash-use diagnostic only, tax remitted on net settlement of equity awards in financing. Remaining stock dilution not neutralized. Not FCFF."
+    },
+    {
+      "id": "FY2024.cash_fcf_after_full_sbc_proxy",
+      "formula": "cash_fcf-sbc-sbc_cap",
+      "operands": {
+        "cash_fcf": 198334,
+        "sbc": 92322,
+        "sbc_cap": 2300
+      },
+      "result": 103712,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Alternative economic compensation proxy: assumes cost at accounting amount, not observed cash payment or GAAP cash FCF. Do NOT subtract financing tax withholding again or also assume same future share issuance; taxes/treasury/cash working capital still mixed."
+    },
+    {
+      "id": "FY2024.cash_fcf_before_operating_changes",
+      "formula": "cash_fcf-operating_changes",
+      "operands": {
+        "cash_fcf": 198334,
+        "operating_changes": 78623
+      },
+      "result": 119711,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Zero-net-operating-changes diagnostic, not normalized future FCF."
+    },
+    {
+      "id": "FY2024.employee_equity_financing_net_cash",
+      "formula": "option_proceeds+espp-tax_withheld",
+      "operands": {
+        "option_proceeds": 26651,
+        "espp": 3901,
+        "tax_withheld": 52501
+      },
+      "result": -21949,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Observed financing cash only; not compensation expense, share count or FCFF."
+    },
+    {
+      "id": "FY2025.other_noncash_sum",
+      "formula": "sum(other_noncash)",
+      "operands": {
+        "fv_equity": -4437,
+        "fv_liabilities": 9255,
+        "accretion": -2032,
+        "deferred_tax": -12961,
+        "impairment": 531,
+        "debt_amort": 4529,
+        "lease_noncash": 12413,
+        "acq_noncash": 5893,
+        "other": -2135
+      },
+      "result": 11056,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "All CFO reconciliation items other than D&A and expensed SBC; may include nonoperating and acquisition items."
+    },
+    {
+      "id": "FY2025.cashflow_operating_changes",
+      "formula": "sum(changes)",
+      "operands": {
+        "inventory": -13722,
+        "prepaid_other": -51856,
+        "other_lt_assets": -518,
+        "payables": 30297,
+        "accrued": -43053,
+        "deferred_revenue": 51604,
+        "lease_liabilities": -1913,
+        "earnout": 0
+      },
+      "result": -29161,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Full reported changes in operating assets/liabilities, wider scope than balance-sheet narrow WC."
+    },
+    {
+      "id": "FY2025.cfo_reconstructed",
+      "formula": "net+da+sbc+other_noncash_sum+operating_changes",
+      "operands": {
+        "net": 128365,
+        "da": 54502,
+        "sbc": 135244,
+        "other_noncash_sum": 11056,
+        "operating_changes": -29161
+      },
+      "result": 300006,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Reported CFO bridge."
+    },
+    {
+      "id": "FY2025.cash_fcf",
+      "formula": "cfo-capex",
+      "operands": {
+        "cfo": 300006,
+        "capex": 242591
+      },
+      "result": 57415,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Issuer FCF, after operating cash items, before financing-classified share settlement."
+    },
+    {
+      "id": "FY2025.cash_fcf_after_tax_withholding",
+      "formula": "cash_fcf-tax_withheld",
+      "operands": {
+        "cash_fcf": 57415,
+        "tax_withheld": 116669
+      },
+      "result": -59254,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Cash-use diagnostic only, tax remitted on net settlement of equity awards in financing. Remaining stock dilution not neutralized. Not FCFF."
+    },
+    {
+      "id": "FY2025.cash_fcf_after_full_sbc_proxy",
+      "formula": "cash_fcf-sbc-sbc_cap",
+      "operands": {
+        "cash_fcf": 57415,
+        "sbc": 135244,
+        "sbc_cap": 3600
+      },
+      "result": -81429,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Alternative economic compensation proxy: assumes cost at accounting amount, not observed cash payment or GAAP cash FCF. Do NOT subtract financing tax withholding again or also assume same future share issuance; taxes/treasury/cash working capital still mixed."
+    },
+    {
+      "id": "FY2025.cash_fcf_before_operating_changes",
+      "formula": "cash_fcf-operating_changes",
+      "operands": {
+        "cash_fcf": 57415,
+        "operating_changes": -29161
+      },
+      "result": 86576,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Zero-net-operating-changes diagnostic, not normalized future FCF."
+    },
+    {
+      "id": "FY2025.employee_equity_financing_net_cash",
+      "formula": "option_proceeds+espp-tax_withheld",
+      "operands": {
+        "option_proceeds": 11033,
+        "espp": 6440,
+        "tax_withheld": 116669
+      },
+      "result": -99196,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Observed financing cash only; not compensation expense, share count or FCFF."
+    },
+    {
+      "id": "M9_2025.other_noncash_sum",
+      "formula": "sum(other_noncash)",
+      "operands": {
+        "fv_equity": 0,
+        "fv_liabilities": 7626,
+        "accretion": -1313,
+        "deferred_tax": -9484,
+        "impairment": 531,
+        "debt_amortization": 2790,
+        "noncash_lease": 7905,
+        "noncash_acquisition": 4961,
+        "noncash_restructuring": 0,
+        "noncash_other": -2129
+      },
+      "result": 10887,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "All CFO reconciliation items other than D&A and expensed SBC; may include nonoperating and acquisition items."
+    },
+    {
+      "id": "M9_2025.cashflow_operating_changes",
+      "formula": "sum(changes)",
+      "operands": {
+        "receivables": -16119,
+        "inventory": -40103,
+        "prepaid_other": -38263,
+        "other_long_term_assets": -5,
+        "payables": 76098,
+        "accrued_liabilities": -41146,
+        "deferred_revenue": 43079,
+        "earnout": 0,
+        "deferred_acquisition": 0,
+        "lease_liabilities": -664,
+        "other_long_term_liabilities": 0
+      },
+      "result": -17123,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Full reported changes in operating assets/liabilities, wider scope than balance-sheet narrow WC."
+    },
+    {
+      "id": "M9_2025.cfo_reconstructed",
+      "formula": "net+da+sbc+other_noncash_sum+operating_changes",
+      "operands": {
+        "net": 107764,
+        "da": 36410,
+        "sbc": 100756,
+        "other_noncash_sum": 10887,
+        "operating_changes": -17123
+      },
+      "result": 238694,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Reported CFO bridge."
+    },
+    {
+      "id": "M9_2025.cash_fcf",
+      "formula": "cfo-capex",
+      "operands": {
+        "cfo": 238694,
+        "capex": 178710
+      },
+      "result": 59984,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Issuer FCF, after operating cash items, before financing-classified share settlement."
+    },
+    {
+      "id": "M9_2025.cash_fcf_after_tax_withholding",
+      "formula": "cash_fcf-tax_withheld",
+      "operands": {
+        "cash_fcf": 59984,
+        "tax_withheld": 94955
+      },
+      "result": -34971,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Cash-use diagnostic only, tax remitted on net settlement of equity awards in financing. Remaining stock dilution not neutralized. Not FCFF."
+    },
+    {
+      "id": "M9_2025.cash_fcf_after_full_sbc_proxy",
+      "formula": "cash_fcf-sbc-sbc_cap",
+      "operands": {
+        "cash_fcf": 59984,
+        "sbc": 100756,
+        "sbc_cap": 2600
+      },
+      "result": -43372,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Alternative economic compensation proxy: assumes cost at accounting amount, not observed cash payment or GAAP cash FCF. Do NOT subtract financing tax withholding again or also assume same future share issuance; taxes/treasury/cash working capital still mixed."
+    },
+    {
+      "id": "M9_2025.cash_fcf_before_operating_changes",
+      "formula": "cash_fcf-operating_changes",
+      "operands": {
+        "cash_fcf": 59984,
+        "operating_changes": -17123
+      },
+      "result": 77107,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Zero-net-operating-changes diagnostic, not normalized future FCF."
+    },
+    {
+      "id": "M9_2025.employee_equity_financing_net_cash",
+      "formula": "option_proceeds+espp-tax_withheld",
+      "operands": {
+        "option_proceeds": 9796,
+        "espp": 2970,
+        "tax_withheld": 94955
+      },
+      "result": -82189,
+      "unit": "USD thousands",
+      "period": "M9_2025",
+      "limit": "Observed financing cash only; not compensation expense, share count or FCFF."
+    },
+    {
+      "id": "M9_2026.other_noncash_sum",
+      "formula": "sum(other_noncash)",
+      "operands": {
+        "fv_equity": -16167,
+        "fv_liabilities": 18048,
+        "accretion": -190,
+        "deferred_tax": -36124,
+        "impairment": 1148,
+        "debt_amortization": 5989,
+        "noncash_lease": 15857,
+        "noncash_acquisition": 38345,
+        "noncash_restructuring": 28462,
+        "noncash_other": 10106
+      },
+      "result": 65474,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "All CFO reconciliation items other than D&A and expensed SBC; may include nonoperating and acquisition items."
+    },
+    {
+      "id": "M9_2026.cashflow_operating_changes",
+      "formula": "sum(changes)",
+      "operands": {
+        "receivables": -323919,
+        "inventory": -35218,
+        "prepaid_other": 12040,
+        "other_long_term_assets": -25305,
+        "payables": 351189,
+        "accrued_liabilities": 76737,
+        "deferred_revenue": 5195,
+        "earnout": -12058,
+        "deferred_acquisition": -9089,
+        "lease_liabilities": -9405,
+        "other_long_term_liabilities": 1519
+      },
+      "result": 31686,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Full reported changes in operating assets/liabilities, wider scope than balance-sheet narrow WC."
+    },
+    {
+      "id": "M9_2026.cfo_reconstructed",
+      "formula": "net+da+sbc+other_noncash_sum+operating_changes",
+      "operands": {
+        "net": -211445,
+        "da": 89640,
+        "sbc": 143455,
+        "other_noncash_sum": 65474,
+        "operating_changes": 31686
+      },
+      "result": 118810,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Reported CFO bridge."
+    },
+    {
+      "id": "M9_2026.cash_fcf",
+      "formula": "cfo-capex",
+      "operands": {
+        "cfo": 118810,
+        "capex": 107997
+      },
+      "result": 10813,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Issuer FCF, after operating cash items, before financing-classified share settlement."
+    },
+    {
+      "id": "M9_2026.cash_fcf_after_tax_withholding",
+      "formula": "cash_fcf-tax_withheld",
+      "operands": {
+        "cash_fcf": 10813,
+        "tax_withheld": 81232
+      },
+      "result": -70419,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Cash-use diagnostic only, tax remitted on net settlement of equity awards in financing. Remaining stock dilution not neutralized. Not FCFF."
+    },
+    {
+      "id": "M9_2026.cash_fcf_after_full_sbc_proxy",
+      "formula": "cash_fcf-sbc-sbc_cap",
+      "operands": {
+        "cash_fcf": 10813,
+        "sbc": 143455,
+        "sbc_cap": 6800
+      },
+      "result": -139442,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Alternative economic compensation proxy: assumes cost at accounting amount, not observed cash payment or GAAP cash FCF. Do NOT subtract financing tax withholding again or also assume same future share issuance; taxes/treasury/cash working capital still mixed."
+    },
+    {
+      "id": "M9_2026.cash_fcf_before_operating_changes",
+      "formula": "cash_fcf-operating_changes",
+      "operands": {
+        "cash_fcf": 10813,
+        "operating_changes": 31686
+      },
+      "result": -20873,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Zero-net-operating-changes diagnostic, not normalized future FCF."
+    },
+    {
+      "id": "M9_2026.employee_equity_financing_net_cash",
+      "formula": "option_proceeds+espp-tax_withheld",
+      "operands": {
+        "option_proceeds": 13282,
+        "espp": 3846,
+        "tax_withheld": 81232
+      },
+      "result": -64104,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Observed financing cash only; not compensation expense, share count or FCFF."
+    },
+    {
+      "id": "FY2024.QA11_IDC",
+      "formula": "ebit-normalized_tax+da-maintenance-delta_wc-sbc_cap",
+      "operands": {
+        "ebit": 61903,
+        "normalized_tax": 15475.75,
+        "da": 17088,
+        "maintenance": 24395,
+        "delta_wc": -74367,
+        "sbc_cap": 2300
+      },
+      "result": 111187.25,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Exact frozen proxy; normalized tax on positive EBIT, maintenance estimate, narrow balance-sheet WC delta includes acquisitions/FX, SBC capitalized deducted."
+    },
+    {
+      "id": "FY2024.growth_capex_proxy",
+      "formula": "capex-maintenance",
+      "operands": {
+        "capex": 52750,
+        "maintenance": 24395
+      },
+      "result": 28355,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Residual of reported total cash CapEx minus model maintenance estimate, not reported growth spending."
+    },
+    {
+      "id": "FY2024.QA11_full_capex_FCFF_proxy",
+      "formula": "IDC-growth_capex_proxy",
+      "operands": {
+        "IDC": 111187.25,
+        "growth_capex_proxy": 28355
+      },
+      "result": 82832.25,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Historical operating-based full-CapEx proxy at same QA11 conventions; not issuer FCF or independently normalized historical FCFF."
+    },
+    {
+      "id": "FY2024.WC_scope_gap",
+      "formula": "-balance_delta_wc-cashflow_operating_changes",
+      "operands": {
+        "balance_delta_wc": -74367,
+        "cashflow_operating_changes": 78623
+      },
+      "result": -4256,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Balance change narrow proxy versus full operating balance cash-flow contribution; scope, FX and acquisition effects not isolated. Not an accounting error."
+    },
+    {
+      "id": "FY2024.IDC_using_full_operating_changes_diagnostic",
+      "formula": "IDC-WC_scope_gap",
+      "operands": {
+        "IDC": 111187.25,
+        "WC_scope_gap": -4256
+      },
+      "result": 115443.25,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Alternative mechanical sensitivity only; full cash-flow changes include wider balances and items, not a validated substitute for narrow operating WC in FCFF."
+    },
+    {
+      "id": "FY2024.IDC_zero_balance_WC_diagnostic",
+      "formula": "IDC+delta_wc",
+      "operands": {
+        "IDC": 111187.25,
+        "delta_wc": -74367
+      },
+      "result": 36820.25,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Sets narrow balance WC contribution to zero; not forecast."
+    },
+    {
+      "id": "FY2024.cash_FCF_minus_full_capex_proxy",
+      "formula": "cash_fcf-full_capex_proxy",
+      "operands": {
+        "cash_fcf": 198334,
+        "full_capex_proxy": 82832.25
+      },
+      "result": 115501.75,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Explained exactly via net-to-EBIT, normalized tax, SBC and other noncash/operating changes, not comparable investment measures."
+    },
+    {
+      "id": "FY2024.cash_vs_full_capex_bridge",
+      "formula": "sum(bridge components)",
+      "operands": {
+        "nonoperating_net_income": 9808,
+        "book_tax_signed": 54327,
+        "normalized_tax": 15475.75,
+        "sbc_expensed": 92322,
+        "sbc_cap": 2300,
+        "other_noncash": -62987,
+        "cashflow_changes": 78623,
+        "balance_delta_wc": -74367
+      },
+      "result": 115501.75,
+      "unit": "USD thousands",
+      "period": "FY2024",
+      "limit": "Algebraic reconciliation; noncash/working capital categories not asserted normalized or freely distributable."
+    },
+    {
+      "id": "FY2024.EV_IDC_canonical",
+      "formula": "EV_proxy/positive_denominator",
+      "operands": {
+        "EV_proxy": 5039592.714000001,
+        "denominator": 111187.25
+      },
+      "result": 45.32527528111362,
+      "unit": "times",
+      "period": "FY2024",
+      "limit": "Historical mixed-date EV diagnostic; alternatives are unapproved sensitivity, not new selected multiple or price target."
+    },
+    {
+      "id": "FY2024.EV_IDC_zero_narrow_wc",
+      "formula": "EV_proxy/positive_denominator",
+      "operands": {
+        "EV_proxy": 5039592.714000001,
+        "denominator": 36820.25
+      },
+      "result": 136.8701384156816,
+      "unit": "times",
+      "period": "FY2024",
+      "limit": "Historical mixed-date EV diagnostic; alternatives are unapproved sensitivity, not new selected multiple or price target."
+    },
+    {
+      "id": "FY2024.EV_IDC_full_changes_diagnostic",
+      "formula": "EV_proxy/positive_denominator",
+      "operands": {
+        "EV_proxy": 5039592.714000001,
+        "denominator": 115443.25
+      },
+      "result": 43.65428653472594,
+      "unit": "times",
+      "period": "FY2024",
+      "limit": "Historical mixed-date EV diagnostic; alternatives are unapproved sensitivity, not new selected multiple or price target."
+    },
+    {
+      "id": "FY2025.QA11_IDC",
+      "formula": "ebit-normalized_tax+da-maintenance-delta_wc-sbc_cap",
+      "operands": {
+        "ebit": 105613,
+        "normalized_tax": 26403.25,
+        "da": 54502,
+        "maintenance": 47346,
+        "delta_wc": -62203,
+        "sbc_cap": 3600
+      },
+      "result": 144968.75,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Exact frozen proxy; normalized tax on positive EBIT, maintenance estimate, narrow balance-sheet WC delta includes acquisitions/FX, SBC capitalized deducted."
+    },
+    {
+      "id": "FY2025.growth_capex_proxy",
+      "formula": "capex-maintenance",
+      "operands": {
+        "capex": 242591,
+        "maintenance": 47346
+      },
+      "result": 195245,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Residual of reported total cash CapEx minus model maintenance estimate, not reported growth spending."
+    },
+    {
+      "id": "FY2025.QA11_full_capex_FCFF_proxy",
+      "formula": "IDC-growth_capex_proxy",
+      "operands": {
+        "IDC": 144968.75,
+        "growth_capex_proxy": 195245
+      },
+      "result": -50276.25,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Historical operating-based full-CapEx proxy at same QA11 conventions; not issuer FCF or independently normalized historical FCFF."
+    },
+    {
+      "id": "FY2025.WC_scope_gap",
+      "formula": "-balance_delta_wc-cashflow_operating_changes",
+      "operands": {
+        "balance_delta_wc": -62203,
+        "cashflow_operating_changes": -29161
+      },
+      "result": 91364,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Balance change narrow proxy versus full operating balance cash-flow contribution; scope, FX and acquisition effects not isolated. Not an accounting error."
+    },
+    {
+      "id": "FY2025.IDC_using_full_operating_changes_diagnostic",
+      "formula": "IDC-WC_scope_gap",
+      "operands": {
+        "IDC": 144968.75,
+        "WC_scope_gap": 91364
+      },
+      "result": 53604.75,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Alternative mechanical sensitivity only; full cash-flow changes include wider balances and items, not a validated substitute for narrow operating WC in FCFF."
+    },
+    {
+      "id": "FY2025.IDC_zero_balance_WC_diagnostic",
+      "formula": "IDC+delta_wc",
+      "operands": {
+        "IDC": 144968.75,
+        "delta_wc": -62203
+      },
+      "result": 82765.75,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Sets narrow balance WC contribution to zero; not forecast."
+    },
+    {
+      "id": "FY2025.cash_FCF_minus_full_capex_proxy",
+      "formula": "cash_fcf-full_capex_proxy",
+      "operands": {
+        "cash_fcf": 57415,
+        "full_capex_proxy": -50276.25
+      },
+      "result": 107691.25,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Explained exactly via net-to-EBIT, normalized tax, SBC and other noncash/operating changes, not comparable investment measures."
+    },
+    {
+      "id": "FY2025.cash_vs_full_capex_bridge",
+      "formula": "sum(bridge components)",
+      "operands": {
+        "nonoperating_net_income": 18311,
+        "book_tax_signed": 4441,
+        "normalized_tax": 26403.25,
+        "sbc_expensed": 135244,
+        "sbc_cap": 3600,
+        "other_noncash": 11056,
+        "cashflow_changes": -29161,
+        "balance_delta_wc": -62203
+      },
+      "result": 107691.25,
+      "unit": "USD thousands",
+      "period": "FY2025",
+      "limit": "Algebraic reconciliation; noncash/working capital categories not asserted normalized or freely distributable."
+    },
+    {
+      "id": "FY2025.EV_IDC_canonical",
+      "formula": "EV_proxy/positive_denominator",
+      "operands": {
+        "EV_proxy": 7449907.067,
+        "denominator": 144968.75
+      },
+      "result": 51.38974480362147,
+      "unit": "times",
+      "period": "FY2025",
+      "limit": "Historical mixed-date EV diagnostic; alternatives are unapproved sensitivity, not new selected multiple or price target."
+    },
+    {
+      "id": "FY2025.EV_IDC_zero_narrow_wc",
+      "formula": "EV_proxy/positive_denominator",
+      "operands": {
+        "EV_proxy": 7449907.067,
+        "denominator": 82765.75
+      },
+      "result": 90.01195623793659,
+      "unit": "times",
+      "period": "FY2025",
+      "limit": "Historical mixed-date EV diagnostic; alternatives are unapproved sensitivity, not new selected multiple or price target."
+    },
+    {
+      "id": "FY2025.EV_IDC_full_changes_diagnostic",
+      "formula": "EV_proxy/positive_denominator",
+      "operands": {
+        "EV_proxy": 7449907.067,
+        "denominator": 53604.75
+      },
+      "result": 138.97848729823383,
+      "unit": "times",
+      "period": "FY2025",
+      "limit": "Historical mixed-date EV diagnostic; alternatives are unapproved sensitivity, not new selected multiple or price target."
+    },
+    {
+      "id": "FY2027.cash_before_remuneration",
+      "formula": "ebit-tax+da+sbc-capex-wc",
+      "operands": {
+        "ebit": -111.156,
+        "tax": 0,
+        "da": 171.793,
+        "sbc": 222.31199999999998,
+        "capex": 222.312,
+        "wc": 42.39
+      },
+      "result": 18.246999999999943,
+      "unit": "MUSD",
+      "period": "FY2027",
+      "limit": "Frozen QA11 cash proxy before settling share compensation, not reported cash FCF."
+    },
+    {
+      "id": "FY2027.economic_fcff",
+      "formula": "pre-sbc-sbc_cap",
+      "operands": {
+        "pre": 18.246999999999943,
+        "sbc": 222.31199999999998,
+        "sbc_cap": 11.115599999999999
+      },
+      "result": -215.18060000000006,
+      "unit": "MUSD",
+      "period": "FY2027",
+      "limit": "Economic FCFF at factor one; expensed SBC already in EBIT, exactly canceled from addback."
+    },
+    {
+      "id": "FY2027.indexed_consensus_fcf_minus_pre_remuneration",
+      "formula": "vendor_fcf-pre",
+      "operands": {
+        "vendor_fcf": 246,
+        "pre": 18.246999999999943
+      },
+      "result": 227.75300000000004,
+      "unit": "MUSD",
+      "period": "FY2027",
+      "limit": "Unreconciled provisional indexed estimate difference; definitions/vintages not verified, not assumed error or target."
+    },
+    {
+      "id": "FY2028.cash_before_remuneration",
+      "formula": "ebit-tax+da+sbc-capex-wc",
+      "operands": {
+        "ebit": 21.49016,
+        "tax": 5.37254,
+        "da": 171.226704,
+        "sbc": 236.39176,
+        "capex": 236.39176,
+        "wc": 44.4624
+      },
+      "result": 142.881924,
+      "unit": "MUSD",
+      "period": "FY2028",
+      "limit": "Frozen QA11 cash proxy before settling share compensation, not reported cash FCF."
+    },
+    {
+      "id": "FY2028.economic_fcff",
+      "formula": "pre-sbc-sbc_cap",
+      "operands": {
+        "pre": 142.881924,
+        "sbc": 236.39176,
+        "sbc_cap": 10.74508
+      },
+      "result": -104.25491600000001,
+      "unit": "MUSD",
+      "period": "FY2028",
+      "limit": "Economic FCFF at factor one; expensed SBC already in EBIT, exactly canceled from addback."
+    },
+    {
+      "id": "FY2028.indexed_consensus_fcf_minus_pre_remuneration",
+      "formula": "vendor_fcf-pre",
+      "operands": {
+        "vendor_fcf": 327,
+        "pre": 142.881924
+      },
+      "result": 184.118076,
+      "unit": "MUSD",
+      "period": "FY2028",
+      "limit": "Unreconciled provisional indexed estimate difference; definitions/vintages not verified, not assumed error or target."
+    }
+  ],
+  "checks": {
+    "FY2023_adj_ebitda": true,
+    "FY2023_operating_bridge": true,
+    "FY2024_adj_ebitda": true,
+    "FY2024_operating_bridge": true,
+    "FY2025_adj_ebitda": true,
+    "FY2025_operating_bridge": true,
+    "M9_2025_adj_ebitda": true,
+    "M9_2025_operating_bridge": true,
+    "M9_2026_adj_ebitda": true,
+    "M9_2026_operating_bridge": true,
+    "Q3_2025_adj_ebitda": true,
+    "Q3_2025_operating_bridge": true,
+    "Q3_2026_adj_ebitda": true,
+    "Q3_2026_operating_bridge": true,
+    "FY2024_cfo": true,
+    "FY2025_cfo": true,
+    "M9_2025_cfo": true,
+    "M9_2026_cfo": true,
+    "FY2024_IDC_matches_candidate": true,
+    "FY2024_cash_vs_model_bridge": true,
+    "FY2025_IDC_matches_candidate": true,
+    "FY2025_cash_vs_model_bridge": true,
+    "FY2027_fcff_matches": true,
+    "FY2028_fcff_matches": true
+  },
+  "findings": [
+    {
+      "id": "G03-NORM-01",
+      "severity": "material",
+      "finding": "Reported 9M26 adjusted EBITDA reconciles exactly; retaining SBC and removing only identified legal/restructuring charges still leaves negative EBIT and EBITA. Broad removal of acquisition/transaction/earn-out and other charges is not a defensible recurring measure absent classification and proof of finite cost; includes service-linked compensation. Keep payroll taxes and expensed SBC economically. Legal accrual and settlement cash not interchangeable."
+    },
+    {
+      "id": "G03-NORM-02",
+      "severity": "material",
+      "finding": "9M CFO and FCF bridge reconciled; financing-classified net share settlement cash and full-SBC economic adjustment are alternatives, not additive. Historical FCF does not represent residual cash after compensation, acquisition obligations and financing. No inferred FCFF from adding cash interest alone."
+    },
+    {
+      "id": "G03-NORM-03",
+      "severity": "material",
+      "finding": "FY25 QA11 normalized IDC uses a positive narrow WC balance release while actual full operating asset/liability changes are negative. Scope differs; not an accounting misstatement. Historical multiple denominator sensitivity is material; replacing with full cash-flow changes or zero WC is only a diagnostic. Frozen full CapEx FCFF proxy negative in FY25; IDC excludes assumed growth CapEx. Reassess denominator and maturity factor in G03-06 rather than blindly applying old multiple."
+    },
+    {
+      "id": "G03-NORM-04",
+      "severity": "material",
+      "finding": "Frozen Base FCFF reproduces, but indexed vendor FCF materially exceeds even pre-remuneration cash proxy; no common definition or same-version original dataset. No forcing consensus match or setting GAAP EBIT equal to adjusted EBITDA."
+    }
+  ],
+  "next": [
+    "G03-02: rebuild comparable narrow trade WC using cash-flow lines, separate rebates/receivables sale, acquisition/FX effects and operating versus purchase-related balances; bound RPA unwind/collection shocks.",
+    "G03-03: distinguish service-conditioned earn-out expenses from acquisition consideration, payment ledger and SBC budget; verify actual December installment status if disclosed.",
+    "G03-06: retest historical IDC multiple anchors using defensible normalized working capital and maintenance conventions; keep alternative denominators separate from QA11."
+  ],
+  "limitations": [
+    "Adjustment categories may include amounts outside EBIT; only narrow legal/restructuring removal is supported as conditional diagnostic, not recurring earnings; broad case not selected.",
+    "No independently verified standalone acquired earnings, operating cash tax/treasury income bridge, maintenance capital or actual future settlements. Historical full-capex proxy not certified actual FCFF. No double-counting between cash and economic remuneration routes.",
+    "Previous G02 evidence reused; no complete independent G01/G02 decisions. Branch may diverge from main; no merge or report edit. Historical and forecast values retained as frozen baseline."
+  ],
+  "gate": "pending",
+  "report": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}

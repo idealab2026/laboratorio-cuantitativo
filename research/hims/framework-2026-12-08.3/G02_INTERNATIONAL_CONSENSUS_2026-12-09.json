@@ -1,0 +1,1247 @@
+{
+  "schema": "midas_g02_international_consensus_v1",
+  "company": "Hims & Hers Health, Inc.",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-09",
+  "status": "author_work_in_progress",
+  "candidate_commit": "40811dacc2aca64eb9822f8560f1a515386841d1",
+  "report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "scope": "Follow-up to G02 C08 and C12. FR/IE/ES/JP local business and payer evidence plus provisional dated sell-side consensus cross-check against exact frozen model. No formal independent ratification, recommendation, new valuation or publication.",
+  "sources": {
+    "CANDIDATE": {
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/40811dacc2aca64eb9822f8560f1a515386841d1/research/hims/framework-2026-12-08.3/HIMS.md",
+      "date": null,
+      "locator": "§9.2, Base projections 2027–28, §10.2 cash/FCFF formulas, §9.12 alpha, historic TTM cash FCF",
+      "review": "Exact frozen candidate retrieved from GitHub.",
+      "access_date": "2026-12-09"
+    },
+    "PRIOR_INT": {
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/40811dacc2aca64eb9822f8560f1a515386841d1/research/hims/framework-2026-12-08.3/G02_INTERNATIONAL_MARKETS_2026-12-09.json",
+      "date": "2026-12-09",
+      "locator": "Prior geographic footprint, identified open residual for FR/IE/ES/JP",
+      "review": "Exact prior workpaper retrieved.",
+      "access_date": "2026-12-09"
+    },
+    "EUC_CLOSE": {
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Completes-Acquisition-of-Eucalyptus-Advancing-its-Position-as-the-Worlds-Largest-Consumer-Health-Platform/default.aspx",
+      "date": "2026-06-02",
+      "locator": "Geographic footprint: growing presence in France, Germany, Ireland, Spain and Japan; issuer characterization, not independent market leadership",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "ZAVA_FR": {
+      "url": "https://www.zavamed.com/fr/perte-de-poids.html",
+      "date": null,
+      "locator": "Consultation €28, asynchronous questionnaire and written exchanges, weight management in non-reimbursed framework",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "ZAVA_FR_FAQ": {
+      "url": "https://www.zavamed.com/fr/faq.html",
+      "date": null,
+      "locator": "Fee, medical assessment and prescription download",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "FR_QARE": {
+      "url": "https://programme.qare.fr/gestion-du-poids",
+      "date": null,
+      "locator": "Qare Shape €39/mois, six-month program, medical visits outside program; conditional public reimbursement",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "FR_QARE_CARE": {
+      "url": "https://consultation.qare.fr/surpoids-que-faire/",
+      "date": null,
+      "locator": "Video consultation and pathway-dependent reimbursement",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "FR_REIMB": {
+      "url": "https://www.ameli.fr/paris/assure/actualites/obesite-de-nouveaux-medicaments-peuvent-etre-pris-en-charge-dans-des-conditions-encadrees",
+      "date": "2026-06-16",
+      "locator": "Reimbursement as of June15, eligible BMI thresholds, failed nutrition intervention, specialist initial prescribing and form; no universal coverage",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "FR_SERVICE_PUBLIC": {
+      "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18932?lang=fr",
+      "date": "2026-06-15",
+      "locator": "2025 adult obesity estimate 17.4%, controlled reimbursement from June15. Survey method not specified in summary.",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "IE_ZAVA": {
+      "url": "https://www.zavamed.com/ie/",
+      "date": null,
+      "locator": "Starting advertised prescription assessment €21.50, prescription to chosen pharmacy",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "IE_ZAVA_MODEL": {
+      "url": "https://www.zavamed.com/ie/how-it-works.html",
+      "date": null,
+      "locator": "Online doctor not online pharmacy; medication paid to pharmacy",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "IE_WEB": {
+      "url": "https://www.webdoctor.ie/weight-management-services/",
+      "date": null,
+      "locator": "Weight-specific online prescription assessment €50, specialist consultation €90, follow-up €55; medication not included",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "IE_HSE": {
+      "url": "https://www.hse.ie/conditions/obesity/medicines/",
+      "date": null,
+      "locator": "Wegovy and tirzepatide not covered by named public schemes per inspected HSE page; later local exceptions/decisions not exhaustively certified",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "IE_HIS": {
+      "url": "https://www.gov.ie/en/healthy-ireland/publications/healthy-ireland-survey-2024/",
+      "date": "2024-12-03, updated 2025-10-20",
+      "locator": "7,398 respondents age 15+, fieldwork Oct2023–Apr2024; 63% men/50% women self-reported excess weight, unchanged since 2022",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "IE_HIS25": {
+      "url": "https://www.gov.ie/en/department-of-health/press-releases/minister-murnane-oconnor-and-chief-medical-officer-publish-results-of-the-2025-healthy-ireland-survey/",
+      "date": "2025-11-07",
+      "locator": "Survey topics, service use and menopause; no newer BMI estimate in this release",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "ES_LAW": {
+      "url": "https://boe.es/buscar/act.php?id=BOE-A-2015-8343&p=20250729&tn=1",
+      "date": "Consolidated snapshot 2025-07-29",
+      "locator": "RDL1/2015 art.2.5 distance/telematic prescription medicine sale prohibition. Specific exceptions and subsequent consolidated amendments not exhaustively reviewed.",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "ES_RD": {
+      "url": "https://www.boe.es/eli/es/rd/2013/11/08/870",
+      "date": "2013-11-08",
+      "locator": "RD870/2013, art.1 and art.3, permitted online sales of nonprescription medicines by authorized pharmacies, pharmacist involvement and no intermediary",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "ES_BIF_W": {
+      "url": "https://www.sanidad.gob.es/fr/profesionales/medicamentos.do?cn=767530&metodo=verDetalle",
+      "date": "Nomenclator November2026",
+      "locator": "Wegovy 0.5 mg CN767530, not funded by resolution; product-specific",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "ES_BIF_M": {
+      "url": "https://www.sanidad.gob.es/profesionales/medicamentos.do?cn=758640&metodo=verDetalle",
+      "date": "Nomenclator October2026",
+      "locator": "Mounjaro 10 mg CN758640, not funded by resolution; product-specific, not class-wide verification",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "ES_INE23": {
+      "url": "https://www.ine.es/dyngs/Prensa/es/ESdE2023.htm",
+      "date": "2025-05-27",
+      "locator": "Adults 18+, excess weight 55.0%, obesity 15.2%, overweight 39.8%",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "ES_INE25": {
+      "url": "https://www.ine.es/dyngs/Prensa/es/ESdE2025.htm",
+      "date": "2026 November indexed release",
+      "locator": "Adults 18+, excess 54.4%, obesity 17.2%, overweight 37.2%; household survey, interview Apr2025–Mar2026",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "ES_ECV": {
+      "url": "https://www.ine.es/dyngs/Prensa/es/m2ECV2025.htm",
+      "date": "2026 publication",
+      "locator": "2025 health module, age16+, bottom/top income quintile obesity and overweight; separate survey from ESdE",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "ES_FOLIQS": {
+      "url": "https://www.foliqs.com/",
+      "date": null,
+      "locator": "Online dermatology subscription €29 monthly equivalent, billed €87 per three months, explicitly not medication sales",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "ES_DERMA": {
+      "url": "https://www.dermapeople.es/tratamiento-alopecia/",
+      "date": null,
+      "locator": "€49 online dermatology consultation, reassessment separately billed; prescription when appropriate",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "JP_JUNIPER": {
+      "url": "https://www.myjuniper.jp/",
+      "date": null,
+      "locator": "Juniper Japanese website identifies HIMS group in 2026, online medical care program, advertised zero consultation charge and delivery/support, no independently verified local volumes",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "JP_DMM": {
+      "url": "https://clinic.dmm.com/menu/medical-diet/",
+      "date": null,
+      "locator": "Private-pay online care for female weight management/obesity, subject to doctor suitability; not public insurance",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "JP_ONLINE": {
+      "url": "https://www.mhlw.go.jp/stf/newpage_38226.html",
+      "date": null,
+      "locator": "MHLW patient FAQ: online consultation cannot be by text/email alone, clinician assessment and escalation",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "JP_W": {
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc8062&dataType=1&pageNo=1",
+      "date": "2023-11-21",
+      "locator": "MHLW optimal-use semaglutide obesity insurance notice, facility/patient conditions",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "JP_T": {
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00td0109&dataType=1&pageNo=1",
+      "date": "2026-05-18",
+      "locator": "MHLW tirzepatide optimal-use update, including obesity guideline amendment and insurance conditions. Selected passages only.",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "JP_NHNS": {
+      "url": "https://www.mhlw.go.jp/stf/newpage_66279.html",
+      "date": "2025-12-02",
+      "locator": "2024 National Health and Nutrition Survey official announcement; linked report not inspected, obesity distribution not extracted",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "QDD": {
+      "url": "https://www.qddresearch.com/us/hims/",
+      "date": "2026-12-08 indexed publication",
+      "locator": "Estimates and valuation: revenue 3139/3848/4362, EBITDA 265/321/448, mean FY26–28",
+      "review": "Recent search-index snapshot only; no verified direct same-version underlying analyst dataset. EBITDA label not proved constant issuer definition.",
+      "access_date": "2026-12-09"
+    },
+    "MS_FIN": {
+      "url": "https://www.marketscreener.com/quote/stock/HIMS-HERS-HEALTH-INC-65220697/finances/",
+      "date": "2026-12-08 market timestamp in index",
+      "locator": "Indexed projected annual income statement sales/EBITDA; December snapshot",
+      "review": "Search result recent, direct find/open returns a different older snapshot (crawl ~4 months earlier). Keep separate; no same-version direct confirmation, no use of stale estimates.",
+      "access_date": "2026-12-09"
+    },
+    "MS_CAL": {
+      "url": "https://uk.marketscreener.com/quote/stock/HIMS-HERS-HEALTH-INC-65220697/calendar/",
+      "date": null,
+      "locator": "Indexed annual results table: sales, EBITDA and EBIT 2026–28",
+      "review": "Index retrieved 2026-12-09; precise estimate update timestamp not independently verified. Historical EBIT consistent with issuer rounded; prospective normalization not fully documented.",
+      "access_date": "2026-12-09"
+    },
+    "SWS": {
+      "url": "https://simplywall.st/stocks/us/healthcare/nyse-hims/hims-hers-health/future",
+      "date": null,
+      "locator": "Indexed earnings/revenue/cash table FY26–28; historic TTM FCF; methodology section in separately opened older page",
+      "review": "Search index recent data through Q3 2026; direct opening retrieved older snapshot, cannot verify same-version forecast table. Older page identifies S&P Global as data supplier; treat forecast FCF as provisional and definition not certified.",
+      "access_date": "2026-12-09"
+    },
+    "GNG": {
+      "url": "https://www.gngresearch.com/stock/HIMS/forecast/",
+      "date": "2026-12-08 overview",
+      "locator": "FY26–27 revenues, ranges, analyst counts and EPS; index snapshot",
+      "review": "Rounded consensus; methodology and forecast sample not certified; no use of mismatched EPS as GAAP.",
+      "access_date": "2026-12-09"
+    },
+    "TICKERBASE": {
+      "url": "https://tickerbase.app/companies/us/HIMS/forecast",
+      "date": "2026-12-06",
+      "locator": "Revenue range and 14 revenue analysts; FY26–27",
+      "review": "Rounded values; underlying analyst overlap unknown.",
+      "access_date": "2026-12-09"
+    },
+    "STOCKANALYSIS": {
+      "url": "https://stockanalysis.com/stocks/hims/forecast/",
+      "date": "Last checked 2026-11-30; accessed 2026-12-09",
+      "locator": "15 analysts polled, one-year mean target $26.15, range $18–40, median $24; revenue estimates; adjusted EPS explicitly non-GAAP",
+      "review": "Indexed page identifies S&P Global and TipRanks; overlapping sources cannot be treated as independent analyst samples.",
+      "access_date": "2026-12-09"
+    },
+    "Q3_IR": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000242/hims-20260930x8xkearningsr.htm",
+      "date": "2026-11-09",
+      "locator": "FY26 sales and adjusted EBITDA guidance",
+      "review": "Official publisher or commercial operator indexed HTML excerpt inspected; no new archive hash.",
+      "access_date": "2026-12-09"
+    }
+  },
+  "inputs": {
+    "units": "MUSD except price in local currency or percentage; estimates from indexed snapshots, not full raw analyst-level dataset.",
+    "model": {
+      "FY2026": {
+        "revenue": 3140
+      },
+      "FY2027": {
+        "revenue": 3705.2,
+        "ebit": -111.156,
+        "operating_tax": 0,
+        "da": 171.793,
+        "wc": 42.39,
+        "capex": 222.312,
+        "sbc_expense_ratio": 0.06,
+        "sbc_cap_ratio": 0.003,
+        "reported_fcff": -215.1806,
+        "bear_rev": 3317.8,
+        "bull_rev": 4032
+      },
+      "FY2028": {
+        "revenue": 4298.032,
+        "ebit": 21.49016,
+        "operating_tax": 5.37254,
+        "da": 171.226704,
+        "wc": 44.4624,
+        "capex": 236.39176,
+        "sbc_expense_ratio": 0.055,
+        "sbc_cap_ratio": 0.0025,
+        "reported_fcff": -104.254916,
+        "bear_rev": 3450.512,
+        "bull_rev": 4999.68
+      },
+      "source": "CANDIDATE §§9.2,10.2; model factor remuneration 1"
+    },
+    "consensus": {
+      "QDD": {
+        "FY2026": {
+          "rev": 3139,
+          "ebitda_label": 265,
+          "eps_label": -0.93
+        },
+        "FY2027": {
+          "rev": 3848,
+          "ebitda_label": 321,
+          "eps_label": -0.28
+        },
+        "FY2028": {
+          "rev": 4362,
+          "ebitda_label": 448,
+          "eps_label": 0.18
+        }
+      },
+      "MS_FIN": {
+        "FY2026": {
+          "rev": 3139,
+          "ebitda_label": 262.6
+        },
+        "FY2027": {
+          "rev": 3847,
+          "ebitda_label": 319.7
+        },
+        "FY2028": {
+          "rev": 4363,
+          "ebitda_label": 456.2
+        }
+      },
+      "MS_CAL": {
+        "FY2026": {
+          "rev": 3139,
+          "ebit": -241
+        },
+        "FY2027": {
+          "rev": 3847,
+          "ebit": -60.6
+        },
+        "FY2028": {
+          "rev": 4363,
+          "ebit": -39.4
+        }
+      },
+      "SWS": {
+        "FY2026": {
+          "rev": 3139,
+          "net_income": -229,
+          "fcf_label": 31,
+          "cfo_label": 195,
+          "n_rev_earnings_avg": 14
+        },
+        "FY2027": {
+          "rev": 3847,
+          "net_income": -43,
+          "fcf_label": 246,
+          "cfo_label": 389,
+          "n_rev_earnings_avg": 14
+        },
+        "FY2028": {
+          "rev": 4363,
+          "net_income": 50,
+          "fcf_label": 327,
+          "cfo_label": 460,
+          "n_rev_earnings_avg": 11
+        },
+        "TTM_Q3_2026": {
+          "fcf_label": -2
+        }
+      },
+      "GNG": {
+        "FY2026": {
+          "rev": 3140,
+          "range": [
+            3130,
+            3180
+          ],
+          "n": 14,
+          "eps_label": -0.91
+        },
+        "FY2027": {
+          "rev": 3860,
+          "range": [
+            3680,
+            4370
+          ],
+          "n": 14,
+          "eps_label": -0.08
+        }
+      },
+      "TICKERBASE": {
+        "FY2027": {
+          "rounded_range": [
+            3500,
+            4400
+          ],
+          "n": 14,
+          "eps_label": -0.1
+        }
+      },
+      "STOCKANALYSIS": {
+        "FY2026": {
+          "rev_rounded": 3140,
+          "adjusted_eps": 0.01
+        },
+        "FY2027": {
+          "rev_rounded": 3850,
+          "adjusted_eps": 0.3
+        },
+        "one_year_target": {
+          "mean": 26.15,
+          "median": 24,
+          "range": [
+            18,
+            40
+          ],
+          "n": 15
+        }
+      },
+      "method": "Select QDD as consistent 3-year revenue display, cross-check other snapshots descriptively; do not average correlated providers or combine their estimates into one analyst model."
+    },
+    "prior_company_TTM_FCF": {
+      "value": 8.244,
+      "source": "CANDIDATE §5.4: FY25 57.415 + 9M26 10.813 − 9M25 59.984",
+      "limit": "Issuer cash FCF; not vendor-normalized historical series."
+    },
+    "spain": {
+      "ESdE2023": {
+        "excess": 55,
+        "obesity": 15.2,
+        "overweight": 39.8
+      },
+      "ESdE2025": {
+        "excess": 54.4,
+        "obesity": 17.2,
+        "overweight": 37.2
+      },
+      "ECV2025": {
+        "low_income": {
+          "obesity": 17.3,
+          "overweight": 36.9
+        },
+        "high_income": {
+          "obesity": 10.8,
+          "overweight": 33.3
+        }
+      },
+      "source": "ES_INE23, ES_INE25, ES_ECV; ESdE ages18+ vs ECV ages16+; never splice them."
+    },
+    "other_markets": {
+      "France": {
+        "obesity_adult_2025_pct": 17.4,
+        "source": "FR_SERVICE_PUBLIC",
+        "limit": "Official summary, underlying survey not recovered."
+      },
+      "Ireland": {
+        "excess_weight_men_pct": 63,
+        "excess_weight_women_pct": 50,
+        "sample": 7398,
+        "age": "15+",
+        "period": "2024",
+        "source": "IE_HIS",
+        "limit": "Self-report; no pooled percentage without weights."
+      },
+      "Japan": {
+        "population_obesity_pct": null,
+        "source": "JP_NHNS",
+        "limit": "Linked report not inspected; no prevalence number imported; Japanese BMI25 obesity definition may differ from BMI30 used elsewhere, do not mix definitions."
+      }
+    },
+    "pricing": {
+      "FR_ZAVA_eur_consult": 28,
+      "FR_QARE_eur_month": 39,
+      "FR_QARE_months": 6,
+      "IE_ZAVA_eur_start": 21.5,
+      "IE_WEB_eur_weight_rx_review": 50,
+      "IE_WEB_eur_specialist": 90,
+      "IE_WEB_eur_follow_up": 55,
+      "ES_FOLIQS_eur_month_equiv": 29,
+      "ES_FOLIQS_eur_quarter": 87,
+      "ES_DERMA_eur_visit": 49,
+      "limit": "Commercial advertised terms only, product/visit/support scope and medication exclusion differ. Not comparable drug prices, personal purchasing advice or realized margins."
+    }
+  },
+  "calculations": [
+    {
+      "id": "FY2026.base_revenue_gap",
+      "type": "calculated",
+      "formula": "model_revenue-consensus_revenue",
+      "operands": {
+        "model_revenue": 3140,
+        "consensus_revenue": 3139
+      },
+      "result": 1,
+      "unit": "MUSD",
+      "period": "FY2026",
+      "limit": "Indexed QDD estimate, not certified consensus."
+    },
+    {
+      "id": "FY2026.base_revenue_gap_pct",
+      "type": "calculated",
+      "formula": "100*(model_revenue/consensus_revenue-1)",
+      "operands": {
+        "model_revenue": 3140,
+        "consensus_revenue": 3139
+      },
+      "result": 0.03185727938834759,
+      "unit": "percent",
+      "period": "FY2026",
+      "limit": "Relative to QDD mean, not predicted market surprise."
+    },
+    {
+      "id": "FY2026.provider_revenue_span",
+      "type": "calculated",
+      "formula": "max(provider_estimates)-min(provider_estimates)",
+      "operands": {
+        "provider_estimates": [
+          3139,
+          3139,
+          3139,
+          3140
+        ]
+      },
+      "result": 1,
+      "unit": "MUSD",
+      "period": "FY2026",
+      "limit": "Range of provider means, not range of individual analysts or confidence interval; providers may overlap."
+    },
+    {
+      "id": "FY2027.base_revenue_gap",
+      "type": "calculated",
+      "formula": "model_revenue-consensus_revenue",
+      "operands": {
+        "model_revenue": 3705.2,
+        "consensus_revenue": 3848
+      },
+      "result": -142.80000000000018,
+      "unit": "MUSD",
+      "period": "FY2027",
+      "limit": "Indexed QDD estimate, not certified consensus."
+    },
+    {
+      "id": "FY2027.base_revenue_gap_pct",
+      "type": "calculated",
+      "formula": "100*(model_revenue/consensus_revenue-1)",
+      "operands": {
+        "model_revenue": 3705.2,
+        "consensus_revenue": 3848
+      },
+      "result": -3.711018711018721,
+      "unit": "percent",
+      "period": "FY2027",
+      "limit": "Relative to QDD mean, not predicted market surprise."
+    },
+    {
+      "id": "FY2027.provider_revenue_span",
+      "type": "calculated",
+      "formula": "max(provider_estimates)-min(provider_estimates)",
+      "operands": {
+        "provider_estimates": [
+          3848,
+          3847,
+          3847,
+          3860
+        ]
+      },
+      "result": 13,
+      "unit": "MUSD",
+      "period": "FY2027",
+      "limit": "Range of provider means, not range of individual analysts or confidence interval; providers may overlap."
+    },
+    {
+      "id": "FY2028.base_revenue_gap",
+      "type": "calculated",
+      "formula": "model_revenue-consensus_revenue",
+      "operands": {
+        "model_revenue": 4298.032,
+        "consensus_revenue": 4362
+      },
+      "result": -63.96799999999985,
+      "unit": "MUSD",
+      "period": "FY2028",
+      "limit": "Indexed QDD estimate, not certified consensus."
+    },
+    {
+      "id": "FY2028.base_revenue_gap_pct",
+      "type": "calculated",
+      "formula": "100*(model_revenue/consensus_revenue-1)",
+      "operands": {
+        "model_revenue": 4298.032,
+        "consensus_revenue": 4362
+      },
+      "result": -1.4664832645575387,
+      "unit": "percent",
+      "period": "FY2028",
+      "limit": "Relative to QDD mean, not predicted market surprise."
+    },
+    {
+      "id": "FY2028.provider_revenue_span",
+      "type": "calculated",
+      "formula": "max(provider_estimates)-min(provider_estimates)",
+      "operands": {
+        "provider_estimates": [
+          4362,
+          4363,
+          4363
+        ]
+      },
+      "result": 1,
+      "unit": "MUSD",
+      "period": "FY2028",
+      "limit": "Range of provider means, not range of individual analysts or confidence interval; providers may overlap."
+    },
+    {
+      "id": "FY2027.consensus_revenue_growth",
+      "type": "calculated",
+      "formula": "100*(rev/prior_rev-1)",
+      "operands": {
+        "rev": 3848,
+        "prior_rev": 3139
+      },
+      "result": 22.586811086333224,
+      "unit": "percent",
+      "period": "FY2027",
+      "limit": "Within single QDD indexed snapshot."
+    },
+    {
+      "id": "FY2027.bear_revenue_vs_QDD_pct",
+      "type": "calculated",
+      "formula": "100*(scenario/consensus-1)",
+      "operands": {
+        "scenario": 3317.8,
+        "consensus": 3848
+      },
+      "result": -13.77858627858627,
+      "unit": "percent",
+      "period": "FY2027",
+      "limit": "Frozen scenario sales vs provisional provider mean; not scenario probabilities."
+    },
+    {
+      "id": "FY2027.bull_revenue_vs_QDD_pct",
+      "type": "calculated",
+      "formula": "100*(scenario/consensus-1)",
+      "operands": {
+        "scenario": 4032,
+        "consensus": 3848
+      },
+      "result": 4.7817047817047875,
+      "unit": "percent",
+      "period": "FY2027",
+      "limit": "Frozen scenario sales vs provisional provider mean; not scenario probabilities."
+    },
+    {
+      "id": "FY2027.base_EBIT_margin",
+      "type": "calculated",
+      "formula": "100*ebit/rev",
+      "operands": {
+        "ebit": -111.156,
+        "rev": 3705.2
+      },
+      "result": -3.0000000000000004,
+      "unit": "percent",
+      "period": "FY2027",
+      "limit": "Frozen modeled GAAP-style EBIT includes expensed SBC."
+    },
+    {
+      "id": "FY2027.MS_EBIT_margin",
+      "type": "calculated",
+      "formula": "100*ebit/rev",
+      "operands": {
+        "ebit": -60.6,
+        "rev": 3847
+      },
+      "result": -1.5752534442422668,
+      "unit": "percent",
+      "period": "FY2027",
+      "limit": "Indexed MarketScreener calendar EBIT and revenue; forecast accounting definition not fully validated."
+    },
+    {
+      "id": "FY2027.EBIT_gap",
+      "type": "calculated",
+      "formula": "model_EBIT-provider_EBIT",
+      "operands": {
+        "model_EBIT": -111.156,
+        "provider_EBIT": -60.6
+      },
+      "result": -50.556000000000004,
+      "unit": "MUSD",
+      "period": "FY2027",
+      "limit": "Diagnostic only, not a fully reconciled accounting bridge."
+    },
+    {
+      "id": "FY2027.base_sbc_expense",
+      "type": "calculated",
+      "formula": "revenue*sbc_expense_ratio",
+      "operands": {
+        "revenue": 3705.2,
+        "sbc_expense_ratio": 0.06
+      },
+      "result": 222.31199999999998,
+      "unit": "MUSD",
+      "period": "FY2027",
+      "limit": "Frozen model expense, not issuer guidance."
+    },
+    {
+      "id": "FY2027.base_sbc_capitalized",
+      "type": "calculated",
+      "formula": "revenue*sbc_capitalized_ratio",
+      "operands": {
+        "revenue": 3705.2,
+        "sbc_capitalized_ratio": 0.003
+      },
+      "result": 11.115599999999999,
+      "unit": "MUSD",
+      "period": "FY2027",
+      "limit": "Frozen model assumption."
+    },
+    {
+      "id": "FY2027.base_cash_before_remuneration",
+      "type": "calculated",
+      "formula": "EBIT-tax+D&A+expensed_SBC-CapEx-dWC",
+      "operands": {
+        "EBIT": -111.156,
+        "tax": 0,
+        "DA": 171.793,
+        "expensed_SBC": 222.31199999999998,
+        "CapEx": 222.312,
+        "dWC": 42.39
+      },
+      "result": 18.246999999999943,
+      "unit": "MUSD",
+      "period": "FY2027",
+      "limit": "Pre-financing cash proxy before remuneration settlement, not reported CFO/FCF; no interest or acquisition ledger, taxes normalized."
+    },
+    {
+      "id": "FY2027.base_economic_FCFF_reconstructed",
+      "type": "calculated",
+      "formula": "cash_before_remuneration-expensed_SBC-capitalized_SBC",
+      "operands": {
+        "cash_before_remuneration": 18.246999999999943,
+        "expensed_SBC": 222.31199999999998,
+        "capitalized_SBC": 11.115599999999999
+      },
+      "result": -215.18060000000006,
+      "unit": "MUSD",
+      "period": "FY2027",
+      "limit": "Full economic compensation factor one; no duplication of expensed SBC."
+    },
+    {
+      "id": "FY2027.provider_FCF_minus_model_pre_remuneration_proxy",
+      "type": "calculated",
+      "formula": "provider_FCF_label-model_cash_before_remuneration",
+      "operands": {
+        "provider_FCF_label": 246,
+        "model_cash_before_remuneration": 18.246999999999943
+      },
+      "result": 227.75300000000004,
+      "unit": "MUSD",
+      "period": "FY2027",
+      "limit": "Unreconciled difference of nonidentical metrics; even adding back compensation cannot establish equivalence. No causal attribution."
+    },
+    {
+      "id": "FY2027.provider_implied_capex_residual",
+      "type": "calculated",
+      "formula": "provider_CFO_label-provider_FCF_label",
+      "operands": {
+        "provider_CFO_label": 389,
+        "provider_FCF_label": 246
+      },
+      "result": 143,
+      "unit": "MUSD",
+      "period": "FY2027",
+      "limit": "Conditional residual if common CFO and FCF definitions/sample; not verified CapEx consensus."
+    },
+    {
+      "id": "FY2028.consensus_revenue_growth",
+      "type": "calculated",
+      "formula": "100*(rev/prior_rev-1)",
+      "operands": {
+        "rev": 4362,
+        "prior_rev": 3848
+      },
+      "result": 13.357588357588357,
+      "unit": "percent",
+      "period": "FY2028",
+      "limit": "Within single QDD indexed snapshot."
+    },
+    {
+      "id": "FY2028.bear_revenue_vs_QDD_pct",
+      "type": "calculated",
+      "formula": "100*(scenario/consensus-1)",
+      "operands": {
+        "scenario": 3450.512,
+        "consensus": 4362
+      },
+      "result": -20.896102705181107,
+      "unit": "percent",
+      "period": "FY2028",
+      "limit": "Frozen scenario sales vs provisional provider mean; not scenario probabilities."
+    },
+    {
+      "id": "FY2028.bull_revenue_vs_QDD_pct",
+      "type": "calculated",
+      "formula": "100*(scenario/consensus-1)",
+      "operands": {
+        "scenario": 4999.68,
+        "consensus": 4362
+      },
+      "result": 14.618982118294376,
+      "unit": "percent",
+      "period": "FY2028",
+      "limit": "Frozen scenario sales vs provisional provider mean; not scenario probabilities."
+    },
+    {
+      "id": "FY2028.base_EBIT_margin",
+      "type": "calculated",
+      "formula": "100*ebit/rev",
+      "operands": {
+        "ebit": 21.49016,
+        "rev": 4298.032
+      },
+      "result": 0.5,
+      "unit": "percent",
+      "period": "FY2028",
+      "limit": "Frozen modeled GAAP-style EBIT includes expensed SBC."
+    },
+    {
+      "id": "FY2028.MS_EBIT_margin",
+      "type": "calculated",
+      "formula": "100*ebit/rev",
+      "operands": {
+        "ebit": -39.4,
+        "rev": 4363
+      },
+      "result": -0.9030483612193445,
+      "unit": "percent",
+      "period": "FY2028",
+      "limit": "Indexed MarketScreener calendar EBIT and revenue; forecast accounting definition not fully validated."
+    },
+    {
+      "id": "FY2028.EBIT_gap",
+      "type": "calculated",
+      "formula": "model_EBIT-provider_EBIT",
+      "operands": {
+        "model_EBIT": 21.49016,
+        "provider_EBIT": -39.4
+      },
+      "result": 60.890159999999995,
+      "unit": "MUSD",
+      "period": "FY2028",
+      "limit": "Diagnostic only, not a fully reconciled accounting bridge."
+    },
+    {
+      "id": "FY2028.base_sbc_expense",
+      "type": "calculated",
+      "formula": "revenue*sbc_expense_ratio",
+      "operands": {
+        "revenue": 4298.032,
+        "sbc_expense_ratio": 0.055
+      },
+      "result": 236.39176,
+      "unit": "MUSD",
+      "period": "FY2028",
+      "limit": "Frozen model expense, not issuer guidance."
+    },
+    {
+      "id": "FY2028.base_sbc_capitalized",
+      "type": "calculated",
+      "formula": "revenue*sbc_capitalized_ratio",
+      "operands": {
+        "revenue": 4298.032,
+        "sbc_capitalized_ratio": 0.0025
+      },
+      "result": 10.74508,
+      "unit": "MUSD",
+      "period": "FY2028",
+      "limit": "Frozen model assumption."
+    },
+    {
+      "id": "FY2028.base_cash_before_remuneration",
+      "type": "calculated",
+      "formula": "EBIT-tax+D&A+expensed_SBC-CapEx-dWC",
+      "operands": {
+        "EBIT": 21.49016,
+        "tax": 5.37254,
+        "DA": 171.226704,
+        "expensed_SBC": 236.39176,
+        "CapEx": 236.39176,
+        "dWC": 44.4624
+      },
+      "result": 142.881924,
+      "unit": "MUSD",
+      "period": "FY2028",
+      "limit": "Pre-financing cash proxy before remuneration settlement, not reported CFO/FCF; no interest or acquisition ledger, taxes normalized."
+    },
+    {
+      "id": "FY2028.base_economic_FCFF_reconstructed",
+      "type": "calculated",
+      "formula": "cash_before_remuneration-expensed_SBC-capitalized_SBC",
+      "operands": {
+        "cash_before_remuneration": 142.881924,
+        "expensed_SBC": 236.39176,
+        "capitalized_SBC": 10.74508
+      },
+      "result": -104.25491600000001,
+      "unit": "MUSD",
+      "period": "FY2028",
+      "limit": "Full economic compensation factor one; no duplication of expensed SBC."
+    },
+    {
+      "id": "FY2028.provider_FCF_minus_model_pre_remuneration_proxy",
+      "type": "calculated",
+      "formula": "provider_FCF_label-model_cash_before_remuneration",
+      "operands": {
+        "provider_FCF_label": 327,
+        "model_cash_before_remuneration": 142.881924
+      },
+      "result": 184.118076,
+      "unit": "MUSD",
+      "period": "FY2028",
+      "limit": "Unreconciled difference of nonidentical metrics; even adding back compensation cannot establish equivalence. No causal attribution."
+    },
+    {
+      "id": "FY2028.provider_implied_capex_residual",
+      "type": "calculated",
+      "formula": "provider_CFO_label-provider_FCF_label",
+      "operands": {
+        "provider_CFO_label": 460,
+        "provider_FCF_label": 327
+      },
+      "result": 133,
+      "unit": "MUSD",
+      "period": "FY2028",
+      "limit": "Conditional residual if common CFO and FCF definitions/sample; not verified CapEx consensus."
+    },
+    {
+      "id": "FY2026.provider_implied_capex_residual",
+      "type": "calculated",
+      "formula": "provider_CFO_label-provider_FCF_label",
+      "operands": {
+        "provider_CFO_label": 195,
+        "provider_FCF_label": 31
+      },
+      "result": 164,
+      "unit": "MUSD",
+      "period": "FY2026",
+      "limit": "Conditional difference, not verified CapEx."
+    },
+    {
+      "id": "TTM_Q3_2026.provider_FCF_vs_issuer",
+      "type": "calculated",
+      "formula": "provider_FCF_label-issuer_cash_FCF",
+      "operands": {
+        "provider_FCF_label": -2,
+        "issuer_cash_FCF": 8.244
+      },
+      "result": -10.244,
+      "unit": "MUSD",
+      "period": "TTM Sep2026",
+      "limit": "Observed definition/vintage discrepancy, cause not established; vendor not used to overwrite issuer FCF."
+    },
+    {
+      "id": "ES.excess_change_pp",
+      "type": "calculated",
+      "formula": "2025-2023",
+      "operands": {
+        "current": 54.4,
+        "prior": 55
+      },
+      "result": -0.6000000000000014,
+      "unit": "percentage points",
+      "period": "2023–2025",
+      "limit": "Within ESdE survey comparisons only; not demand forecast."
+    },
+    {
+      "id": "ES.obesity_change_pp",
+      "type": "calculated",
+      "formula": "2025-2023",
+      "operands": {
+        "current": 17.2,
+        "prior": 15.2
+      },
+      "result": 2,
+      "unit": "percentage points",
+      "period": "2023–2025",
+      "limit": "Within ESdE survey comparisons only; not demand forecast."
+    },
+    {
+      "id": "ES.overweight_change_pp",
+      "type": "calculated",
+      "formula": "2025-2023",
+      "operands": {
+        "current": 37.2,
+        "prior": 39.8
+      },
+      "result": -2.5999999999999943,
+      "unit": "percentage points",
+      "period": "2023–2025",
+      "limit": "Within ESdE survey comparisons only; not demand forecast."
+    },
+    {
+      "id": "ES.ECV_income_obesity_gap",
+      "type": "calculated",
+      "formula": "low_income-high_income",
+      "operands": {
+        "low_income": 17.3,
+        "high_income": 10.8
+      },
+      "result": 6.5,
+      "unit": "percentage points",
+      "period": "2025",
+      "limit": "Descriptive across income quintiles, no causal or clinical eligibility inference."
+    },
+    {
+      "id": "ES.ECV_income_overweight_gap",
+      "type": "calculated",
+      "formula": "low_income-high_income",
+      "operands": {
+        "low_income": 36.9,
+        "high_income": 33.3
+      },
+      "result": 3.6000000000000014,
+      "unit": "percentage points",
+      "period": "2025",
+      "limit": "Descriptive across income quintiles, no causal or clinical eligibility inference."
+    },
+    {
+      "id": "ES.ECV_income_obesity_ratio",
+      "type": "calculated",
+      "formula": "low_income/high_income",
+      "operands": {
+        "low_income": 17.3,
+        "high_income": 10.8
+      },
+      "result": 1.6018518518518519,
+      "unit": "times",
+      "period": "2025",
+      "limit": "Prevalence ratio, not propensity to pay or causality."
+    },
+    {
+      "id": "IE.excess_weight_sex_gap",
+      "type": "calculated",
+      "formula": "men-women",
+      "operands": {
+        "men": 63,
+        "women": 50
+      },
+      "result": 13,
+      "unit": "percentage points",
+      "period": "2024",
+      "limit": "No weighted total inferred."
+    },
+    {
+      "id": "FR.QARE_six_month_advertised_fee",
+      "type": "calculated",
+      "formula": "monthly_fee*months",
+      "operands": {
+        "monthly_fee": 39,
+        "months": 6
+      },
+      "result": 234,
+      "unit": "EUR",
+      "period": "Current advertised program",
+      "limit": "Excludes visits and medication; does not incorporate trial, discounts, early termination or realized revenue."
+    },
+    {
+      "id": "ES.FOLIQS_quarterly_reconstructed",
+      "type": "calculated",
+      "formula": "monthly_equivalent*3",
+      "operands": {
+        "monthly_equivalent": 29,
+        "months": 3
+      },
+      "result": 87,
+      "unit": "EUR",
+      "period": "Current advertised care subscription",
+      "limit": "Care fee only, not medication cost."
+    }
+  ],
+  "checks": {
+    "FY2027_fcff_reconciles": true,
+    "FY2028_fcff_reconciles": true,
+    "ESdE2023_shares_reconcile": true,
+    "ESdE2025_shares_reconcile": true,
+    "foliqs_billing_reconciles": true,
+    "unique_ids": true,
+    "finite_results": true
+  },
+  "markets": [
+    {
+      "country": "France",
+      "hims": "ZAVA active offer documented; Eucalyptus group footprint statements do not prove all therapies or coverage.",
+      "competition": [
+        "Qare general/specialty video care and Shape subscription"
+      ],
+      "payer": "Ameli reports Wegovy/Mounjaro reimbursement from 2026-06-15 in defined obesity cases after failed nutritional management; thresholds and specialist initial prescription requirements. ZAVA weight management states non-reimbursed framework.",
+      "impact": "Coverage may improve affordability in eligible subset but compete with private-pay pathway; local billing, acquisition cost and retained service margin matter, not aggregate drug spend.",
+      "sources": [
+        "EUC_CLOSE",
+        "ZAVA_FR",
+        "ZAVA_FR_FAQ",
+        "FR_QARE",
+        "FR_QARE_CARE",
+        "FR_REIMB",
+        "FR_SERVICE_PUBLIC"
+      ]
+    },
+    {
+      "country": "Ireland",
+      "hims": "ZAVA active online assessment; explicitly not online pharmacy, private prescriptions transferred to patient's pharmacy; medicine paid separately.",
+      "competition": [
+        "Webdoctor online prescription/GP/specialist weight management"
+      ],
+      "payer": "HSE says named public schemes do not cover Wegovy and tirzepatide in consulted guidance. Eligibility and reimbursement subject to current local decisions; no full policy audit.",
+      "impact": "Service-only monetization differs from integrated product revenue. Price comparisons require same treatment and follow-up scope; no estimate of country product margins.",
+      "sources": [
+        "IE_ZAVA",
+        "IE_ZAVA_MODEL",
+        "IE_WEB",
+        "IE_HSE",
+        "IE_HIS",
+        "IE_HIS25"
+      ]
+    },
+    {
+      "country": "Spain",
+      "hims": "Growing presence described in June corporate release; exact operating entity, launch, local product catalog and recognized revenue not established.",
+      "competition": [
+        "Foliqs (dermatology care subscription, no medicine sales)",
+        "DermaPeople (online dermatology visits)"
+      ],
+      "payer": "RDL1/2015 art2.5 forbids telematic/correspondence sale of prescription medicines; RD870/2013 regulates nonprescription online pharmacy sales. Separate teleconsultation/prescribing and lawful dispensing. Selected BIFIMED entries for Wegovy/Mounjaro not funded; avoid extrapolating across all strengths/indications or future funding changes.",
+      "impact": "Potential service/consultation-centric model, separate local pharmacy arrangements and revenue-recognition implications. ECV income gradient reinforces that clinical need does not establish self-pay affordability. No conclusion that HIMS operates illegally or has implemented a specific local model.",
+      "sources": [
+        "EUC_CLOSE",
+        "ES_LAW",
+        "ES_RD",
+        "ES_BIF_W",
+        "ES_BIF_M",
+        "ES_INE23",
+        "ES_INE25",
+        "ES_ECV",
+        "ES_FOLIQS",
+        "ES_DERMA"
+      ]
+    },
+    {
+      "country": "Japan",
+      "hims": "Juniper Japan local website identifies group membership and offers clinician-directed weight management; self-described support and consultation terms.",
+      "competition": [
+        "DMM Online Clinic private-pay weight management"
+      ],
+      "payer": "MHLW online-care guidance rejects text/email-only consultation; separate optimal-use guidance imposes requirements for insured obesity medicines and facilities. No claim that every telehealth offering is covered or noncompliant.",
+      "impact": "Local delivery, physician modality, care costs and insurance eligibility affect monetization; US asynchronous customer journey cannot be assumed transferable. Population prevalence not extracted and no local market share.",
+      "sources": [
+        "EUC_CLOSE",
+        "JP_JUNIPER",
+        "JP_DMM",
+        "JP_ONLINE",
+        "JP_W",
+        "JP_T",
+        "JP_NHNS"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "G02-INT2-01",
+      "chapters": [
+        "2.4",
+        "3.7–3.15",
+        "8.2",
+        "11.1"
+      ],
+      "finding": "Four residual country maps developed using local operators and official payer/regulatory sources. Distinguish Spain disclosed presence from proven commercial operations. France public coverage since June15 applies to a narrower defined patient pathway while ZAVA weight offer states no reimbursement. Irish ZAVA explicitly separates pharmacy from its service. Japan video/clinical modality and insurance rules differ. Local commercial and regulatory terms create both access and monetization constraints.",
+      "action": "Integrate eight-country competitor mapping from two workpapers; no invented country P&L, TAM, clinical eligibility or legal certification. Local competitor leadership and broader sector dollar-market data remain open."
+    },
+    {
+      "id": "G02-INT2-02",
+      "chapters": [
+        "3.7",
+        "3.8",
+        "8.1"
+      ],
+      "finding": "Spain ESdE adult obesity increased 2 pp from 2023 to 2025 while total excess weight declined 0.6 pp. ECV separate age16+ survey shows higher obesity in lower-income quintile (17.3% vs10.8%); need is not ability to pay. France official summary and Irish sex-specific figures have different source definitions; Japanese population measure not extracted.",
+      "action": "Use within-survey trends with dates/denominators; no unweighted pooled prevalence or conversion into demand."
+    },
+    {
+      "id": "G02-CONS-01",
+      "chapters": [
+        "9.1",
+        "9.2",
+        "9.12"
+      ],
+      "finding": "Frozen Base revenue in 2027 and 2028 is close to indexed consensus means across providers (QDD 3848/4362; other estimates near those). It is within both published 2027 revenue ranges, though range definitions and analyst overlap not verified. Revenue alone is not substantial demonstrated differentiated insight. Bear/Bull are scenarios, not percentiles.",
+      "action": "Maintain QA11 unchanged. Reconcile dated direct consensus before using as calibration; test source of difference on profitability, cash and capital, not mere sales."
+    },
+    {
+      "id": "G02-CONS-02",
+      "chapters": [
+        "5.4",
+        "9.2",
+        "9.3",
+        "9.12",
+        "10.3"
+      ],
+      "finding": "Indexed MarketScreener EBIT implies less loss than Base in FY27 but continued loss in FY28 when Base turns positive. Thus Base is not uniformly conservative. Indexed SWS FCF estimates differ materially from QA11 economic FCFF and even pre-remuneration cash proxy, but definitions/samples/taxes/financing/working capital not aligned. Vendor TTM historical FCF -2 versus issuer-derived +8.244 is an additional warning. No causal decomposition certified.",
+      "action": "G03 obtain same-version underlying dataset/definitions, reconcile CFO/CapEx, SBC, tax, working capital and acquisition cash, test both over- and under-optimism. Never force model to match aggregate FCF."
+    },
+    {
+      "id": "G02-CONS-03",
+      "chapters": [
+        "9.11",
+        "9.12"
+      ],
+      "finding": "StockAnalysis identifies S&P Global and reports mean target 26.15 USD for one-year horizon; not comparable with MIDAS 2031 target or a verified market-implied path. EPS values vary materially across providers (adjusted labels differ), so no comparison to GAAP EPS or averaging. Direct MarketScreener and SimplyWallSt page retrieval produced stale/different snapshots; recent values only indexed. S&P Global vendor overlap possible.",
+      "action": "Record provisional evidence and source-access limits, do not infer alpha, independent consensus, probability or expected 5-year return from target. No new valuation or price reference."
+    }
+  ],
+  "handoff": [
+    "Merge two international matrices and remaining country scope/uncertainties into fixed thesis chapters at integration, not duplicate separate analysis.",
+    "C12 partially addressed via public indexed estimates. Direct same-version consensus verification and accounting definitions remain material reserves; use provisional only. G03 investigate FCF and EBIT trajectories and cash ledger before calibration.",
+    "Next author priority: consolidate G02 evidence into chapter-by-chapter integration plan, correct known denominator/classification/stale acquisition rows, complete remaining proportionate executive/peer and ecological diligence; obtain independent G01 decision before formal G02 ratification. Preserve frozen report and QA11 pending review."
+  ],
+  "limitations": [
+    "No robust private DTC market denominator, company-specific geographic revenue/margins, local leadership coverage or current country-by-country comprehensive legal assessment. Commercial listings are not evidence of actual volumes or outcomes.",
+    "MarketScreener and SimplyWallSt direct HTML returned different older snapshots than index; values used only for provisional contrast, not certified original contemporary archive. No raw analyst submissions, definition alignment or independent vendor sampling established. Provider FCF and adjusted EPS are not substituted for issuer-defined GAAP/FCFF.",
+    "No new archive-byte hashes; no PDF content relied on, including Japanese NHNS linked report. No inference of market share from prevalence or affordability. No automatic premium/discount or scenario change."
+  ],
+  "gate": "pending",
+  "report": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}

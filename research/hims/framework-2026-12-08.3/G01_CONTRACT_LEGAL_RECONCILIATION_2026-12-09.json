@@ -1,0 +1,352 @@
+{
+  "schema": "midas_g01_contract_legal_reconciliation_v1",
+  "date": "2026-12-09",
+  "ticker": "HIMS",
+  "candidate_base": "0e61eb6236146b4acf59fe5c291d98a274cce255",
+  "scope": "Author-side G01 R3/R4 targeted verification of actual selected primary contract clauses, Q3 issuer disclosures and legal docket leads. Not legal opinion, independent ratification or new valuation.",
+  "sources": [
+    {
+      "id": "Q3-RPA",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "issuer": "HIMS/SEC",
+      "document_date": "2026-11-09",
+      "access_date": "2026-12-09",
+      "locator": "Note 2, Sale of Receivables; MD&A Liquidity and Capital Resources, p.53–54",
+      "review": "primary HTML text opened",
+      "finding": "Carrying amount sold 434.5 MUSD; cash proceeds 433.3; discount 1.2; limit 400 outstanding; parent performance guarantee; servicing retained.",
+      "limit": "Cumulative gross turnover not closing balance, financing availability or annual percentage rate.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    },
+    {
+      "id": "RPA-TERMS",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000146/a101masterreceivablespurch.htm",
+      "issuer": "HIMS/SEC EX10.1",
+      "document_date": "2026-07-01",
+      "access_date": "2026-12-09",
+      "locator": "§1(a)–(e), §§5–6, §8(b), Annex A definitions Program Limit and Purchase Termination Date",
+      "review": "primary contract selected clauses opened",
+      "finding": "Purchaser can refuse requests; either side may terminate on three business days' written notice; scheduled purchase termination 364 days from agreement date unless extended or earlier terminated; limited recourse; repurchase events and indemnities survive per terms.",
+      "limit": "No assumed extension, complete outstanding balance, contractual margin or actual recourse payment. Selected clauses only.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    },
+    {
+      "id": "RCF-AM4",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000146/a102amendmentno4tocreditag.htm",
+      "issuer": "HIMS/SEC EX10.2",
+      "document_date": "2026-06-26",
+      "access_date": "2026-12-09",
+      "locator": "Amendment §§2–5, Exhibit A definitions Receivables Purchase Program, Total Indebtedness, Seller Recourse Obligations; §6.1(q), §6.2(w), collateral release provision",
+      "review": "primary amendment selected text opened",
+      "finding": "Allows qualifying receivables program to 400 MUSD outstanding; program excluded from defined Total Indebtedness; collateral releases on transferred receivables; certain recourse and performance obligations included in secured cash management definitions.",
+      "limit": "Amendment 4 is not consolidated August agreement; preserve redline context and do not infer entire priority waterfall.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    },
+    {
+      "id": "Q3-RCF",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "issuer": "HIMS/SEC",
+      "document_date": "2026-11-09",
+      "access_date": "2026-12-09",
+      "locator": "Note 13, Revolving Credit Facility, printed pp.28–29",
+      "review": "primary HTML text opened",
+      "finding": "175 commitment; 14 letters of credit; 161 available; no outstanding loans and company reported covenant compliance at quarter-end. Leverage <=3.50x, interest coverage >=3.00x. Undrawn fee 0.20–0.30% p.a.; LC commission 1.50–2.00% plus fronting 0.125%. Commitments expire 2028-02-18.",
+      "limit": "Future covenant EBITDA, permitted deductions, guarantees and access not certified. Snapshot only.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    },
+    {
+      "id": "EUC-SSD",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000010/projecteagle-securitiessal.htm",
+      "issuer": "HIMS/SEC EX2.1",
+      "document_date": "2026-02-19",
+      "access_date": "2026-12-09",
+      "locator": "§1.1 definitions Deferred Payment 1–6, Purchaser Parent Share Price; §4.2(b), §4.5(c)–(e), §4.4",
+      "review": "primary executed base deed selected clauses opened",
+      "finding": "Six installments for defined non-earnout classes: 15/15/15/15/10/10% of specified non-earnout amounts; share settlement restricted to eligible vendors and applicable resale/registration conditions; aggregate share/vote cap 19.9% immediately before completion under exchange rules, includes acquisition financing and other aggregable issuances; cash shortfall if cap binds; cash fallback if issuance conditions fail.",
+      "limit": "Base deed only; amendments and redacted schedules can change economics. 19.9% not calculated on current share count. No actual eligible share capacity certified.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    },
+    {
+      "id": "Q3-EUC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "issuer": "HIMS/SEC",
+      "document_date": "2026-11-09",
+      "access_date": "2026-12-09",
+      "locator": "Note 3 Eucalyptus; Note 12 fair value measurements and earn-out rollforward; MD&A pp.53–54",
+      "review": "primary HTML text opened",
+      "finding": "Purchase accounting 225 upfront, 683.9 deferred, 59.6 contingent fair value; maximum disclosed earn-out 96.6; 130.3 deferred paid to Sep30. Part of Eucalyptus earn-out subject to continued service is post-acquisition employee expense; distinct from contingent consideration.",
+      "limit": "No exact future cash amounts or split of service expense certified. Fair value not nominal maximum; FX/measurement effects retained.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    },
+    {
+      "id": "Q3-EXHIBITS",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/",
+      "issuer": "SEC",
+      "document_date": "2026-11-09",
+      "access_date": "2026-12-09",
+      "locator": "Filing directory EX10.2 and EX10.3",
+      "review": "official index located, individual exhibit direct retrieval failed",
+      "finding": "Directory confirms August RCF amendment and September Eucalyptus amendment file names. Existing G01 register contains archived versions and hashes from prior review.",
+      "limit": "Not reopened at clause level this turn; do not claim current consolidated terms fully reviewed.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    },
+    {
+      "id": "Q3-LEGAL",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "issuer": "HIMS/SEC",
+      "document_date": "2026-11-09",
+      "access_date": "2026-12-09",
+      "locator": "Note 14 Legal Proceedings; MD&A nine-month G&A",
+      "review": "primary HTML text opened",
+      "finding": "Approximately 60 MUSD FTC accrual at Sep30; 62.5 MUSD 9M nonrecurring legal contingency expense in G&A. FTC excess loss not estimable. Private privacy action, Velanki securities action, prior Novo securities action, derivative actions and TGA investigation separately described.",
+      "limit": "Issuer litigation position as of filing, not adjudicated facts. Distinguish balance-sheet accrual from period expense and model cash outflow.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    },
+    {
+      "id": "FTC-CASE",
+      "url": "https://search.ftc.gov/legal-library/browse/cases-proceedings/x260029-hims-hers-health-inc-ftc-v",
+      "issuer": "FTC",
+      "document_date": "2026-11-10",
+      "access_date": "2026-12-09",
+      "locator": "Case Summary and Case Timeline",
+      "review": "primary regulator page consulted",
+      "finding": "Amended complaint dated Nov10, additional state plaintiffs. Regulatory complaint seeks relief; no resolution shown on inspected timeline.",
+      "limit": "Agency page not full court docket.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    },
+    {
+      "id": "FTC-RELATED-MINUTES",
+      "url": "https://dockets.justia.com/docket/california/candce/3%3A2026cv10668/479308",
+      "issuer": "Justia reproduction of court minute entry",
+      "document_date": "2026-10-30",
+      "access_date": "2026-12-09",
+      "locator": "Filing 26, related case 3:26-cv-10668, modified 2026-11-04",
+      "review": "secondary reproduction of court record indexed",
+      "finding": "Court minutes report FTC motion hearing continued to 2027-01-14; private privacy cases consolidated under 3:26-cv-07941; shared schedule then recorded.",
+      "limit": "Snapshot before amended FTC pleading. Not certification current scheduling or class certification.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    },
+    {
+      "id": "FTC-DOCKET-META",
+      "url": "https://casemagic.ai/case/cand/3-26-cv-07871",
+      "issuer": "CaseMagic secondary court-feed index",
+      "document_date": "2026-11-24",
+      "access_date": "2026-12-09",
+      "locator": "Entries 79,80,82 and October entry 58",
+      "review": "secondary indexed labels, opened text",
+      "finding": "Nov20 stipulation, Nov23 order on stipulation, Nov24 entry 82 labelled Dismiss, same label as Oct22 motion entry 58.",
+      "limit": "No text of filings; a Dismiss docket label is not a court ruling. Current hearing/briefing dates after new pleading not verified.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    },
+    {
+      "id": "FTC-DOCKET-CONTEXT",
+      "url": "https://thelawsuitwatch.org/medical-pharmaceutical/hims-hers-lawsuit",
+      "issuer": "Secondary legal reporting",
+      "document_date": "2026-11-28",
+      "access_date": "2026-12-09",
+      "locator": "FTC case status and HIMS defense section",
+      "review": "secondary text consulted",
+      "finding": "Reports renewed motion to dismiss Nov24 after amendment, does not confirm January hearing applies to renewed motion.",
+      "limit": "Secondary report corroborates procedural lead only; no original motion or current PACER docket.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    },
+    {
+      "id": "TGA-GUIDANCE",
+      "url": "https://www.tga.gov.au/resources/guidance/complying-restrictions-advertising-prescription-medicines-public",
+      "issuer": "Australian TGA",
+      "document_date": "2026-06-18",
+      "access_date": "2026-12-09",
+      "locator": "Purpose; advertising prescription medicines generally prohibited; exception scope; update June23",
+      "review": "primary regulator guidance text consulted",
+      "finding": "General restrictions on public advertising of prescription medicines, limited exceptions, including online platforms.",
+      "limit": "General rule not an adjudication of Eucalyptus's investigation; current case-specific resolution and indemnification recovery unverified.",
+      "archive": "URL and extraction receipt only for this iteration; pre-existing archive hashes retained, no fresh raw-byte verification asserted"
+    }
+  ],
+  "numeric_inputs": {
+    "RPA": {
+      "unit": "MUSD unless otherwise stated",
+      "carrying_sold": 434.5,
+      "net_proceeds": 433.3,
+      "reported_discount": 1.2,
+      "discount_calculated": 1.1999999999999886,
+      "discount_pct": 0.2761795166858458,
+      "formula_discount": "434.5-433.3",
+      "formula_pct": "100*1.2/434.5",
+      "limit_outstanding": 400,
+      "agreement_date": "2026-07-01",
+      "term_calendar_days": 364,
+      "scheduled_termination": "2027-06-30",
+      "termination_notice_business_days": 3,
+      "source_ids": [
+        "Q3-RPA",
+        "RPA-TERMS"
+      ],
+      "limits": "Rounded input discount ratio, not annualized yield. No current outstanding balance, no assumption all receivables mature on purchase termination date."
+    },
+    "RCF": {
+      "unit": "MUSD, rates decimal",
+      "commitment": 175,
+      "lc_outstanding": 14,
+      "available": 161,
+      "available_reconstructed": 161,
+      "leverage_max": 3.5,
+      "interest_coverage_min": 3,
+      "undrawn_fee": [
+        0.002,
+        0.003
+      ],
+      "lc_commission": [
+        0.015,
+        0.02
+      ],
+      "fronting_fee": 0.00125,
+      "diagnostic_annual_fee_low": 0.5495,
+      "diagnostic_annual_fee_high": 0.7805,
+      "formulas": [
+        "175-14",
+        "161*0.002+14*(0.015+0.00125)",
+        "161*0.003+14*(0.02+0.00125)"
+      ],
+      "source_ids": [
+        "Q3-RCF",
+        "RCF-AM4"
+      ],
+      "qualification": "Illustration holding available commitment and LC constant, assuming these fee bases, not actual annual expense or additive model input. G03 check existing interest/admin costs to prevent double counting."
+    },
+    "EUC": {
+      "unit": "MUSD unless percent",
+      "cash_upfront": 225,
+      "deferred_initial": 683.9,
+      "contingent_fair_value": 59.6,
+      "purchase_price": 968.5,
+      "purchase_price_reconstructed": 968.5,
+      "deferred_paid": 130.3,
+      "deferred_proxy_remaining": 553.5999999999999,
+      "max_earnout": 96.6,
+      "earnout_max_less_initial_fv": 36.99999999999999,
+      "formula": [
+        "225+683.9+59.6",
+        "683.9-130.3",
+        "96.6-59.6"
+      ],
+      "base_deed_non_earnout_deferred_weights_pct": [
+        15,
+        15,
+        15,
+        15,
+        10,
+        10
+      ],
+      "remaining_relative_weights": [
+        15,
+        15,
+        15,
+        10,
+        10
+      ],
+      "remaining_relative_denominator": 65,
+      "cap_pct": 19.9,
+      "source_ids": [
+        "EUC-SSD",
+        "Q3-EUC",
+        "Q3-EXHIBITS"
+      ],
+      "qualification": "Base deed percentages per relevant vendor class, not observed aggregate payment schedule. Remaining 553.6 proxy, not exact due balance. 37 difference is a diagnostic of maximum vs initial FV, not additional expense/payment; amounts may include different service/contingent categories. 19.9 cap historical pre-completion exchange basis; no share capacity computed without amended terms."
+    },
+    "legal": {
+      "unit": "MUSD",
+      "ftc_accrual_sep30_approx": 60,
+      "legal_contingency_expense_9m": 62.5,
+      "model_budget_cash": 62.5,
+      "source_ids": [
+        "Q3-LEGAL"
+      ],
+      "qualification": "Different accounting concepts. Do not equate P&L expense to accrued liability, guaranteed settlement or additional expense. Model budget retained for G03 verification; amounts in other suits not assigned."
+    }
+  },
+  "issues_for_g03": [
+    {
+      "id": "EUC-SERVICE-EARNOUT",
+      "priority": "material",
+      "finding": "Q3 Note12 identifies continued-service portion of earn-out as post-acquisition employee expense. Check model cash payment versus normalized EBIT/SBC/acquisition adjustment and ensure no duplicate or omitted outflow. Current exact amount and classification split not certified.",
+      "sources": [
+        "Q3-EUC",
+        "EUC-SSD"
+      ]
+    },
+    {
+      "id": "EUC-ISSUANCE-FALLBACK",
+      "priority": "material",
+      "finding": "Base deed cash fallback and cap include voting power and aggregated financing, pre-completion basis. Reconcile amended terms and scenario capacity; maintain zero-eligibility and cap sensitivities. No assumed legal eligibility.",
+      "sources": [
+        "EUC-SSD",
+        "Q3-EXHIBITS"
+      ]
+    },
+    {
+      "id": "RCF-FEES-AND-RPA",
+      "priority": "material",
+      "finding": "RCF fee diagnostic and contract RPA recourse/termination must be checked against existing CFO/finance expense and working-capital shocks; no mechanical new expense or debt. Avoid treating cumulative turnover as outstanding balance or annual rate.",
+      "sources": [
+        "Q3-RPA",
+        "RPA-TERMS",
+        "Q3-RCF",
+        "RCF-AM4"
+      ]
+    },
+    {
+      "id": "FTC-ACCRUAL-EXPENSE-CASH",
+      "priority": "material",
+      "finding": "Separate 60 approximate FTC accrual, 62.5 9M legal expense and 62.5 model cash budget. Track newer motion and court dates; other claims not covered by an asserted universal ceiling.",
+      "sources": [
+        "Q3-LEGAL",
+        "FTC-CASE",
+        "FTC-RELATED-MINUTES",
+        "FTC-DOCKET-META",
+        "FTC-DOCKET-CONTEXT"
+      ]
+    }
+  ],
+  "report_changes": [
+    {
+      "id": 1,
+      "before": "La venta de cuentas a cobrar añade una incertidumbre concreta. Los 433,3 cobrados en el programa RPA son rotación acumulada, no saldo vivo pendiente ni beneficio recurrente anual de caja. El programa no está comprometido. No se restan mecánicamente esos cobros del CFO ni se atribuye al programa financiación perpetua. Los escenarios conservan shocks separados de circulante. 10-Q, nota 2; contrato archivado [Q3]",
+      "after": "La venta de cuentas a cobrar añade una incertidumbre concreta. Los 433,3 cobrados en el programa RPA son rotación acumulada, no saldo vivo pendiente ni beneficio recurrente anual de caja. El programa no está comprometido. No se restan mecánicamente esos cobros del CFO ni se atribuye al programa financiación perpetua. Los escenarios conservan shocks separados de circulante. 10-Q, nota 2; contrato archivado [Q3] El contrato de 1/7/2026 limita el saldo vivo a 400 MUSD y permite cancelación con preaviso de tres días hábiles. La fecha inicial de fin de nuevas compras es 30/6/2027 (fecha del contrato + 364 días), salvo terminación anticipada o extensión consentida. El descuento contabilizado es 1,2 MUSD sobre 434,5 de cuentas vendidas, aproximadamente 0,276% del importe transferido; no es una tasa anual. Subsisten obligaciones de recompra e indemnización por riesgos especificados. La enmienda 4 del revolver excluye el programa de su definición de Total Indebtedness y libera del colateral los derechos transferidos conforme a sus términos; esto no elimina el riesgo económico de circulante. Ver [G01-CONTRACT-LEGAL]."
+    },
+    {
+      "id": 2,
+      "before": "La contraprestación contable inicial de Eucalyptus se concilia como 225,0 MUSD de caja inicial + 683,9 de pagos diferidos + 59,6 de contraprestación contingente a valor razonable = 968,5 MUSD. El máximo nominal del earn-out es 96,6 MUSD y los pagos diferidos ya efectuados al corte ascienden a 130,3 MUSD. El límite contractual de emisión vinculado a la compra se expresa como 19,9% de las acciones clase A conforme a sus términos, no como permiso ilimitado de financiación. No deben sumarse el valor razonable y el máximo de la misma obligación. La calidad de la adquisición se juzgará por caja incremental, inversión posterior, costes de integración, dilución y pagos pendientes; el aumento de ingresos adquirido no demuestra un retorno satisfactorio. [MGT-EUC]",
+      "after": "La contraprestación contable inicial de Eucalyptus se concilia como 225,0 MUSD de caja inicial + 683,9 de pagos diferidos + 59,6 de contraprestación contingente a valor razonable = 968,5 MUSD. El máximo nominal del earn-out es 96,6 MUSD y los pagos diferidos ya efectuados al corte ascienden a 130,3 MUSD. El límite contractual de emisión vinculado a la compra se expresa como 19,9% de las acciones clase A conforme a sus términos, no como permiso ilimitado de financiación. No deben sumarse el valor razonable y el máximo de la misma obligación. La calidad de la adquisición se juzgará por caja incremental, inversión posterior, costes de integración, dilución y pagos pendientes; el aumento de ingresos adquirido no demuestra un retorno satisfactorio. [MGT-EUC] La cláusula 4.5(c)–(e) del contrato base también limita las emisiones agregables por acciones y poder de voto inmediatamente antes del cierre, según las reglas de la bolsa. Si no se cumplen las condiciones de reventa/registro o el límite reduce las acciones, procede liquidar en efectivo la obligación o el déficit correspondiente. El contrato base utiliza proporciones de determinados vendedores, no un calendario consolidado exacto. La nota 12 del Q3 distingue la parte del earn-out condicionada a permanencia laboral, que es gasto posterior a la adquisición, de la contraprestación contingente. G03 deberá conciliar este componente con el presupuesto de remuneración y el ledger de pagos para evitar duplicidades. Las enmiendas posteriores requieren cotejo de cláusulas antes de certificar condiciones definitivas. [G01-CONTRACT-LEGAL]"
+    },
+    {
+      "id": 3,
+      "before": "El comunicado y la demanda modificada de la FTC se incorporan como fuentes oficiales nuevas. Las alegaciones sobre privacidad, cobro y cancelación son controvertidas y varias describen prácticas históricas. El tribunal decidirá el caso. El 10-Q ya contiene aproximadamente 60 de provisión para el asunto, dentro de 62,5 de contingencias totales presupuestadas una vez. No se multiplica ese importe por los estados incorporados ni se asigna una sanción adicional sin evidencia. Expediente [FTC]; demanda modificada [FTCPDF]",
+      "after": "El comunicado y la demanda modificada de la FTC son fuentes oficiales; sus alegaciones sobre privacidad, cobro y cancelación no son hechos adjudicados. El 10-Q de septiembre registra aproximadamente 60 MUSD de provisión FTC en balance y 62,5 MUSD de gasto de contingencias legales no recurrentes en G&A de los nueve meses. No son magnitudes contables intercambiables ni un acuerdo de pago; el modelo conserva 62,5 MUSD de presupuesto de caja, sujeto a conciliación. El exceso de pérdida FTC no es estimable según el emisor. Las acciones privadas de privacidad, Velanki y las demandas de valores/derivadas relacionadas con Novo se registran por separado, sin imputar pérdidas adicionales no cuantificadas. La audiencia de 14/1/2027 figura en el 10-Q y en una reproducción del acta de 30/10/2026; tras la demanda modificada, un índice secundario muestra orden de estipulación de 23/11 y entrada 82 de 24/11, compatible con nueva solicitud de desestimación según información secundaria. No acredita desestimación judicial ni la vigencia del calendario anterior. Expediente [FTC]; demanda modificada [FTCPDF]; [G01-CONTRACT-LEGAL]."
+    },
+    {
+      "id": 4,
+      "before": "El 10-Q también describe asuntos regulatorios de Eucalyptus/TGA y términos de indemnización sujetos al contrato. La información revisada no permite asignar una pérdida adicional puntual; se mantienen en seguimiento. La supervisión clínica, el tratamiento de datos y la calidad de terceros afectan confianza, cumplimiento y costes, incluso cuando no reducen inmediatamente las ventas. 10-Q, nota 14 y riesgos [Q3]",
+      "after": "El 10-Q también describe asuntos regulatorios de Eucalyptus/TGA y términos de indemnización sujetos al contrato. La información revisada no permite asignar una pérdida adicional puntual; se mantienen en seguimiento. La supervisión clínica, el tratamiento de datos y la calidad de terceros afectan confianza, cumplimiento y costes, incluso cuando no reducen inmediatamente las ventas. 10-Q, nota 14 y riesgos [Q3] La guía TGA de junio de 2026 confirma el marco restrictivo de publicidad de medicamentos con receta al público, incluidas modalidades digitales. Es una norma general, no una resolución de la investigación específica. Las indemnizaciones contractuales descritas por HIMS no acreditan recuperación cierta ni ausencia de costes operativos futuros. [G01-CONTRACT-LEGAL]"
+    }
+  ],
+  "checks": {
+    "table_lines_equal": true,
+    "heading_lines_equal": true,
+    "svg_refs_equal": true,
+    "html_table_blocks_equal": true,
+    "valuation_unchanged": true,
+    "gates_unchanged": true,
+    "changed_paragraphs_parity": true
+  },
+  "reserves": {
+    "R1": "unchanged",
+    "R2": "unchanged; primary indexed XML confirmed earlier, raw archive and live coverage pending",
+    "R3": "Contract base clauses and RPA/RCF amendment4 checked; litigation accounting and procedural leads clarified; later amendments and current judicial documents remain unverified at clause/text level",
+    "R4": "Report paragraphs and chapter12 evidence link integrated; numerical occurrence mapping/G03 checks and render pending",
+    "R5": "separate independent review pending"
+  },
+  "gate": "pending",
+  "other_gates": "unchanged",
+  "valuation": "unchanged",
+  "published_edition": "unchanged"
+}

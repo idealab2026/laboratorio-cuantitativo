@@ -1,0 +1,1477 @@
+{
+  "schema": "midas_g02_international_markets_v1",
+  "company": "Hims & Hers Health, Inc.",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-09",
+  "status": "author_work_in_progress",
+  "candidate_commit": "69d6d31cc7a5c72528fe249c593ae988c4b5eace",
+  "report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "scope": "G02 C08 follow-up: source-linked geography, observed clinical need, competition/payer evidence in four priority markets, strategic target and revenue-recognition diagnostics. Not full international coverage, legal advice, market forecast or independent approval.",
+  "sources": {
+    "FY25": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "date": "2026-02-23",
+      "locator": "MD&A pp.66–68; Note 2 revenue recognition, pp.96–97; geography 2023–25",
+      "review": "Official SEC HTML opened and financial geography and accounting disclosures inspected.",
+      "access_date": "2026-12-09"
+    },
+    "Q3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "date": "2026-11-09",
+      "locator": "Note 2 pp.10–11 geography, principal/agent arrangements; Note 3 Eucalyptus p.12; MD&A pp.40–42",
+      "review": "Official SEC HTML opened, exact relevant rows and text inspected.",
+      "access_date": "2026-12-09"
+    },
+    "CANDIDATE": {
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/69d6d31cc7a5c72528fe249c593ae988c4b5eace/research/hims/framework-2026-12-08.3/HIMS.md",
+      "date": null,
+      "locator": "§2.4 quarterly geographic series; §8.2 CFO attribution; §9.2",
+      "review": "Exact candidate reopened. Q1/Q2 series reused from source-linked historical extraction; all individual Q1/Q2 originals not reopened here.",
+      "access_date": "2026-12-09"
+    },
+    "ZAVA": {
+      "url": "https://investors.hims.com/news/news-details/2025/Hims--Hers-Announces-Plans-to-Acquire-ZAVA-Accelerating-Major-European-Growth-Across-the-UK-Germany-France-and-Ireland/default.aspx",
+      "date": "2025-06-03",
+      "locator": "Acquisition announcement, pre-close operating metrics and countries",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "ZAVA_CLOSE": {
+      "url": "https://investors.hims.com/news/news-details/2025/Hims--Hers-Announces-Planned-2026-Expansion-to-Canada-Following-ZAVA-Acquisition-Completion/default.aspx",
+      "date": "2025-07-09",
+      "locator": "Confirmation of ZAVA completion; then-planned Canadian entry",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "LIVEWELL": {
+      "url": "https://investors.hims.com/news/news-details/2025/Hims--Hers-Continues-Major-International-Expansion-With-Official-Entry-Into-Canada/default.aspx",
+      "date": "2025-12-04",
+      "locator": "Completion of Livewell acquisition and Canadian operations",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "EUC_ANN": {
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Announces-Agreement-to-Acquire-Eucalyptus-Accelerating-Its-Vision-to-Become-the-Leading-Global-Consumer-Health-Platform/default.aspx",
+      "date": "2026-02-19",
+      "locator": "Pre-close customers, run-rate, leadership intentions and footnotes 1–4",
+      "review": "Official issuer HTML opened, including footnote 2: annualization of unaudited January gross fulfilled billings; not GAAP recognized revenue.",
+      "access_date": "2026-12-09"
+    },
+    "EUC_CLOSE": {
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Completes-Acquisition-of-Eucalyptus-Advancing-its-Position-as-the-Worlds-Largest-Consumer-Health-Platform/default.aspx",
+      "date": "2026-06-02",
+      "locator": "Acquisition completed; footprint and 2030 strategy",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "AUS_HIMS": {
+      "url": "https://investors.hims.com/news/news-details/2026/Hims-Enters-Australia-Marking-First-Expansion-into-the-Asia-Pacific-Market/default.aspx",
+      "date": "2026-08-31",
+      "locator": "Pilot rebrand; USD1bn international annual revenue within next three years; Tim Doyle SVP International, Gus Wood GM, Matt Vickers CMO",
+      "review": "Official issuer HTML opened, target wording and roles inspected.",
+      "access_date": "2026-12-09"
+    },
+    "AUS_HERS": {
+      "url": "https://investors.hims.com/news/news-details/2026/Hers-Launches-in-Australia-Built-to-Care-for-the-Whole-Woman/default.aspx",
+      "date": "2026-10-12",
+      "locator": "Juniper rebrand, care offering; existing operations rather than new customers",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "CA_HIMS": {
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Expands-GLP-1-Offering-in-Canada-with-Generic-Semaglutide/default.aspx",
+      "date": "2026-05-21",
+      "locator": "Starting price CAD149/month, availability to eligible patients; offer scope not guaranteed all-in for every case",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "CA_NOVO": {
+      "url": "https://news.hims.com/newsroom/semaglutide-in-canada-just-got-more-affordable",
+      "date": "2026-05-29",
+      "locator": "Issuer describes branded savings card and same advertised starting amount for eligible consumers",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "CA_HC_DR": {
+      "url": "https://health-products.canada.ca/dpd-bdpp/info?code=107018&lang=eng",
+      "date": "2026-05-06",
+      "locator": "Health Canada Drug Product Database; marketed semaglutide by Dr. Reddy's, original market date",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "CA_HC_APO": {
+      "url": "https://health-products.canada.ca/dpd-bdpp/info?code=107038&lang=eng",
+      "date": "2026-05-14",
+      "locator": "Health Canada Drug Product Database; marketed Apotex generic",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "CA_HC_NOC": {
+      "url": "https://health-products.canada.ca/noc-ac/nocInfo?no=37448",
+      "date": "2026-05-01",
+      "locator": "Notice of Compliance, Apotex ANDS, Canadian reference product Ozempic; no inference of all obesity-specific indications",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "CA_HC_SANDOZ": {
+      "url": "https://health-products.canada.ca/dpd-bdpp/info?code=107356&lang=eng",
+      "date": "2026-09-16",
+      "locator": "Approved status, Sandoz; approved does not imply marketed.",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "CA_FELIX": {
+      "url": "https://www.felixforyou.ca/pricing/generic-semaglutide/",
+      "date": null,
+      "locator": "Ontario advertised per-pen prices after PSP discount, price update May21 2026; coverage not included",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "UK_HSE": {
+      "url": "https://digital.nhs.uk/data-and-information/publications/statistical/health-survey-for-england/2024/adults-overweight-and-obesity",
+      "date": "2026-01-27",
+      "locator": "Adults' overweight and obesity; age 16+, measured BMI; historical trends and 2024 estimates",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "DE_RKI": {
+      "url": "https://www.rki.de/EN/News/Publications/Journal-of-Health-Monitoring/GBEDownloadsJ/FactSheets_en/JHealthMonit_2022_03_Overweight_GEDA_2019_2020.html",
+      "date": "2022-09-14",
+      "locator": "GEDA 2019/2020-EHIS abstract; adult self-report, 53.5% excess weight, 19.0% obesity; trend compared with GEDA2012",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "AU_AIHW": {
+      "url": "https://www.aihw.gov.au/reports/overweight-obesity/overweight-and-obesity/contents/how-many",
+      "date": "2026-06-24",
+      "locator": "Adults, NHMS 2022–24 measured data, 13.2m, 67% and 33%",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "AU_ABS": {
+      "url": "https://www.abs.gov.au/statistics/health/health-conditions-and-risks/waist-circumference-and-bmi/2022",
+      "date": "2023-12-15",
+      "locator": "National Health Survey 2022; older series, 2011–12 to 2022 trends; do not splice different surveys",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "CA_CHMS": {
+      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/251002/dq251002b-eng.htm",
+      "date": "2025-10-02",
+      "locator": "Canadian Health Measures Survey 2022–24, measured ages 18–79, 68% and 33%; 2016–19 60% and 25%",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "UK_NHS": {
+      "url": "https://www.england.nhs.uk/ourwork/prevention/obesity/medicines-for-obesity/",
+      "date": null,
+      "locator": "Initial 220k patients over first three years of phased 12-year rollout; not actual treated patients or total eligibility",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "UK_GUIDE": {
+      "url": "https://www.england.nhs.uk/long-read/interim-commissioning-guidance-nice-ta1026-tirzepatide/",
+      "date": "2026-04-02",
+      "locator": "NHS England prioritisation and phased commissioning",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "UK_BOOTS": {
+      "url": "https://onlinedoctor.boots.com/services/weight-loss-service",
+      "date": null,
+      "locator": "Online and in-store clinical service, coaching and ongoing support; not verified pharmacy volume",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "UK_MEDEXPRESS": {
+      "url": "https://support.medexpress.co.uk/en/articles/670492-what-conditions-can-i-get-treatment-for-at-medexpress",
+      "date": "2026-09-18",
+      "locator": "Conditions offered: weight management, hair loss, sexual health; online review by UK prescriber",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "DE_GBA_W": {
+      "url": "https://www.g-ba.de/presse/pressemitteilungen-meldungen/1170/",
+      "date": "2024-03-21",
+      "locator": "Statutory GKV reimbursement exclusion for Wegovy for weight management; diabetes indication distinguished",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "DE_GBA_T": {
+      "url": "https://www.g-ba.de/service/fachnews/150/",
+      "date": "2024-09-20",
+      "locator": "Tirzepatide weight-regulation indication excluded; diabetes indication distinguished",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "DE_GBA_GENERAL": {
+      "url": "https://www.g-ba.de/themen/arzneimittel/arzneimittel-richtlinie-anlagen/lifestyle/",
+      "date": null,
+      "locator": "Current regulator overview, general lifestyle medicine exclusion",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "DE_DOKTORABC": {
+      "url": "https://www.doktorabc.com/de",
+      "date": null,
+      "locator": "Online assessment, prescriber review, pharmacy delivery/pickup; overlapping specialties",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "DE_DOKTORABC_PRICE": {
+      "url": "https://www.doktorabc.com/de/allgemeine-medizin/ubergewicht/behandlungen",
+      "date": null,
+      "locator": "EUR49 treatment fee + medicine from EUR44.99; product/cadence not comparable",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "DOCM_H1": {
+      "url": "https://ir-corporate.docmorris.com/en/news/docmorris-reports-strong-revenue-growth-of-15percent-in-the-second-quarter-rx-grows-by-46percent/0ee0b1d7-36f0-48c1-a705-30aba4c80752",
+      "date": "2026-Q2 announcement",
+      "locator": "H1 CHF27.1m Digital Services external revenue; 1.5m TeleClinic active customers; group 12.9m; 11.4m pharmacy",
+      "review": "Official issuer indexed HTML text inspected.",
+      "access_date": "2026-12-09"
+    },
+    "DOCM_H1_RESULTS": {
+      "url": "https://ir-corporate.docmorris.com/en/news/docmorris-with-strong-growth-momentum-in-rx-and-digital-services-in-the-first-half-of/7b5e903c-e2a5-4c18-8d16-b0e6787a7b5a",
+      "date": "2026-08-19",
+      "locator": "Digital Services growth 71.4%, EBITDA doubled, group guidance",
+      "review": "Official issuer indexed HTML inspected, direct find/open unsuccessful. Do not equate group digital segment with TeleClinic alone.",
+      "access_date": "2026-12-09"
+    },
+    "DOCM_Q3": {
+      "url": "https://ir-corporate.docmorris.com/en/news/docmorris-accelerates-rx-growth-to-78percent-in-q3-ebitda-breakeven-already-achieved-in-q3-and/66b8ac54-48ef-4230-8e72-eec332b45de6",
+      "date": "2026-Q3 announcement",
+      "locator": "Q3 external revenue and accounting revenue, Digital Services, active customers and group profile",
+      "review": "Official issuer indexed HTML text inspected; no full consolidated filing or financial valuation of peer.",
+      "access_date": "2026-12-09"
+    },
+    "DOCM_PDF_LEAD": {
+      "url": "https://docs.publicnow.com/viewDoc?filename=174569%5CEXT%5C0B99103D188F132EA5E2C125ADDFB5DA4511C14C_165D48837F040EF0E93CE5C6AF1D9B404E4B20E0.PDF",
+      "date": "2026-08-19",
+      "locator": "Slide 12 TeleClinic-specific metrics",
+      "review": "Mirror PDF located; web screenshot returned access failure. Exclude its additional stand-alone quantitative rows from verified numerical inputs; retain as follow-up lead only.",
+      "access_date": "2026-12-09"
+    },
+    "AU_MOSH": {
+      "url": "https://www.getmosh.com.au/",
+      "date": null,
+      "locator": "Overlapping specialties, clinician assessment, delivery and company-reported customer/subscriber claim with ambiguous denominator",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "AU_MOSH_PRICE": {
+      "url": "https://www.getmosh.com.au/pricing",
+      "date": null,
+      "locator": "Advertised weight management entry price with limited introductory discount; no comparative price ranking",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "AU_MWLC": {
+      "url": "https://myweightlossclinic.com.au/fees/",
+      "date": null,
+      "locator": "Initial consult price AUD59.99 or eligible bulk billing; medicine separate, pharmacy choice",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    },
+    "AU_TGA": {
+      "url": "https://www.tga.gov.au/resources/guidance/complying-restrictions-advertising-prescription-medicines-public",
+      "date": "2026-06-23",
+      "locator": "Published June18, updated June23; limits on direct/indirect advertising, including online platforms",
+      "review": "Official publisher's indexed HTML text inspected on 2026-12-09; not a new archive hash.",
+      "access_date": "2026-12-09"
+    }
+  },
+  "inputs": {
+    "geography": {
+      "annual": [
+        {
+          "year": 2023,
+          "global": 872000,
+          "us": 854494,
+          "intl": 17506
+        },
+        {
+          "year": 2024,
+          "global": 1476514,
+          "us": 1449671,
+          "intl": 26843
+        },
+        {
+          "year": 2025,
+          "global": 2347637,
+          "us": 2213648,
+          "intl": 133989
+        }
+      ],
+      "quarterly": [
+        {
+          "period": "2025Q1",
+          "global": 586010,
+          "us": 578692,
+          "intl": 7318
+        },
+        {
+          "period": "2025Q2",
+          "global": 544833,
+          "us": 537286,
+          "intl": 7547
+        },
+        {
+          "period": "2025Q3",
+          "global": 598976,
+          "us": 543523,
+          "intl": 55453
+        },
+        {
+          "period": "2025Q4",
+          "global": 617818,
+          "us": 554147,
+          "intl": 63671
+        },
+        {
+          "period": "2026Q1",
+          "global": 608104,
+          "us": 529909,
+          "intl": 78195
+        },
+        {
+          "period": "2026Q2",
+          "global": 753214,
+          "us": 621830,
+          "intl": 131384
+        },
+        {
+          "period": "2026Q3",
+          "global": 890373,
+          "us": 657089,
+          "intl": 233284
+        }
+      ],
+      "nine_months": {
+        "M9_2025": {
+          "global": 1729819,
+          "us": 1659501,
+          "intl": 70318
+        },
+        "M9_2026": {
+          "global": 2251691,
+          "us": 1808828,
+          "intl": 442863
+        }
+      },
+      "unit": "USD thousands; geographic revenue based on legal entity jurisdiction, not patient's citizenship or product; FY25/Q3 reopened, Q1/Q2 existing candidate source-linked figures."
+    },
+    "target": {
+      "amount": 1000000,
+      "unit": "USD thousands per year",
+      "announced": "2026-08-31",
+      "horizon_years": 3,
+      "interpretation": "Corporate path to annual international revenue within three years, approximately Aug2029; not stated FY2029 audited target or quarterly run-rate target.",
+      "source": "AUS_HIMS"
+    },
+    "eucalyptus": {
+      "preclose_billings_run_rate_floor": 450000,
+      "preclose_customers_floor": 775000,
+      "q3_approx_consolidated_revenue_share": 0.15,
+      "source": "EUC_ANN and prior G02_CAPITAL_ALLOCATION_ACQUISITIONS workpaper / Q3 management commentary",
+      "limit": "January annualized gross fulfilled billings (unaudited non-GAAP), cumulative customers who bought programs as of Feb2026; not recurring revenue, active subscribers, or comparable to HIMS GAAP sales. Approximate Q3 contribution not exact audited country disaggregation."
+    },
+    "zava": {
+      "customers_floor": 1300000,
+      "consultations_2024_approx": 2300000,
+      "source": "ZAVA",
+      "limit": "Announcement preclose. Active customers definition/cutoff not sufficiently precise to divide calendar consultations by number of active customers or sum with Eucalyptus customers."
+    },
+    "population": [
+      {
+        "name": "England",
+        "period": "2024",
+        "ages": "16+",
+        "method": "measured BMI HSE",
+        "excess_pct": 66,
+        "obesity_pct": 30,
+        "prior": {
+          "period": "1993",
+          "excess_pct": 53,
+          "obesity_pct": 15
+        },
+        "source": "UK_HSE"
+      },
+      {
+        "name": "Germany",
+        "period": "2019–2020",
+        "ages": "18+",
+        "method": "self-reported height/weight GEDA",
+        "excess_pct": 53.5,
+        "obesity_pct": 19,
+        "source": "DE_RKI"
+      },
+      {
+        "name": "Australia",
+        "period": "2022–2024",
+        "ages": "18+",
+        "method": "measured NHMS",
+        "excess_pct": 67,
+        "obesity_pct": 33,
+        "excess_count_approx": 13200000,
+        "source": "AU_AIHW",
+        "older_different_survey": {
+          "period": "2022",
+          "excess_pct": 65.8,
+          "obesity_pct": 31.7,
+          "prior_period": "2011–12",
+          "prior_excess_pct": 62.8,
+          "prior_obesity_pct": 27.5,
+          "source": "AU_ABS"
+        }
+      },
+      {
+        "name": "Canada",
+        "period": "2022–2024",
+        "ages": "18–79",
+        "method": "measured CHMS",
+        "excess_pct": 68,
+        "obesity_pct": 33,
+        "prior": {
+          "period": "2016–2019",
+          "excess_pct": 60,
+          "obesity_pct": 25
+        },
+        "source": "CA_CHMS"
+      }
+    ],
+    "docmorris": {
+      "H1_2026": {
+        "digital_services_external_revenue_chfm": 27.1,
+        "local_currency_growth_pct": 71.4,
+        "active_teleclinic_m": 1.5,
+        "active_pharmacy_m": 11.4,
+        "active_group_m": 12.9
+      },
+      "Q3_2026": {
+        "group_revenue_chfm": 327.4,
+        "group_external_revenue_chfm": 342.7,
+        "digital_services_external_revenue_chfm": 13.9,
+        "digital_services_growth_pct_local": 46.1,
+        "active_group_m": 13.1
+      },
+      "source": "DOCM_H1, DOCM_H1_RESULTS, DOCM_Q3",
+      "limit": "Digital Services combines TeleClinic, retail media and marketplace. External revenue different from accounting revenue. No standalone teleclinic margin, revenue or active customer comparability with HIMS subscribers, no currency conversion."
+    },
+    "pricing": {
+      "hims_canada_advertised_start_cad_month": 149,
+      "felix_ontario_advertised_cad_pen": 149,
+      "doktorabc_treatment_fee_eur": 49,
+      "doktorabc_medicine_advertised_start_eur": 44.99,
+      "mosh_weight_intro_aud": 249,
+      "mwlc_initial_consult_aud": 59.99,
+      "limit": "Observed advertised starting amounts, conditions differ; no normalized patient cost comparison, no HIMS realized revenue/wholesale margin inference."
+    },
+    "assumptions": {
+      "hypothetical_annual_recognized_revenue_per_active_equivalent_usd": [
+        600,
+        1200,
+        1800
+      ],
+      "incremental_margin_pct": [
+        10,
+        20,
+        30
+      ],
+      "normalized_population": 1000000,
+      "limit": "Illustrative reverse sensitivity only: arbitrary revenue and margin grid (round values), not calibrated pricing, forecast, TAM/SAM, clinical eligibility or estimated actual patients."
+    }
+  },
+  "calculations": [
+    {
+      "id": "FY2023.intl_share",
+      "formula": "100*intl/global",
+      "operands": {
+        "intl": 17506,
+        "global": 872000
+      },
+      "result": 2.0075688073394495,
+      "unit": "percent",
+      "period": "FY2023",
+      "limit": "Geographic entity revenue, not country-specific margin or customer location."
+    },
+    {
+      "id": "FY2024.intl_share",
+      "formula": "100*intl/global",
+      "operands": {
+        "intl": 26843,
+        "global": 1476514
+      },
+      "result": 1.817998339331696,
+      "unit": "percent",
+      "period": "FY2024",
+      "limit": "Geographic entity revenue, not country-specific margin or customer location."
+    },
+    {
+      "id": "FY2025.intl_share",
+      "formula": "100*intl/global",
+      "operands": {
+        "intl": 133989,
+        "global": 2347637
+      },
+      "result": 5.707398545856962,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Geographic entity revenue, not country-specific margin or customer location."
+    },
+    {
+      "id": "2025Q1.intl_share",
+      "formula": "100*intl/global",
+      "operands": {
+        "intl": 7318,
+        "global": 586010
+      },
+      "result": 1.2487841504411188,
+      "unit": "percent",
+      "period": "2025Q1",
+      "limit": "Geographic entity revenue, not country-specific margin or customer location."
+    },
+    {
+      "id": "2025Q2.intl_share",
+      "formula": "100*intl/global",
+      "operands": {
+        "intl": 7547,
+        "global": 544833
+      },
+      "result": 1.3851950964791047,
+      "unit": "percent",
+      "period": "2025Q2",
+      "limit": "Geographic entity revenue, not country-specific margin or customer location."
+    },
+    {
+      "id": "2025Q3.intl_share",
+      "formula": "100*intl/global",
+      "operands": {
+        "intl": 55453,
+        "global": 598976
+      },
+      "result": 9.257966930227589,
+      "unit": "percent",
+      "period": "2025Q3",
+      "limit": "Geographic entity revenue, not country-specific margin or customer location."
+    },
+    {
+      "id": "2025Q4.intl_share",
+      "formula": "100*intl/global",
+      "operands": {
+        "intl": 63671,
+        "global": 617818
+      },
+      "result": 10.3057858463172,
+      "unit": "percent",
+      "period": "2025Q4",
+      "limit": "Geographic entity revenue, not country-specific margin or customer location."
+    },
+    {
+      "id": "2026Q1.intl_share",
+      "formula": "100*intl/global",
+      "operands": {
+        "intl": 78195,
+        "global": 608104
+      },
+      "result": 12.858820201807585,
+      "unit": "percent",
+      "period": "2026Q1",
+      "limit": "Geographic entity revenue, not country-specific margin or customer location."
+    },
+    {
+      "id": "2026Q2.intl_share",
+      "formula": "100*intl/global",
+      "operands": {
+        "intl": 131384,
+        "global": 753214
+      },
+      "result": 17.443117095539915,
+      "unit": "percent",
+      "period": "2026Q2",
+      "limit": "Geographic entity revenue, not country-specific margin or customer location."
+    },
+    {
+      "id": "2026Q3.intl_share",
+      "formula": "100*intl/global",
+      "operands": {
+        "intl": 233284,
+        "global": 890373
+      },
+      "result": 26.200704648501247,
+      "unit": "percent",
+      "period": "2026Q3",
+      "limit": "Geographic entity revenue, not country-specific margin or customer location."
+    },
+    {
+      "id": "FY2024.intl_yoy",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 26843,
+        "prior": 17506
+      },
+      "result": 53.33599908602764,
+      "unit": "percent",
+      "period": "FY2024",
+      "limit": "Reported growth with acquisitions and FX, not organic."
+    },
+    {
+      "id": "FY2025.intl_yoy",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 133989,
+        "prior": 26843
+      },
+      "result": 399.1580672801103,
+      "unit": "percent",
+      "period": "FY2025",
+      "limit": "Reported growth with acquisitions and FX, not organic."
+    },
+    {
+      "id": "2026Q1.intl_increment",
+      "formula": "current-prior",
+      "operands": {
+        "current": 78195,
+        "prior": 7318
+      },
+      "result": 70877,
+      "unit": "USD thousands",
+      "period": "2026Q1",
+      "limit": "Reported same-quarter growth, changing perimeter."
+    },
+    {
+      "id": "2026Q1.intl_yoy",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 78195,
+        "prior": 7318
+      },
+      "result": 968.5296529106314,
+      "unit": "percent",
+      "period": "2026Q1",
+      "limit": "Reported not organic."
+    },
+    {
+      "id": "2026Q1.intl_share_growth",
+      "formula": "100*intl_increment/global_increment",
+      "operands": {
+        "intl_increment": 70877,
+        "global_increment": 22094
+      },
+      "result": 320.7975015841405,
+      "unit": "percent",
+      "period": "2026Q1",
+      "limit": "Can exceed 100% if US declines; not share of existing revenue."
+    },
+    {
+      "id": "2026Q2.intl_increment",
+      "formula": "current-prior",
+      "operands": {
+        "current": 131384,
+        "prior": 7547
+      },
+      "result": 123837,
+      "unit": "USD thousands",
+      "period": "2026Q2",
+      "limit": "Reported same-quarter growth, changing perimeter."
+    },
+    {
+      "id": "2026Q2.intl_yoy",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 131384,
+        "prior": 7547
+      },
+      "result": 1640.8771697363188,
+      "unit": "percent",
+      "period": "2026Q2",
+      "limit": "Reported not organic."
+    },
+    {
+      "id": "2026Q2.intl_share_growth",
+      "formula": "100*intl_increment/global_increment",
+      "operands": {
+        "intl_increment": 123837,
+        "global_increment": 208381
+      },
+      "result": 59.42816283634304,
+      "unit": "percent",
+      "period": "2026Q2",
+      "limit": "Can exceed 100% if US declines; not share of existing revenue."
+    },
+    {
+      "id": "2026Q3.intl_increment",
+      "formula": "current-prior",
+      "operands": {
+        "current": 233284,
+        "prior": 55453
+      },
+      "result": 177831,
+      "unit": "USD thousands",
+      "period": "2026Q3",
+      "limit": "Reported same-quarter growth, changing perimeter."
+    },
+    {
+      "id": "2026Q3.intl_yoy",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 233284,
+        "prior": 55453
+      },
+      "result": 320.68778965971177,
+      "unit": "percent",
+      "period": "2026Q3",
+      "limit": "Reported not organic."
+    },
+    {
+      "id": "2026Q3.intl_share_growth",
+      "formula": "100*intl_increment/global_increment",
+      "operands": {
+        "intl_increment": 177831,
+        "global_increment": 291397
+      },
+      "result": 61.02705244048497,
+      "unit": "percent",
+      "period": "2026Q3",
+      "limit": "Can exceed 100% if US declines; not share of existing revenue."
+    },
+    {
+      "id": "TTM_Q3_2026.intl",
+      "formula": "FY25_intl+M9_26_intl-M9_25_intl",
+      "operands": {
+        "FY25_intl": 133989,
+        "M9_26_intl": 442863,
+        "M9_25_intl": 70318
+      },
+      "result": 506534,
+      "unit": "USD thousands",
+      "period": "TTM Sep2026",
+      "limit": "Actual consolidated trailing 12 months; includes partial acquisition consolidation."
+    },
+    {
+      "id": "TTM_Q3_2026.global",
+      "formula": "FY25_global+M9_26_global-M9_25_global",
+      "operands": {
+        "FY25_global": 2347637,
+        "M9_26_global": 2251691,
+        "M9_25_global": 1729819
+      },
+      "result": 2869509,
+      "unit": "USD thousands",
+      "period": "TTM Sep2026",
+      "limit": "Actual, reported perimeter."
+    },
+    {
+      "id": "TTM_Q3_2026.intl_share",
+      "formula": "100*intl/global",
+      "operands": {
+        "intl": 506534,
+        "global": 2869509
+      },
+      "result": 17.65228824861675,
+      "unit": "percent",
+      "period": "TTM Sep2026",
+      "limit": "Not country-specific."
+    },
+    {
+      "id": "Q3_2026.intl_annualized",
+      "formula": "quarter*4",
+      "operands": {
+        "quarter": 233284,
+        "quarters": 4
+      },
+      "result": 933136,
+      "unit": "USD thousands per year",
+      "period": "Q3 Sep2026 static",
+      "limit": "Mechanical run-rate of GAAP revenue, not full-year realized or target achievement; no seasonality adjustment."
+    },
+    {
+      "id": "target.ttm_pct",
+      "formula": "100*ttm/target",
+      "operands": {
+        "ttm": 506534,
+        "target": 1000000
+      },
+      "result": 50.6534,
+      "unit": "percent",
+      "period": "Sep2026",
+      "limit": "Relative scale, not probability of achievement."
+    },
+    {
+      "id": "target.run_rate_pct",
+      "formula": "100*annualized_q3/target",
+      "operands": {
+        "annualized_q3": 933136,
+        "target": 1000000
+      },
+      "result": 93.3136,
+      "unit": "percent",
+      "period": "Sep2026",
+      "limit": "Annualized single quarter, not full-year attainment."
+    },
+    {
+      "id": "target.ttm_gap",
+      "formula": "target-ttm",
+      "operands": {
+        "target": 1000000,
+        "ttm": 506534
+      },
+      "result": 493466,
+      "unit": "USD thousands per year",
+      "period": "Sep2026",
+      "limit": "Incremental annual recognized revenue relative to trailing base."
+    },
+    {
+      "id": "target.run_rate_gap",
+      "formula": "target-annualized_q3",
+      "operands": {
+        "target": 1000000,
+        "annualized_q3": 933136
+      },
+      "result": 66864,
+      "unit": "USD thousands per year",
+      "period": "Sep2026",
+      "limit": "Annualization comparison only."
+    },
+    {
+      "id": "target.quarter_equivalent",
+      "formula": "target/4",
+      "operands": {
+        "target": 1000000,
+        "quarters": 4
+      },
+      "result": 250000,
+      "unit": "USD thousands per quarter",
+      "period": "Static target equivalent",
+      "limit": "No seasonality, not quarterly guidance."
+    },
+    {
+      "id": "target.quarter_increase_pct",
+      "formula": "100*(target/(4*q3)-1)",
+      "operands": {
+        "target": 1000000,
+        "q3": 233284
+      },
+      "result": 7.165514994598854,
+      "unit": "percent",
+      "period": "Sep2026",
+      "limit": "Increase needed in quarter to equal target mechanically annualized."
+    },
+    {
+      "id": "target.three_year_cagr_from_ttm",
+      "formula": "100*((target/ttm)^(1/3)-1)",
+      "operands": {
+        "target": 1000000,
+        "ttm": 506534,
+        "years": 3
+      },
+      "result": 25.4480166398378,
+      "unit": "percent per year",
+      "period": "Illustrative three-year horizon from Sep2026",
+      "limit": "Not exact corporate deadline CAGR; simple constant growth from observed Sep2026 TTM."
+    },
+    {
+      "id": "target.three_year_cagr_from_run_rate",
+      "formula": "100*((target/run_rate)^(1/3)-1)",
+      "operands": {
+        "target": 1000000,
+        "run_rate": 933136,
+        "years": 3
+      },
+      "result": 2.333623401656193,
+      "unit": "percent per year",
+      "period": "Illustrative three-year horizon from Sep2026",
+      "limit": "Run-rate base, not full-year CAGR or forecast."
+    },
+    {
+      "id": "Q3_2026.eucalyptus_approx_contribution",
+      "formula": "global*approx_share",
+      "operands": {
+        "global": 890373,
+        "approx_share": 0.15
+      },
+      "result": 133555.94999999998,
+      "unit": "USD thousands",
+      "period": "Q3 2026",
+      "limit": "Approximate management indication; not exact country or business-level GAAP accounts."
+    },
+    {
+      "id": "Q3_2026.eucalyptus_share_of_intl_conditional",
+      "formula": "100*approx_contribution/intl",
+      "operands": {
+        "approx_contribution": 133555.94999999998,
+        "intl": 233284
+      },
+      "result": 57.25036864937157,
+      "unit": "percent",
+      "period": "Q3 2026",
+      "limit": "Conditional on approximate contribution all booked outside US, consistent with disclosed operations; not exact measure."
+    },
+    {
+      "id": "Q3_2026.intl_ex_eucalyptus_proxy",
+      "formula": "intl-approx_contribution",
+      "operands": {
+        "intl": 233284,
+        "approx_contribution": 133555.94999999998
+      },
+      "result": 99728.05000000002,
+      "unit": "USD thousands",
+      "period": "Q3 2026",
+      "limit": "Conditional approximation, includes all other acquired businesses, FX and perimeter changes; not organic."
+    },
+    {
+      "id": "england.overweight_only",
+      "formula": "excess-obesity",
+      "operands": {
+        "excess": 66,
+        "obesity": 30
+      },
+      "result": 36,
+      "unit": "percentage points",
+      "period": "2024",
+      "limit": "Same survey only; difference of rounded shares."
+    },
+    {
+      "id": "england.excess_per_million",
+      "formula": "population*pct/100",
+      "operands": {
+        "population": 1000000,
+        "pct": 66
+      },
+      "result": 660000,
+      "unit": "people per hypothetical million in survey age range",
+      "period": "2024",
+      "limit": "Standardized descriptive prevalence, not actual market size or clinically eligible patients."
+    },
+    {
+      "id": "england.obesity_per_million",
+      "formula": "population*pct/100",
+      "operands": {
+        "population": 1000000,
+        "pct": 30
+      },
+      "result": 300000,
+      "unit": "people per hypothetical million in survey age range",
+      "period": "2024",
+      "limit": "Standardized descriptive prevalence, not actual market size or clinically eligible patients."
+    },
+    {
+      "id": "england.excess_change_pp",
+      "formula": "current-prior",
+      "operands": {
+        "current": 66,
+        "prior": 53
+      },
+      "result": 13,
+      "unit": "pp",
+      "period": "1993 to 2024",
+      "limit": "Within source historical survey series; no forecast."
+    },
+    {
+      "id": "england.obesity_change_pp",
+      "formula": "current-prior",
+      "operands": {
+        "current": 30,
+        "prior": 15
+      },
+      "result": 15,
+      "unit": "pp",
+      "period": "1993 to 2024",
+      "limit": "Within source historical survey series; no forecast."
+    },
+    {
+      "id": "germany.overweight_only",
+      "formula": "excess-obesity",
+      "operands": {
+        "excess": 53.5,
+        "obesity": 19
+      },
+      "result": 34.5,
+      "unit": "percentage points",
+      "period": "2019–2020",
+      "limit": "Same survey only; difference of rounded shares."
+    },
+    {
+      "id": "germany.excess_per_million",
+      "formula": "population*pct/100",
+      "operands": {
+        "population": 1000000,
+        "pct": 53.5
+      },
+      "result": 535000,
+      "unit": "people per hypothetical million in survey age range",
+      "period": "2019–2020",
+      "limit": "Standardized descriptive prevalence, not actual market size or clinically eligible patients."
+    },
+    {
+      "id": "germany.obesity_per_million",
+      "formula": "population*pct/100",
+      "operands": {
+        "population": 1000000,
+        "pct": 19
+      },
+      "result": 190000,
+      "unit": "people per hypothetical million in survey age range",
+      "period": "2019–2020",
+      "limit": "Standardized descriptive prevalence, not actual market size or clinically eligible patients."
+    },
+    {
+      "id": "australia.overweight_only",
+      "formula": "excess-obesity",
+      "operands": {
+        "excess": 67,
+        "obesity": 33
+      },
+      "result": 34,
+      "unit": "percentage points",
+      "period": "2022–2024",
+      "limit": "Same survey only; difference of rounded shares."
+    },
+    {
+      "id": "australia.excess_per_million",
+      "formula": "population*pct/100",
+      "operands": {
+        "population": 1000000,
+        "pct": 67
+      },
+      "result": 670000,
+      "unit": "people per hypothetical million in survey age range",
+      "period": "2022–2024",
+      "limit": "Standardized descriptive prevalence, not actual market size or clinically eligible patients."
+    },
+    {
+      "id": "australia.obesity_per_million",
+      "formula": "population*pct/100",
+      "operands": {
+        "population": 1000000,
+        "pct": 33
+      },
+      "result": 330000,
+      "unit": "people per hypothetical million in survey age range",
+      "period": "2022–2024",
+      "limit": "Standardized descriptive prevalence, not actual market size or clinically eligible patients."
+    },
+    {
+      "id": "canada.overweight_only",
+      "formula": "excess-obesity",
+      "operands": {
+        "excess": 68,
+        "obesity": 33
+      },
+      "result": 35,
+      "unit": "percentage points",
+      "period": "2022–2024",
+      "limit": "Same survey only; difference of rounded shares."
+    },
+    {
+      "id": "canada.excess_per_million",
+      "formula": "population*pct/100",
+      "operands": {
+        "population": 1000000,
+        "pct": 68
+      },
+      "result": 680000,
+      "unit": "people per hypothetical million in survey age range",
+      "period": "2022–2024",
+      "limit": "Standardized descriptive prevalence, not actual market size or clinically eligible patients."
+    },
+    {
+      "id": "canada.obesity_per_million",
+      "formula": "population*pct/100",
+      "operands": {
+        "population": 1000000,
+        "pct": 33
+      },
+      "result": 330000,
+      "unit": "people per hypothetical million in survey age range",
+      "period": "2022–2024",
+      "limit": "Standardized descriptive prevalence, not actual market size or clinically eligible patients."
+    },
+    {
+      "id": "canada.excess_change_pp",
+      "formula": "current-prior",
+      "operands": {
+        "current": 68,
+        "prior": 60
+      },
+      "result": 8,
+      "unit": "pp",
+      "period": "2016–2019 to 2022–2024",
+      "limit": "Within source historical survey series; no forecast."
+    },
+    {
+      "id": "canada.obesity_change_pp",
+      "formula": "current-prior",
+      "operands": {
+        "current": 33,
+        "prior": 25
+      },
+      "result": 8,
+      "unit": "pp",
+      "period": "2016–2019 to 2022–2024",
+      "limit": "Within source historical survey series; no forecast."
+    },
+    {
+      "id": "australia.obesity_count_approx",
+      "formula": "excess_count*obesity_pct/excess_pct",
+      "operands": {
+        "excess_count": 13200000,
+        "obesity_pct": 33,
+        "excess_pct": 67
+      },
+      "result": 6501492.537313432,
+      "unit": "people approximate",
+      "period": "2022–24",
+      "limit": "Derived from rounded survey shares and approximate count, not separate reported population count or SAM."
+    },
+    {
+      "id": "target.active_equivalents_600",
+      "formula": "target_usd/annual_revenue_per_equivalent",
+      "operands": {
+        "target_usd": 1000000000,
+        "annual_revenue_per_equivalent": 600
+      },
+      "result": 1666666.6666666667,
+      "unit": "annual active customer-equivalents",
+      "period": "Illustrative",
+      "limit": "Not unique persons, subscribers or validated revenue per customer; GAAP recognized revenue assumption may differ from gross transaction volume."
+    },
+    {
+      "id": "target.incremental_equivalents_600",
+      "formula": "(target-ttm)*1000/per",
+      "operands": {
+        "target": 1000000,
+        "ttm": 506534,
+        "per": 600
+      },
+      "result": 822443.3333333334,
+      "unit": "incremental annual active customer-equivalents",
+      "period": "Illustrative",
+      "limit": "Holding current annual recognized base constant; not actual demand or required new customers."
+    },
+    {
+      "id": "target.active_equivalents_1200",
+      "formula": "target_usd/annual_revenue_per_equivalent",
+      "operands": {
+        "target_usd": 1000000000,
+        "annual_revenue_per_equivalent": 1200
+      },
+      "result": 833333.3333333334,
+      "unit": "annual active customer-equivalents",
+      "period": "Illustrative",
+      "limit": "Not unique persons, subscribers or validated revenue per customer; GAAP recognized revenue assumption may differ from gross transaction volume."
+    },
+    {
+      "id": "target.incremental_equivalents_1200",
+      "formula": "(target-ttm)*1000/per",
+      "operands": {
+        "target": 1000000,
+        "ttm": 506534,
+        "per": 1200
+      },
+      "result": 411221.6666666667,
+      "unit": "incremental annual active customer-equivalents",
+      "period": "Illustrative",
+      "limit": "Holding current annual recognized base constant; not actual demand or required new customers."
+    },
+    {
+      "id": "target.active_equivalents_1800",
+      "formula": "target_usd/annual_revenue_per_equivalent",
+      "operands": {
+        "target_usd": 1000000000,
+        "annual_revenue_per_equivalent": 1800
+      },
+      "result": 555555.5555555555,
+      "unit": "annual active customer-equivalents",
+      "period": "Illustrative",
+      "limit": "Not unique persons, subscribers or validated revenue per customer; GAAP recognized revenue assumption may differ from gross transaction volume."
+    },
+    {
+      "id": "target.incremental_equivalents_1800",
+      "formula": "(target-ttm)*1000/per",
+      "operands": {
+        "target": 1000000,
+        "ttm": 506534,
+        "per": 1800
+      },
+      "result": 274147.77777777775,
+      "unit": "incremental annual active customer-equivalents",
+      "period": "Illustrative",
+      "limit": "Holding current annual recognized base constant; not actual demand or required new customers."
+    },
+    {
+      "id": "target.incremental_contribution_10",
+      "formula": "(target-ttm)*margin/100",
+      "operands": {
+        "target": 1000000,
+        "ttm": 506534,
+        "margin": 10
+      },
+      "result": 49346.6,
+      "unit": "USD thousands per year",
+      "period": "Illustrative",
+      "limit": "Contribution after directly attributable costs before shared costs/capital, not operating profit or cash flow."
+    },
+    {
+      "id": "target.incremental_contribution_20",
+      "formula": "(target-ttm)*margin/100",
+      "operands": {
+        "target": 1000000,
+        "ttm": 506534,
+        "margin": 20
+      },
+      "result": 98693.2,
+      "unit": "USD thousands per year",
+      "period": "Illustrative",
+      "limit": "Contribution after directly attributable costs before shared costs/capital, not operating profit or cash flow."
+    },
+    {
+      "id": "target.incremental_contribution_30",
+      "formula": "(target-ttm)*margin/100",
+      "operands": {
+        "target": 1000000,
+        "ttm": 506534,
+        "margin": 30
+      },
+      "result": 148039.8,
+      "unit": "USD thousands per year",
+      "period": "Illustrative",
+      "limit": "Contribution after directly attributable costs before shared costs/capital, not operating profit or cash flow."
+    },
+    {
+      "id": "docmorris.H1_teleclinic_share_of_active",
+      "formula": "100*teleclinic/group",
+      "operands": {
+        "teleclinic": 1.5,
+        "group": 12.9
+      },
+      "result": 11.627906976744185,
+      "unit": "percent",
+      "period": "Jun2026",
+      "limit": "Provider's aggregate active metric, not HIMS subscribers or market share."
+    },
+    {
+      "id": "docmorris.Q3_digital_services_share_external",
+      "formula": "100*digital_services_external/group_external",
+      "operands": {
+        "digital_services_external": 13.9,
+        "group_external": 342.7
+      },
+      "result": 4.05602567843595,
+      "unit": "percent",
+      "period": "Q3 2026",
+      "limit": "External revenue denominator consistently used; not telemedicine-only margin or segment market share."
+    }
+  ],
+  "checks": {
+    "FY2023_geography": true,
+    "FY2024_geography": true,
+    "FY2025_geography": true,
+    "2025Q1_geography": true,
+    "2025Q2_geography": true,
+    "2025Q3_geography": true,
+    "2025Q4_geography": true,
+    "2026Q1_geography": true,
+    "2026Q2_geography": true,
+    "2026Q3_geography": true,
+    "M9_2025_quarters_match": true,
+    "M9_2026_quarters_match": true,
+    "docmorris_H1_active_sum": true,
+    "FY25_quarter_sum": true,
+    "ttm_quarter_sum": true,
+    "unique_calculation_ids": true
+  },
+  "markets": [
+    {
+      "country": "UK (England for public health data)",
+      "hims": "Legacy UK presence; ZAVA completion July2025, Eucalyptus from June2026. Rebranding/local integration not independently enumerated.",
+      "competition": [
+        {
+          "name": "Boots Online Doctor",
+          "scope": "Private treatment plus coaching; retail and digital distribution.",
+          "source": "UK_BOOTS"
+        },
+        {
+          "name": "MedExpress",
+          "scope": "Online prescribing and fulfillment spanning weight, hair and sexual health.",
+          "source": "UK_MEDEXPRESS"
+        },
+        {
+          "name": "NHS England",
+          "scope": "Public substitute for eligible cohorts; phased commissioning.",
+          "source": "UK_NHS"
+        }
+      ],
+      "payer": "NHS prioritises 220,000 people over first three years of rollout; not actual prescriptions or total eligible. Private care may fill waiting/access gaps, but public expansion can substitute.",
+      "sources": [
+        "ZAVA",
+        "EUC_CLOSE",
+        "UK_GUIDE",
+        "UK_HSE"
+      ],
+      "implication": "Test private affordability, conversion, retention and channel margin; don't transfer US subscription ARPU.",
+      "gap": "Country revenue, private DTC market denominator, competitor financials and leadership not fully established; England survey cannot be expanded to all UK automatically."
+    },
+    {
+      "country": "Germany",
+      "hims": "ZAVA plus Eucalyptus operations; company intends category expansion, not confirmed market share.",
+      "competition": [
+        {
+          "name": "DoktorABC",
+          "scope": "Online prescriber assessment, pharmacy delivery/pickup, multiple overlapping conditions. Posted treatment fee separate from medicine.",
+          "source": "DE_DOKTORABC"
+        },
+        {
+          "name": "TeleClinic / DocMorris (SIX: DOCM)",
+          "scope": "General telemedicine and online pharmacy ecosystem, insurance relationships and marketplace; partial substitute. Reported active TeleClinic 1.5m June2026; group Digital Services not TeleClinic alone.",
+          "source": "DOCM_H1"
+        }
+      ],
+      "payer": "GKV statutory exclusion for weight-reduction Wegovy/tirzepatide, not all approved uses or every private coverage contract. May favour self-pay channels but lowers affordability.",
+      "sources": [
+        "ZAVA",
+        "EUC_CLOSE",
+        "DE_GBA_W",
+        "DE_GBA_T",
+        "DE_GBA_GENERAL",
+        "DE_RKI",
+        "DOCM_Q3"
+      ],
+      "implication": "Both demand and ability to monetize constrained by reimbursement, price competition and local pharmacy/prescribing arrangement. Compare contribution, not total pharma orders.",
+      "gap": "2022 publication GEDA 2019–20 self-report; newer exact harmonized survey data not established. No verified DTC share or country P&L. Direct DocMorris standalone slide screenshot unavailable; use official release segment metrics only."
+    },
+    {
+      "country": "Australia",
+      "hims": "Eucalyptus acquired June; Pilot renamed Hims Aug31 and Juniper Hers Oct12. Existing business converted to brand, not automatic new customers. Tim Doyle international SVP, Gus Wood GM, Matt Vickers CMO named in August release.",
+      "competition": [
+        {
+          "name": "Mosh",
+          "scope": "Digital multispecialty treatment, follow-up, pharmacy delivery. Initial promotional offer not comparable to recurring net price; customer/subscriber descriptions not independently reconciled.",
+          "source": "AU_MOSH"
+        },
+        {
+          "name": "My Weight Loss Clinic",
+          "scope": "Clinician-led phone/video care; eligible Medicare rebates/bulk billing, separate pharmacy purchases.",
+          "source": "AU_MWLC"
+        }
+      ],
+      "payer": "Access and rebate eligibility vary; no assertion of universal Medicare/PBS coverage. TGA broadly restricts public prescription-drug advertising including indirect promotion.",
+      "sources": [
+        "AUS_HIMS",
+        "AUS_HERS",
+        "AU_AIHW",
+        "AU_TGA"
+      ],
+      "implication": "Rebranding may affect churn, conversion, cost of acquisition; measure same-cohort data after transition and marketing under local rules. Large clinical-need pool is not all paying demand.",
+      "gap": "No country-level consolidated margin or private market share, no independent current operating utilization or measured integration return."
+    },
+    {
+      "country": "Canada",
+      "hims": "Livewell acquired by Dec4 2025; branded and generic access expanded May2026, Eucalyptus adds acquired footprint.",
+      "competition": [
+        {
+          "name": "Felix Health",
+          "scope": "Online health platform with generic access, advertised CAD149 per pen for selected strengths in Ontario after support program discounts.",
+          "source": "CA_FELIX"
+        }
+      ],
+      "payer": "Generic competition and savings programs may reduce cost barrier but compress revenue per treatment and/or supplier costs; no universal coverage inference. Health Canada approval/market status verified for multiple manufacturers. Apotex ANDS reference Ozempic; don't infer all labels or clinical eligibility.",
+      "sources": [
+        "LIVEWELL",
+        "EUC_CLOSE",
+        "CA_HIMS",
+        "CA_NOVO",
+        "CA_HC_DR",
+        "CA_HC_APO",
+        "CA_HC_NOC",
+        "CA_HC_SANDOZ",
+        "CA_CHMS"
+      ],
+      "implication": "Same starting numerical price in different units is evidence of competitive offers, not like-for-like superiority. Generic access not exclusive. Track net retained contribution and treatment persistency.",
+      "gap": "Province-specific payer/eligibility mix, pharmacy margins and country P&L not retrieved; generic adoption and label-specific authorized use must remain conditional."
+    },
+    {
+      "country": "France, Ireland, Spain, Japan",
+      "hims": "June2026 corporate footprint; ZAVA France/Ireland, Eucalyptus Japan and Ireland per 10-Q. Spain growing presence stated in June release, route and launch scope not established.",
+      "competition": [],
+      "sources": [
+        "ZAVA",
+        "EUC_CLOSE",
+        "Q3"
+      ],
+      "implication": "Do not infer maturity, revenue or local legal compliance from broad presence.",
+      "gap": "Material open residual for local competitors, payer systems, local specialty exposure and leadership; no market-size estimate in this iteration."
+    }
+  ],
+  "findings": [
+    {
+      "id": "G02-INT-01",
+      "chapters": [
+        "2.2",
+        "2.4",
+        "8.2"
+      ],
+      "finding": "Dated acquisitions and rebrands establish current international footprint; 2024 UK subscriber-driven growth contrasted with 2025–26 M&A-driven geographic expansion. HIMS reports geography by entity jurisdiction. No separate attribution by customer nationality or country margin.",
+      "action": "Integrate geography table and TTM bridge; use acquisition and FX qualifiers."
+    },
+    {
+      "id": "G02-INT-02",
+      "chapters": [
+        "3.7",
+        "3.8",
+        "8.1"
+      ],
+      "finding": "Independent official surveys show substantial need in four geographies but age coverage, method and years differ. Australian NHMS reports 13.2m excess-weight adults. Historical within-source trends contextualize need; no robust private telehealth sector TAM/SAM/SOM or forecast. No conversion by assuming all need buys treatment.",
+      "action": "Use prevalence and conditional customer-equivalent hurdle, not a fictional revenue market size. Add age/method definitions."
+    },
+    {
+      "id": "G02-INT-03",
+      "chapters": [
+        "3.13",
+        "3.14",
+        "4.5",
+        "11.1"
+      ],
+      "finding": "Local competition and payer/advertising restrictions differ materially. UK public rollout can substitute; German self-pay exclusions limit affordability, Australia advertising restricts channels, Canada generic supplier and platform competition limits exclusivity. Public peer DocMorris adds comparative scale evidence without conflating Digital Services with TeleClinic.",
+      "action": "Add individual comparator rows, dates and denominators; maintain no claims of homogeneous CAC/ROIC/market share."
+    },
+    {
+      "id": "G02-INT-04",
+      "chapters": [
+        "5.2",
+        "7.7",
+        "8.2",
+        "9.1"
+      ],
+      "finding": "Eucalyptus preclose >450m USD run-rate was unaudited annualized January gross fulfilled billings, not GAAP revenue or contractual recurring ARR. HIMS 10-Q distinguishes principal arrangements from agent platform arrangements. Annualized Q3 recognized revenue cannot be used to calculate growth against preclose gross billings. Customers who have ever purchased a program cannot be added to ZAVA active customers or HIMS current subscribers.",
+      "action": "Require gross-to-net accounting and same-perimeter reconciliation before comparing acquisition growth, revenue per customer, margins or applying peer multiples; no automatic cost/revenue reclassification."
+    },
+    {
+      "id": "G02-INT-05",
+      "chapters": [
+        "6.7",
+        "7.8",
+        "8.5"
+      ],
+      "finding": "August31 target of 1bn USD annual international revenue within three years is now measurable against trailing 12 months and mechanical Q3 annualization. Large difference between bases reflects recent M&A. A revenue target near the annualized quarter does not prove annual attainment, profit, reinvestment return or sufficient cash.",
+      "action": "Monitor actual annual recognized revenue, local organic growth, retention, gross-to-net mix, integration costs and capital returns. Keep model unchanged."
+    }
+  ],
+  "handoff": [
+    "Add international section into §§2.4,3.7–3.15,7.8,8.2,11.1, using fixed chapter structure and exact accounting definitions.",
+    "G03 must separate GAAP recognized sales from gross billings and principal/agent changes before comparing Eucalyptus margins or revenues. Revenue-per-customer and margin grid are sensitivity assumptions, not revised QA11 inputs.",
+    "C08 remains open for France/Ireland/Spain/Japan and local executive/peer analysis, country-specific recognized revenue/margins, actual payer mix and robust private-service market denominator. Full original DocMorris PDF slide not verified; direct screenshot inaccessible.",
+    "Next research: remaining markets with proportionate coverage and dated consensus to test C12; then integration subject to independent G01 decision."
+  ],
+  "limitations": [
+    "National epidemiological estimates not clinically eligible pool or addressable revenue; different survey ages, years and measurement. No comparable, independently validated DTC sector market-size forecast recovered; no invented TAM/SAM/SOM.",
+    "Issuer/company landing pages are commercial claims, not independent proof of outcomes, margins, pricing superiority or active subscriber counts. Prices use different units and scopes, no purchasing guidance.",
+    "No country allocation of revenue/profit beyond US/rest of world, product/country gross-to-net bridge or organic FX decomposition. Quarter-level annualization and all scenario sensitivities illustrative.",
+    "Sources largely official indexed HTML, selected primary original HTML inspected; no new archival SHA256. DocMorris mirrored PDF screenshot failed, standalone slide numbers excluded. Do not assert comprehensive current legal diligence or independent gate decision."
+  ],
+  "gate": "pending",
+  "report": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}

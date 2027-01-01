@@ -1,0 +1,43 @@
+// Deterministic main income diagram, using reconciled quarterly GAAP inputs.
+export function renderPrimary(p,q){
+ const ck=(ok,msg)=>{if(!ok)throw Error(msg)},sum=a=>a.reduce((s,v)=>s+v.value,0);
+ ck(q&&q.id==="2026Q3"&&q.revenue===p.revenue&&q.prior_revenue===p.prior_revenue&&q.cogs===p.cogs&&q.gross===p.gross&&q.opex===p.opex_total&&q.ebit===p.ebit&&q.other_total===p.other_income&&q.pretax===p.pretax&&q.tax_benefit===p.tax_benefit&&q.net===p.net,"primary detail mismatch");
+ ck(q.geography.every((s,i)=>s.label===p.sources[i].label&&s.value===p.sources[i].value&&s.prior===p.sources[i].prior)&&q.geography.length===p.sources.length&&q.functions.every((s,i)=>s.label===p.opex[i].label&&s.value===p.opex[i].value)&&q.functions.length===p.opex.length,"partition mismatch");
+ ck(Number.isSafeInteger(q.cac)&&q.cac>0&&q.cac<=q.functions[0].value,"CAC subset");
+ ck(sum(q.nonop)===q.other_total&&q.nonop.length===3&&q.nonop.every(x=>Number.isSafeInteger(x.value))&&q.ebit+q.other_total===q.pretax&&q.pretax+q.tax_benefit===q.net,"signed bridge");
+ ck(sum(p.sources)===p.revenue&&p.revenue-p.cogs===p.gross&&sum(p.opex)===p.opex_total&&p.gross-p.opex_total===p.ebit&&p.ebit<0&&p.net<0,"operating identity");
+ const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c])),N=x=>String(+x.toFixed(5)),f=x=>Math.abs(x).toFixed(1).replace(".",","),m=x=>(x<0?"−":"")+f(x/1000),sg=x=>(x<0?"−":x>0?"+":"")+f(x/1000),pct=(x,t)=>(x<0?"−":"")+f(x/t*100)+"%",yoy=(x,t)=>(x<t?"−":"+")+f((x/t-1)*100)+"% interanual";
+ const C={navy:"#0B2447",blue:"#28558C",blue2:"#538CB2",bf:"#849BC1",green:"#167A50",gf:"#83BC9C",red:"#B42534",rf:"#D9949C",muted:"#52677A",line:"#D8E1EA",gold:"#AA8544",ink:"#253B52"};
+ const T=(x,y,s,o={})=>`<text x="${N(x)}" y="${N(y)}" font-size="${o.size||20}" font-weight="${o.bold?700:400}" text-anchor="${o.anchor||"start"}" fill="${o.color||C.ink}">${E(s)}</text>`;
+ const R=(x,y,w,h,fill,rx=0)=>`<rect x="${N(x)}" y="${N(y)}" width="${N(w)}" height="${N(h)}" fill="${fill}" rx="${rx}"/>`,rule=y=>`<path d="M24 ${y}H1176" stroke="${C.line}" stroke-width="1.5"/>`;
+ const node=(x,y,v,k,color)=>R(x,y,18,v*k,color,1);
+ const band=(x1,y1,x2,y2,v,k,color,name,gap=false)=>{const h=v*k,b=(x1+x2)/2;ck(v>0&&h>0&&x2>x1,"invalid ribbon");return `<path data-amount-thousands="${v}" data-scale="${k}" data-thickness="${N(h)}" d="M${N(x1)} ${N(y1)} C${N(b)} ${N(y1)},${N(b)} ${N(y2)},${N(x2)} ${N(y2)} L${N(x2)} ${N(y2+h)} C${N(b)} ${N(y2+h)},${N(b)} ${N(y1+h)},${N(x1)} ${N(y1+h)} Z" fill="${color}" fill-opacity="${gap?".35":".66"}"${gap?' stroke="#B42534" stroke-width="1.2" stroke-dasharray="5 3"':""}><title>${E(name+" · "+m(v)+" MUSD")}</title></path>`;};
+ const label=(x,y,name,value,extra,o={})=>T(x,y,name,{...o,bold:true,size:o.size||20})+T(x,y+28,value,{...o,bold:true,size:o.vsize||22})+(extra?T(x,y+51,extra,{anchor:o.anchor,size:17,color:C.muted}):"");
+ const k=.00031,sx=204,rx=352,gx=535,ox=746,tx=945,ry=165,gy=155,cy=415,dy=338;
+ let b=R(0,0,1200,924,"#FFFFFF")+T(24,43,"Hims & Hers · Q3 2026",{size:35,bold:true,color:C.navy})+T(26,74,"Cómo gana dinero y en qué lo gasta · GAAP · millones de USD",{size:19,color:C.muted})+`<path d="M24 91H1176" stroke="${C.gold}" stroke-width="2"/>`;
+ b+=T(24,116,"ORIGEN DE INGRESOS",{size:16,bold:true,color:C.muted})+T(1180,116,"GASTOS OPERATIVOS",{size:16,bold:true,color:C.muted,anchor:"end"});
+ let paths="",nodes="",labels="",cursor=ry;
+ p.sources.forEach((s,i)=>{const y=i?ry+p.sources[0].value*k+39:ry;paths+=band(sx+18,y,rx,cursor,s.value,k,i?C.blue2:C.bf,s.label);nodes+=node(sx,y,s.value,k,i?C.blue2:C.blue);labels+=label(sx-13,y+s.value*k/2-24,s.label,m(s.value)+" · "+pct(s.value,p.revenue),yoy(s.value,s.prior),{anchor:"end",color:C.navy,size:19,vsize:21});cursor+=s.value*k;});
+ paths+=band(rx+18,ry,gx,gy,p.gross,k,C.gf,"Beneficio bruto")+band(rx+18,ry+p.gross*k,gx,cy,p.cogs,k,C.rf,"Coste de ventas")+band(gx+18,gy,ox,gy,p.gross,k,C.rf,"Beneficio bruto absorbido por gastos")+band(gx+18,dy,ox,gy+p.gross*k,-p.ebit,k,C.rf,"Exceso contable de gastos (no financiación)",true);
+ nodes+=node(rx,ry,p.revenue,k,C.navy)+node(gx,gy,p.gross,k,C.green)+node(gx,cy,p.cogs,k,C.red)+node(gx,dy,-p.ebit,k,C.red)+node(ox,gy,p.opex_total,k,C.red);
+ labels+=label(rx+9,110,"Ingresos",m(p.revenue),null,{anchor:"middle",color:C.navy,vsize:24})+label(gx+9,111,"Beneficio bruto",m(p.gross)+" · "+pct(p.gross,p.revenue),null,{anchor:"middle",color:C.green,vsize:21})+label(ox+9,111,"Total OPEX",m(p.opex_total)+" · "+pct(p.opex_total,p.revenue),null,{anchor:"middle",color:C.red,vsize:21});
+ labels+=T(rx+9,ry+p.revenue*k+29,yoy(p.revenue,p.prior_revenue),{anchor:"middle",size:17,color:C.muted})+label(gx+28,cy+47,"Coste de ventas",m(p.cogs)+" · "+pct(p.cogs,p.revenue),null,{color:C.red,vsize:21})+label(gx+3,dy+(-p.ebit)*k+24,"Exceso de gastos",m(p.ebit)+" · "+pct(p.ebit,p.revenue),null,{color:C.red,size:19,vsize:20});
+ let ty=151,oc=gy;
+ p.opex.forEach((e,i)=>{const h=e.value*k;paths+=band(ox+18,oc,tx,ty,e.value,k,C.rf,e.label);nodes+=node(tx,ty,e.value,k,C.red);labels+=label(tx+28,ty+h/2-9,e.label,m(e.value)+" · "+pct(e.value,p.revenue),i===0?"Captación: "+m(q.cac):null,{color:C.red,size:18,vsize:20});oc+=h;ty+=h+(i===0?49:40);});
+ b+=paths+nodes+labels+T(24,552,"La captación está incluida en marketing. El exceso de gastos es contable, no financiación.",{size:18,color:C.muted})+rule(569);
+ b+=T(24,599,"DE LA PÉRDIDA OPERATIVA A LA PÉRDIDA NETA",{size:22,bold:true,color:C.navy})+T(24,624,"Puente firmado · escala independiente · las variaciones de valor razonable no son cobros",{size:17,color:C.muted});
+ const vals=[{n:["EBIT"],v:q.ebit,s:0,e:q.ebit,total:true}],names=[["Valor razonable","inversiones"],["Valor razonable","pasivos"],["Otros gastos","netos"]];let cum=q.ebit;
+ q.nonop.forEach((z,i)=>{vals.push({n:names[i],v:z.value,s:cum,e:cum+z.value});cum+=z.value;});
+ vals.push({n:["Antes de","impuestos"],v:q.pretax,s:0,e:q.pretax,total:true},{n:["Beneficio","fiscal"],v:q.tax_benefit,s:q.pretax,e:q.net},{n:["Pérdida","neta"],v:q.net,s:0,e:q.net,total:true});
+ const lo=Math.min(0,...vals.flatMap(v=>[v.s,v.e])),hi=Math.max(0,...vals.flatMap(v=>[v.s,v.e])),top=649,h=135,Y=v=>top+(hi-v)*h/(hi-lo);
+ b+=`<path d="M24 ${N(Y(0))}H1176" stroke="${C.muted}" stroke-width="1.3" stroke-dasharray="4 4"/>`;
+ vals.forEach((v,i)=>{const x=24+i*165,w=98,px=x+28,color=v.v<0?C.red:C.green;
+ b+=R(px,Math.min(Y(v.s),Y(v.e)),w,Math.abs(Y(v.s)-Y(v.e)),color,2);
+ if(i<vals.length-1)b+=`<path d="M${px+w} ${N(Y(v.e))}H${px+165}" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+ b+=T(px+w/2,814,v.total?m(v.v):sg(v.v),{size:i===6?28:23,bold:true,color,anchor:"middle"});
+ v.n.forEach((n,j)=>b+=T(px+w/2,842+j*23,n,{size:18,bold:i===6,anchor:"middle",color:i===6?C.red:C.ink}));
+ });
+ b+=T(1176,892,"Margen neto: "+pct(q.net,q.revenue),{size:21,bold:true,color:C.red,anchor:"end"})+rule(898)+T(24,919,"Fuente: 10-Q Q3 2026 · estados GAAP, notas 2 y 18, MD&A · importes redondeados.",{size:16,color:C.muted});
+ const title="Hims & Hers · Q3 2026 — Sankey principal";
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="936" viewBox="0 0 1200 936" role="img" aria-label="${E(title)}" font-family="Arial, Helvetica, sans-serif"><title>${E(title)}</title><desc>Ingresos por geografía, costes funcionales, captación incluida en marketing y conciliación con signos de la pérdida neta. El panel del puente utiliza su propia escala.</desc>${b}</svg>`;
+}

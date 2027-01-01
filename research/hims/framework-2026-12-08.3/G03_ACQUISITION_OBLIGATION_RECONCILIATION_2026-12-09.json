@@ -1,0 +1,2110 @@
+{
+  "schema": "midas_g03_acquisition_obligation_reconciliation_v1",
+  "company": "Hims & Hers Health, Inc.",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-09",
+  "status": "author_work_in_progress",
+  "base_commit": "96cc81994a02ab36b5d38c0b2177e77b3980a349",
+  "report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "scope": "G03-03. Reconstruct balance/FV/earn-out and cash scopes; inspect exact frozen ledger and contractual calendar, isolate settlement and compensation sensitivities, verify intangible amortization schedule. No new valuation, full monthly funding rerun, independent gate decision or publication.",
+  "sources": [
+    {
+      "id": "Q3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "locator": "Balance sheet p.1; cash-flow statement p.5; Note3 pp.12–16 incl Eucalyptus, YourBio, Medici, ZAVA, CS Bio; Note8 p.20 amortization; Note12 pp.22–24 fair-value tables and reclassification; MD&A pp.53–55 payments and liquidity",
+      "review": "Current iteration official SEC HTML exact rows opened."
+    },
+    {
+      "id": "Q2",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm",
+      "locator": "Note12 Level3 June rollforward, ZAVA fixed amounts, CS Bio resolved contingency and settlement year",
+      "review": "Official SEC original indexed exact rows opened."
+    },
+    {
+      "id": "EUC_ANN",
+      "url": "https://investors.hims.com/news/news-details/2026/Hims--Hers-Announces-Agreement-to-Acquire-Eucalyptus-Accelerating-Its-Vision-to-Become-the-Leading-Global-Consumer-Health-Platform/default.aspx",
+      "locator": "Feb19 acquisition headline maximum consideration and planned settlement",
+      "review": "Official release retrieved. Not proof of actual closing or December payment."
+    },
+    {
+      "id": "EUC_BASE",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000010/projecteagle-securitiessal.htm",
+      "locator": "§4.2, §4.5; previously hash-matched G01 base review",
+      "review": "Prior exact archived clause evidence reused from G01 amendment reconciliation, no fresh byte inspection."
+    },
+    {
+      "id": "EUC1",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630xxex101eucame.htm",
+      "locator": "§4.5(g) cash-only Cancelled Options and adjustments",
+      "review": "Prior hash-matched G01 source reused."
+    },
+    {
+      "id": "EUC2",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/exhibit103-ssdamendingdeed.htm",
+      "locator": "§2.1 deletes next-month shift",
+      "review": "Prior hash-matched G01 source reused."
+    },
+    {
+      "id": "CURRENT_SEARCH",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=1773751",
+      "locator": "Search for December payment settlement, current SEC index and IR release search",
+      "review": "Search yielded no primary disclosure confirming December 1 settlement; indexed SEC landing page lagged current filings. No complete live docket or proof of nonpayment."
+    },
+    {
+      "id": "capital",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/96cc81994a02ab36b5d38c0b2177e77b3980a349/research/hims/framework-2026-12-08.3/G02_CAPITAL_ALLOCATION_ACQUISITIONS_2026-12-09.json",
+      "blob_sha": "542ad69147596510c62ba78921c195277e518006",
+      "review": "Exact prior workpaper/model source read."
+    },
+    {
+      "id": "amend",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/96cc81994a02ab36b5d38c0b2177e77b3980a349/research/hims/framework-2026-12-08.3/G01_AMENDMENTS_RECONCILIATION_2026-12-09.json",
+      "blob_sha": "87a7868d7350214e31da85dd33bcdac372daa3a3",
+      "review": "Exact prior workpaper/model source read."
+    },
+    {
+      "id": "wc",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/96cc81994a02ab36b5d38c0b2177e77b3980a349/research/hims/framework-2026-12-08.3/G03_WORKING_CAPITAL_RPA_2026-12-09.json",
+      "blob_sha": "ce8bc1c9cd053ff9687234d8d820739424389805",
+      "review": "Exact prior workpaper/model source read."
+    },
+    {
+      "id": "norm",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/96cc81994a02ab36b5d38c0b2177e77b3980a349/research/hims/framework-2026-12-08.3/G03_EARNINGS_CASH_NORMALIZATION_2026-12-09.json",
+      "blob_sha": "a11ff4bfe7947666f5590f009dcddf7a04390484",
+      "review": "Exact prior workpaper/model source read."
+    },
+    {
+      "id": "qa10",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/96cc81994a02ab36b5d38c0b2177e77b3980a349/research/hims/2026-12-08/model/qa11/basis/model_inputs.json",
+      "blob_sha": "5e4d12bc6f3bb75b417bb6b83d22bd340a850670",
+      "review": "Exact prior workpaper/model source read."
+    },
+    {
+      "id": "ledger",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/96cc81994a02ab36b5d38c0b2177e77b3980a349/research/hims/2026-12-08/model/qa11/basis/qa10_model.py",
+      "blob_sha": "075ea8ea15e1323059137fec4ee25a3f43dbf034",
+      "review": "Exact prior workpaper/model source read."
+    },
+    {
+      "id": "qa11",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/96cc81994a02ab36b5d38c0b2177e77b3980a349/research/hims/2026-12-08/model/qa11/continuity_inputs.json",
+      "blob_sha": "1b69f2c477324b899665c0d2d73444a47eee2603",
+      "review": "Exact prior workpaper/model source read."
+    },
+    {
+      "id": "report",
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/96cc81994a02ab36b5d38c0b2177e77b3980a349/research/hims/framework-2026-12-08.3/HIMS.md",
+      "blob_sha": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+      "review": "Exact prior workpaper/model source read."
+    }
+  ],
+  "inputs": {
+    "unit": "USD thousands unless explicitly MUSD or million shares; reported rounding retained.",
+    "balance": {
+      "deferred": {
+        "current": 478595,
+        "long": 84503
+      },
+      "earnout": {
+        "current": 86638,
+        "long": 84128
+      },
+      "liquidity": 712221,
+      "level3": {
+        "current": 23600,
+        "long": 46875
+      },
+      "zava_resolved": {
+        "current": 40096,
+        "long": 26944
+      },
+      "source": "Q3 10-Q balance, Note12 recurring FV and resolved contingencies. Fixed amounts are the disclosed reclassification values; exact dates and settlement currency not established."
+    },
+    "level3_rollforward": {
+      "opening": 50745,
+      "yourbio": 10573,
+      "eucalyptus": 59612,
+      "fv_change_h1": 21869,
+      "fv_change_9m": 18048,
+      "resolved_current": 40096,
+      "resolved_long": 26944,
+      "fx_h1": -1432,
+      "fx_9m": -1463,
+      "reported_june": 74327,
+      "reported_september": 70475,
+      "source": "Q2 and Q3 Note12"
+    },
+    "purchase": {
+      "Eucalyptus": {
+        "cash_upfront_rounded": 225000,
+        "deferred_rounded": 683900,
+        "contingent_fv_rounded": 59600,
+        "contingent_max_rounded": 96600,
+        "closing_compensation_rounded": 6000,
+        "remaining_service_linked_compensation_max_rounded": 131300,
+        "source": "Q3_2026 Note 3 pp.12–14",
+        "note": "Service-linked compensation distinct from purchase consideration; future expense/payment timing conditioned. Do not add all components to maximum headline or count again in modeled SBC/operating costs."
+      },
+      "ZAVA": {
+        "cash_upfront_rounded": 167300,
+        "contingent_fv_rounded": 90700,
+        "contingent_max_rounded": 117700,
+        "source": "Q3_2026 Note 3 pp.15–16",
+        "note": "Closing-date FX conversion; not current cash obligation."
+      },
+      "YourBio": {
+        "cash_upfront_rounded": 142400,
+        "contingent_fv_rounded": 10600,
+        "source": "Q3_2026 Note 3 p.14"
+      },
+      "Medici": {
+        "cash_upfront_rounded": 23200,
+        "deferred_rounded": 4600,
+        "service_linked_max_rounded": 28400,
+        "source": "Q3_2026 Note 3 pp.14–15"
+      }
+    },
+    "eucalyptus_dates": [
+      "2026-12-01",
+      "2027-03-01",
+      "2027-06-01",
+      "2027-09-01",
+      "2027-12-01"
+    ],
+    "relative_weights": [
+      15,
+      15,
+      15,
+      10,
+      10
+    ],
+    "model": {
+      "opening": {
+        "liquidity": 712.221,
+        "convertible_2030_face": 1000,
+        "convertible_2032_face": 402.5,
+        "deferred_book": 563.098,
+        "earnout_book": 170.766,
+        "eucalyptus_deferred_proxy": 553.6
+      },
+      "common": {
+        "legal_cash_2027": 62.5,
+        "peptide_milestone_cash_2027": 20,
+        "residual_earnout_payment_factor": 1,
+        "existing_intangible_amortization": [
+          97.689,
+          76.67,
+          48.313,
+          25.283,
+          20
+        ]
+      },
+      "bear": {
+        "market_price_assumption": 10,
+        "eligible_fraction": 0.5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "source": "Frozen QA11 basis/model_inputs.json and continuity_inputs.json; ledger function copied by logic, not run as full capital simulation."
+    },
+    "historical_cash": {
+      "cfo": 118810,
+      "capex_assets": 89050,
+      "capex_software": 18947,
+      "acquisitions_net_cash": 318108,
+      "deferred_acquisition_investing": 130346,
+      "acquisition_earnout_financing": 43682,
+      "operating_earnout": 12058,
+      "operating_deferred_acquisition": 9089,
+      "convertible_proceeds": 390425,
+      "capped_calls": 36748,
+      "debt_issuance_costs": 939
+    },
+    "zava_paid": {
+      "total_rounded": 45700,
+      "operating_rounded": 2000,
+      "financing_exact": 43682
+    },
+    "peptide": {
+      "maximum": 30000,
+      "paid_9m": 10000
+    },
+    "csbio": {
+      "closing_cash_stock_max": 39100,
+      "upfront_cash_stock": 32700,
+      "one_year_stock_max": 6400,
+      "service_earnout_max": 32700,
+      "source": "Q3 Note3 asset acquisition; Q2 Note12 says earn-out contingency resolved with settlement FY2026; Q3 does not separately report settlement amount. Do not equate this asset acquisition with separate peptide investment agreement."
+    },
+    "amortization": {
+      "q4_2026": 25498,
+      "y2027": 97689,
+      "y2028": 76670,
+      "y2029": 48313,
+      "y2030": 25283,
+      "y2031_and_after": 123808,
+      "net_assets": 397261,
+      "source": "Q3 Note8, remaining amortization schedule."
+    },
+    "illustration": {
+      "share_prices": [
+        5,
+        7.5,
+        10,
+        15
+      ],
+      "eligible_fractions": [
+        0,
+        0.5,
+        0.9
+      ],
+      "payment_factors": [
+        1,
+        1.1,
+        1.2
+      ],
+      "service_example": {
+        "opening_accrued": 10000,
+        "newly_recognized_expense": 15000,
+        "cash_paid": 20000
+      },
+      "limits": "Seller-only share settlement illustration; no competing rescue issuance, transaction price path or legal capacity certified. Eligibility, price, additional expense, and payment multipliers are analytical assumptions, not facts."
+    }
+  },
+  "calculations": [
+    {
+      "id": "balance.current.other_earnout_residual",
+      "type": "calculated",
+      "formula": "earnout_total-level3-zava_resolved",
+      "operands": {
+        "earnout_total": 86638,
+        "level3": 23600,
+        "zava_resolved": 40096
+      },
+      "result": 22942,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Residual of carrying amounts not in Level3 or fixed ZAVA reclassification; Note12 excludes Medici earnouts and service-linked Eucalyptus portion; not exact allocation by acquisition, payment or future compensation ceiling."
+    },
+    {
+      "id": "balance.current.acquisition_obligations",
+      "type": "calculated",
+      "formula": "deferred+earnout",
+      "operands": {
+        "deferred": 478595,
+        "earnout": 86638
+      },
+      "result": 565233,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Book carrying amounts, not simultaneous due or necessarily cash."
+    },
+    {
+      "id": "balance.long.other_earnout_residual",
+      "type": "calculated",
+      "formula": "earnout_total-level3-zava_resolved",
+      "operands": {
+        "earnout_total": 84128,
+        "level3": 46875,
+        "zava_resolved": 26944
+      },
+      "result": 10309,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Residual of carrying amounts not in Level3 or fixed ZAVA reclassification; Note12 excludes Medici earnouts and service-linked Eucalyptus portion; not exact allocation by acquisition, payment or future compensation ceiling."
+    },
+    {
+      "id": "balance.long.acquisition_obligations",
+      "type": "calculated",
+      "formula": "deferred+earnout",
+      "operands": {
+        "deferred": 84503,
+        "earnout": 84128
+      },
+      "result": 168631,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Book carrying amounts, not simultaneous due or necessarily cash."
+    },
+    {
+      "id": "balance.total_deferred",
+      "type": "calculated",
+      "formula": "current+long",
+      "operands": {
+        "current": 478595,
+        "long": 84503
+      },
+      "result": 563098,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Book balance; fixed ZAVA values from Note12 reclassification, not exact nominal dates."
+    },
+    {
+      "id": "balance.total_earnout",
+      "type": "calculated",
+      "formula": "current+long",
+      "operands": {
+        "current": 86638,
+        "long": 84128
+      },
+      "result": 170766,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Book balance; fixed ZAVA values from Note12 reclassification, not exact nominal dates."
+    },
+    {
+      "id": "balance.total_level3",
+      "type": "calculated",
+      "formula": "current+long",
+      "operands": {
+        "current": 23600,
+        "long": 46875
+      },
+      "result": 70475,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Book balance; fixed ZAVA values from Note12 reclassification, not exact nominal dates."
+    },
+    {
+      "id": "balance.total_zava_resolved",
+      "type": "calculated",
+      "formula": "current+long",
+      "operands": {
+        "current": 40096,
+        "long": 26944
+      },
+      "result": 67040,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Book balance; fixed ZAVA values from Note12 reclassification, not exact nominal dates."
+    },
+    {
+      "id": "balance.total_other_earnout_residual",
+      "type": "calculated",
+      "formula": "current_residual+long_residual",
+      "operands": {
+        "current": 22942,
+        "long": 10309
+      },
+      "result": 33251,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Residual, not additional expense on top of total."
+    },
+    {
+      "id": "balance.total_acquisition_obligations",
+      "type": "calculated",
+      "formula": "deferred+earnout",
+      "operands": {
+        "deferred": 563098,
+        "earnout": 170766
+      },
+      "result": 733864,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Identified balance-sheet liabilities, excludes potential unrecognized contingent/compensation amounts; no double deduction from equity if paid through forecast cash ledger."
+    },
+    {
+      "id": "balance.current_vs_liquidity_pct",
+      "type": "calculated",
+      "formula": "100*current_obligations/liquidity",
+      "operands": {
+        "current_obligations": 565233,
+        "liquidity": 712221
+      },
+      "result": 79.3620238661876,
+      "unit": "percent",
+      "period": "Sep2026",
+      "limit": "Scale comparison only, not cash coverage forecast."
+    },
+    {
+      "id": "balance.total_vs_liquidity_pct",
+      "type": "calculated",
+      "formula": "100*total_obligations/liquidity",
+      "operands": {
+        "total_obligations": 733864,
+        "liquidity": 712221
+      },
+      "result": 103.03880396674627,
+      "unit": "percent",
+      "period": "Sep2026",
+      "limit": "Different maturities and potential share settlement; not all due now."
+    },
+    {
+      "id": "H1_2026.level3_rollforward",
+      "type": "calculated",
+      "formula": "opening+YourBio+Eucalyptus+fv_change-resolved_current-resolved_long+fx",
+      "operands": {
+        "opening": 50745,
+        "YourBio": 10573,
+        "Eucalyptus": 59612,
+        "fv_change": 21869,
+        "resolved_current": 40096,
+        "resolved_long": 26944,
+        "fx": -1432
+      },
+      "result": 74327,
+      "unit": "USD thousands",
+      "period": "H1_2026",
+      "limit": "Reclassification of ZAVA amounts is not cash payment; Level3 scope excludes fixed and service-conditioned balances."
+    },
+    {
+      "id": "M9_2026.level3_rollforward",
+      "type": "calculated",
+      "formula": "opening+YourBio+Eucalyptus+fv_change-resolved_current-resolved_long+fx",
+      "operands": {
+        "opening": 50745,
+        "YourBio": 10573,
+        "Eucalyptus": 59612,
+        "fv_change": 18048,
+        "resolved_current": 40096,
+        "resolved_long": 26944,
+        "fx": -1463
+      },
+      "result": 70475,
+      "unit": "USD thousands",
+      "period": "M9_2026",
+      "limit": "Reclassification of ZAVA amounts is not cash payment; Level3 scope excludes fixed and service-conditioned balances."
+    },
+    {
+      "id": "Q3_2026.level3_fv_change",
+      "type": "calculated",
+      "formula": "fv_change_9m-fv_change_h1",
+      "operands": {
+        "fv_change_9m": 18048,
+        "fv_change_h1": 21869
+      },
+      "result": -3821,
+      "unit": "USD thousands",
+      "period": "Q3 2026",
+      "limit": "Revaluation, not cash generation."
+    },
+    {
+      "id": "Q3_2026.level3_fx_change",
+      "type": "calculated",
+      "formula": "fx_9m-fx_h1",
+      "operands": {
+        "fx_9m": -1463,
+        "fx_h1": -1432
+      },
+      "result": -31,
+      "unit": "USD thousands",
+      "period": "Q3 2026",
+      "limit": "Currency translation change."
+    },
+    {
+      "id": "EUC.remaining_deferred_proxy",
+      "type": "calculated",
+      "formula": "initial_accounting_deferred-reported_cash_paid",
+      "operands": {
+        "initial_accounting_deferred": 683900,
+        "reported_cash_paid": 130300.00000000001
+      },
+      "result": 553600,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Legacy approximation from initial accounting amount and rounded paid cash; accretion, FX, true-ups, taxes and service components preclude exact nominal outstanding."
+    },
+    {
+      "id": "EUC.nominal_max_vs_initial_fv_gap",
+      "type": "calculated",
+      "formula": "maximum_contingent-initial_contingent_fv",
+      "operands": {
+        "maximum_contingent": 96600,
+        "initial_contingent_fv": 59600
+      },
+      "result": 37000,
+      "unit": "USD thousands",
+      "period": "Acquisition date",
+      "limit": "Different measurement basis; not additive claim or Sep2026 remaining obligation."
+    },
+    {
+      "id": "EUC.initial_round_component_sum",
+      "type": "calculated",
+      "formula": "upfront+deferred+initial_fv",
+      "operands": {
+        "upfront": 225000,
+        "deferred": 683900,
+        "initial_fv": 59600
+      },
+      "result": 968500,
+      "unit": "USD thousands",
+      "period": "Acquisition date",
+      "limit": "Rounded GAAP components; exact PPA in prior G02. Not nominal maximum."
+    },
+    {
+      "id": "EUC.service_linked_initial_ceiling_including_closing_expense",
+      "type": "calculated",
+      "formula": "closing_expense+remaining_at_acquisition_max",
+      "operands": {
+        "closing_expense": 6000,
+        "remaining_at_acquisition_max": 131300
+      },
+      "result": 137300,
+      "unit": "USD thousands",
+      "period": "Acquisition date",
+      "limit": "Expense and conditional maximum at acquisition date, not future cash obligation or remaining September expense; don't add to headline 1150m or September payables."
+    },
+    {
+      "id": "ledger.2026-12-01.EUC_deferred",
+      "type": "calculated",
+      "formula": "remaining_proxy*relative_weight/sum_weights",
+      "operands": {
+        "remaining_proxy": 553600,
+        "relative_weight": 15,
+        "sum_weights": 65
+      },
+      "result": 127753.84615384616,
+      "unit": "USD thousands",
+      "period": "2026-12-01",
+      "limit": "Contract anniversary date for applicable classes; aggregate amount is frozen model proxy, not verified installment. December 1 settlement not established."
+    },
+    {
+      "id": "ledger.2027-03-01.EUC_deferred",
+      "type": "calculated",
+      "formula": "remaining_proxy*relative_weight/sum_weights",
+      "operands": {
+        "remaining_proxy": 553600,
+        "relative_weight": 15,
+        "sum_weights": 65
+      },
+      "result": 127753.84615384616,
+      "unit": "USD thousands",
+      "period": "2027-03-01",
+      "limit": "Contract anniversary date for applicable classes; aggregate amount is frozen model proxy, not verified installment. December 1 settlement not established."
+    },
+    {
+      "id": "ledger.2027-06-01.EUC_deferred",
+      "type": "calculated",
+      "formula": "remaining_proxy*relative_weight/sum_weights",
+      "operands": {
+        "remaining_proxy": 553600,
+        "relative_weight": 15,
+        "sum_weights": 65
+      },
+      "result": 127753.84615384616,
+      "unit": "USD thousands",
+      "period": "2027-06-01",
+      "limit": "Contract anniversary date for applicable classes; aggregate amount is frozen model proxy, not verified installment. December 1 settlement not established."
+    },
+    {
+      "id": "ledger.2027-09-01.EUC_deferred",
+      "type": "calculated",
+      "formula": "remaining_proxy*relative_weight/sum_weights",
+      "operands": {
+        "remaining_proxy": 553600,
+        "relative_weight": 10,
+        "sum_weights": 65
+      },
+      "result": 85169.23076923077,
+      "unit": "USD thousands",
+      "period": "2027-09-01",
+      "limit": "Contract anniversary date for applicable classes; aggregate amount is frozen model proxy, not verified installment. December 1 settlement not established."
+    },
+    {
+      "id": "ledger.2027-12-01.EUC_deferred",
+      "type": "calculated",
+      "formula": "remaining_proxy*relative_weight/sum_weights",
+      "operands": {
+        "remaining_proxy": 553600,
+        "relative_weight": 10,
+        "sum_weights": 65
+      },
+      "result": 85169.23076923077,
+      "unit": "USD thousands",
+      "period": "2027-12-01",
+      "limit": "Contract anniversary date for applicable classes; aggregate amount is frozen model proxy, not verified installment. December 1 settlement not established."
+    },
+    {
+      "id": "ledger.other_deferred_proxy",
+      "type": "calculated",
+      "formula": "total_deferred-EUC_deferred_proxy",
+      "operands": {
+        "total_deferred": 563098,
+        "EUC_deferred_proxy": 553600
+      },
+      "result": 9498,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Model residual, not identified vendor-level obligations."
+    },
+    {
+      "id": "ledger.residual_earnout_current",
+      "type": "calculated",
+      "formula": "level3_current+other_current",
+      "operands": {
+        "level3_current": 23600,
+        "other_current": 22942
+      },
+      "result": 46542,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Mixed contingent and compensation cash/stock claims. No exact timing or amount at settlement."
+    },
+    {
+      "id": "ledger.residual_earnout_long",
+      "type": "calculated",
+      "formula": "level3_long+other_long",
+      "operands": {
+        "level3_long": 46875,
+        "other_long": 10309
+      },
+      "result": 57184,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Includes YourBio five-year performance measure; equal split through 2029 not established by contract."
+    },
+    {
+      "id": "ledger.2026.acquisition_proxy_total",
+      "type": "calculated",
+      "formula": "sum(scheduled carrying proxies)",
+      "operands": {
+        "EUC_DEFERRED_2026-12-01": 127753.84615384616,
+        "OTHER_DEFERRED_2026": 2000
+      },
+      "result": 129753.84615384616,
+      "unit": "USD thousands",
+      "period": "2026",
+      "limit": "Frozen scheduled gross obligations proxy before share settlement, not actual cash payments. Excludes legal, separate peptide milestone, convertible principal and new compensation accruals."
+    },
+    {
+      "id": "ledger.2027.acquisition_proxy_total",
+      "type": "calculated",
+      "formula": "sum(scheduled carrying proxies)",
+      "operands": {
+        "EUC_DEFERRED_2027-03-01": 127753.84615384616,
+        "ZAVA_FIXED_2027": 40096,
+        "RESIDUAL_EARNOUT_CARRYING_PROXY_2027": 46542,
+        "EUC_DEFERRED_2027-06-01": 127753.84615384616,
+        "OTHER_DEFERRED_2027": 7498,
+        "EUC_DEFERRED_2027-09-01": 85169.23076923077,
+        "EUC_DEFERRED_2027-12-01": 85169.23076923077
+      },
+      "result": 519982.1538461538,
+      "unit": "USD thousands",
+      "period": "2027",
+      "limit": "Frozen scheduled gross obligations proxy before share settlement, not actual cash payments. Excludes legal, separate peptide milestone, convertible principal and new compensation accruals."
+    },
+    {
+      "id": "ledger.2028.acquisition_proxy_total",
+      "type": "calculated",
+      "formula": "sum(scheduled carrying proxies)",
+      "operands": {
+        "ZAVA_FIXED_2028": 26944,
+        "RESIDUAL_EARNOUT_CARRYING_PROXY_2028": 28592
+      },
+      "result": 55536,
+      "unit": "USD thousands",
+      "period": "2028",
+      "limit": "Frozen scheduled gross obligations proxy before share settlement, not actual cash payments. Excludes legal, separate peptide milestone, convertible principal and new compensation accruals."
+    },
+    {
+      "id": "ledger.2029.acquisition_proxy_total",
+      "type": "calculated",
+      "formula": "sum(scheduled carrying proxies)",
+      "operands": {
+        "RESIDUAL_EARNOUT_CARRYING_PROXY_2029": 28592
+      },
+      "result": 28592,
+      "unit": "USD thousands",
+      "period": "2029",
+      "limit": "Frozen scheduled gross obligations proxy before share settlement, not actual cash payments. Excludes legal, separate peptide milestone, convertible principal and new compensation accruals."
+    },
+    {
+      "id": "ledger.within12m_proxy",
+      "type": "calculated",
+      "formula": "sum(schedule dates through 2027-09-30)",
+      "operands": {
+        "EUC_DEFERRED_2026-12-01": 127753.84615384616,
+        "OTHER_DEFERRED_2026": 2000,
+        "EUC_DEFERRED_2027-03-01": 127753.84615384616,
+        "ZAVA_FIXED_2027": 40096,
+        "RESIDUAL_EARNOUT_CARRYING_PROXY_2027": 46542,
+        "EUC_DEFERRED_2027-06-01": 127753.84615384616,
+        "OTHER_DEFERRED_2027": 7498,
+        "EUC_DEFERRED_2027-09-01": 85169.23076923077
+      },
+      "result": 564566.7692307692,
+      "unit": "USD thousands",
+      "period": "Sep2026 to Sep2027",
+      "limit": "Carrying proxy allocation, not true maturity schedule."
+    },
+    {
+      "id": "ledger.current_bucket_gap",
+      "type": "calculated",
+      "formula": "schedule_within12m-book_current",
+      "operands": {
+        "schedule_within12m": 564566.7692307692,
+        "book_current": 565233
+      },
+      "result": -666.2307692307513,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Mismatch of approximate date/amount allocation; not accounting error. Preserve actual bucket and distinguish maturity proxy."
+    },
+    {
+      "id": "9M2026.business_acquisition_cash_outside_CFO",
+      "type": "calculated",
+      "formula": "net_cash_businesses+deferred_investing+earnout_financing",
+      "operands": {
+        "net_cash_businesses": 318108,
+        "deferred_investing": 130346,
+        "earnout_financing": 43682
+      },
+      "result": 492136,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "Observed investing/financing payments, excludes service-related operating payments already in CFO, separate investment milestones."
+    },
+    {
+      "id": "9M2026.operating_acquisition_payable_changes",
+      "type": "calculated",
+      "formula": "earnout_operating+deferred_operating",
+      "operands": {
+        "earnout_operating": 12058,
+        "deferred_operating": 9089
+      },
+      "result": 21147,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "Absolute CFO reconciliation line changes; do not assume entire amount is separately identified seller cash paid or add again to CFO."
+    },
+    {
+      "id": "9M2026.zava_operating_financing_rounded_reconstruction",
+      "type": "calculated",
+      "formula": "operating_rounded+financing_exact",
+      "operands": {
+        "operating_rounded": 2000,
+        "financing_exact": 43682
+      },
+      "result": 45682,
+      "unit": "USD thousands",
+      "period": "9M2026",
+      "limit": "Round-compatible with issuer total 45.7m; no exact operating amount claimed."
+    },
+    {
+      "id": "peptide.remaining_milestone_max_proxy",
+      "type": "calculated",
+      "formula": "max-paid",
+      "operands": {
+        "max": 30000,
+        "paid": 10000
+      },
+      "result": 20000,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Conditional maximum under separate investment agreement. Model June2027 date assumption; actual milestones uncertain. No claim separate from all recognized balance amounts without reconciliation."
+    },
+    {
+      "id": "amortization.remaining_sum",
+      "type": "calculated",
+      "formula": "sum(reported remaining schedule)",
+      "operands": {
+        "q4_2026": 25498,
+        "y2027": 97689,
+        "y2028": 76670,
+        "y2029": 48313,
+        "y2030": 25283,
+        "y2031_and_after": 123808
+      },
+      "result": 397261,
+      "unit": "USD thousands",
+      "period": "Sep2026",
+      "limit": "Reported schedule, future impairment/acquisition/FX may change."
+    },
+    {
+      "id": "amortization.2032_plus_residual_under_model_2031",
+      "type": "calculated",
+      "formula": "reported_2031_and_after-model_2031",
+      "operands": {
+        "reported_2031_and_after": 123808,
+        "model_2031": 20000
+      },
+      "result": 103808,
+      "unit": "USD thousands",
+      "period": "2032+ hypothetical",
+      "limit": "2031 input is analyst estimate, not issuer schedule for individual year; finite residual must reconcile in later DCF. No separate cash outflow or addback twice."
+    },
+    {
+      "id": "illustration.service_liability_close",
+      "type": "calculated",
+      "formula": "opening+expense-cash_paid",
+      "operands": {
+        "opening_accrued": 10000,
+        "newly_recognized_expense": 15000,
+        "cash_paid": 20000
+      },
+      "result": 5000,
+      "unit": "USD thousands",
+      "period": "Illustration",
+      "limit": "Not HIMS actual. Ignores FX, reclassification and share settlement; demonstrates accrual/cash identity."
+    },
+    {
+      "id": "illustration.service_wc_cash_adjustment",
+      "type": "calculated",
+      "formula": "closing-opening",
+      "operands": {
+        "closing": 5000,
+        "opening": 10000
+      },
+      "result": -5000,
+      "unit": "USD thousands",
+      "period": "Illustration",
+      "limit": "If cash flow uses expense within EBIT, add change in liability to reflect payment."
+    },
+    {
+      "id": "illustration.service_cash_effect",
+      "type": "calculated",
+      "formula": "-expense+delta_liability",
+      "operands": {
+        "expense": 15000,
+        "delta_liability": -5000
+      },
+      "result": -20000,
+      "unit": "USD thousands",
+      "period": "Illustration",
+      "limit": "Cash effect equals paid. Alternative explicit ledger: add back accrued expense and deduct full payment once; no add-on to SBC budget."
+    },
+    {
+      "id": "seller_only.f1.p5.e0.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 553.6,
+        "eligible_fraction": 0,
+        "price": 5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 0,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.p5.e0.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 553.6,
+        "shares": 0,
+        "price": 5
+      },
+      "result": 553.6,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.p5.e0.5.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 553.6,
+        "eligible_fraction": 0.5,
+        "price": 5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.p5.e0.5.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 553.6,
+        "shares": 20,
+        "price": 5
+      },
+      "result": 453.6,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.p5.e0.9.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 553.6,
+        "eligible_fraction": 0.9,
+        "price": 5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.p5.e0.9.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 553.6,
+        "shares": 20,
+        "price": 5
+      },
+      "result": 453.6,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.p7.5.e0.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 553.6,
+        "eligible_fraction": 0,
+        "price": 7.5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 0,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.p7.5.e0.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 553.6,
+        "shares": 0,
+        "price": 7.5
+      },
+      "result": 553.6,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.p7.5.e0.5.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 553.6,
+        "eligible_fraction": 0.5,
+        "price": 7.5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.p7.5.e0.5.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 553.6,
+        "shares": 20,
+        "price": 7.5
+      },
+      "result": 403.6,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.p7.5.e0.9.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 553.6,
+        "eligible_fraction": 0.9,
+        "price": 7.5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.p7.5.e0.9.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 553.6,
+        "shares": 20,
+        "price": 7.5
+      },
+      "result": 403.6,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.p10.e0.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 553.6,
+        "eligible_fraction": 0,
+        "price": 10,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 0,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.p10.e0.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 553.6,
+        "shares": 0,
+        "price": 10
+      },
+      "result": 553.6,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.p10.e0.5.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 553.6,
+        "eligible_fraction": 0.5,
+        "price": 10,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.p10.e0.5.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 553.6,
+        "shares": 20,
+        "price": 10
+      },
+      "result": 353.6,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.p10.e0.9.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 553.6,
+        "eligible_fraction": 0.9,
+        "price": 10,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.p10.e0.9.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 553.6,
+        "shares": 20,
+        "price": 10
+      },
+      "result": 353.6,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.p15.e0.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 553.6,
+        "eligible_fraction": 0,
+        "price": 15,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 0,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.p15.e0.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 553.6,
+        "shares": 0,
+        "price": 15
+      },
+      "result": 553.6,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.p15.e0.5.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 553.6,
+        "eligible_fraction": 0.5,
+        "price": 15,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 18.453333333333333,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.p15.e0.5.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 553.6,
+        "shares": 18.453333333333333,
+        "price": 15
+      },
+      "result": 276.8,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.p15.e0.9.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 553.6,
+        "eligible_fraction": 0.9,
+        "price": 15,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.p15.e0.9.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 553.6,
+        "shares": 20,
+        "price": 15
+      },
+      "result": 253.60000000000002,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.1.p5.e0.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 608.96,
+        "eligible_fraction": 0,
+        "price": 5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 0,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.1.p5.e0.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 608.96,
+        "shares": 0,
+        "price": 5
+      },
+      "result": 608.96,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.1.p5.e0.5.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 608.96,
+        "eligible_fraction": 0.5,
+        "price": 5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.1.p5.e0.5.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 608.96,
+        "shares": 20,
+        "price": 5
+      },
+      "result": 508.96000000000004,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.1.p5.e0.9.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 608.96,
+        "eligible_fraction": 0.9,
+        "price": 5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.1.p5.e0.9.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 608.96,
+        "shares": 20,
+        "price": 5
+      },
+      "result": 508.96000000000004,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.1.p7.5.e0.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 608.96,
+        "eligible_fraction": 0,
+        "price": 7.5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 0,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.1.p7.5.e0.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 608.96,
+        "shares": 0,
+        "price": 7.5
+      },
+      "result": 608.96,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.1.p7.5.e0.5.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 608.96,
+        "eligible_fraction": 0.5,
+        "price": 7.5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.1.p7.5.e0.5.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 608.96,
+        "shares": 20,
+        "price": 7.5
+      },
+      "result": 458.96000000000004,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.1.p7.5.e0.9.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 608.96,
+        "eligible_fraction": 0.9,
+        "price": 7.5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.1.p7.5.e0.9.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 608.96,
+        "shares": 20,
+        "price": 7.5
+      },
+      "result": 458.96000000000004,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.1.p10.e0.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 608.96,
+        "eligible_fraction": 0,
+        "price": 10,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 0,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.1.p10.e0.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 608.96,
+        "shares": 0,
+        "price": 10
+      },
+      "result": 608.96,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.1.p10.e0.5.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 608.96,
+        "eligible_fraction": 0.5,
+        "price": 10,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.1.p10.e0.5.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 608.96,
+        "shares": 20,
+        "price": 10
+      },
+      "result": 408.96000000000004,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.1.p10.e0.9.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 608.96,
+        "eligible_fraction": 0.9,
+        "price": 10,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.1.p10.e0.9.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 608.96,
+        "shares": 20,
+        "price": 10
+      },
+      "result": 408.96000000000004,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.1.p15.e0.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 608.96,
+        "eligible_fraction": 0,
+        "price": 15,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 0,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.1.p15.e0.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 608.96,
+        "shares": 0,
+        "price": 15
+      },
+      "result": 608.96,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.1.p15.e0.5.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 608.96,
+        "eligible_fraction": 0.5,
+        "price": 15,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.1.p15.e0.5.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 608.96,
+        "shares": 20,
+        "price": 15
+      },
+      "result": 308.96000000000004,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.1.p15.e0.9.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 608.96,
+        "eligible_fraction": 0.9,
+        "price": 15,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.1.p15.e0.9.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 608.96,
+        "shares": 20,
+        "price": 15
+      },
+      "result": 308.96000000000004,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.2.p5.e0.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 664.32,
+        "eligible_fraction": 0,
+        "price": 5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 0,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.2.p5.e0.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 664.32,
+        "shares": 0,
+        "price": 5
+      },
+      "result": 664.32,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.2.p5.e0.5.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 664.32,
+        "eligible_fraction": 0.5,
+        "price": 5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.2.p5.e0.5.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 664.32,
+        "shares": 20,
+        "price": 5
+      },
+      "result": 564.32,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.2.p5.e0.9.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 664.32,
+        "eligible_fraction": 0.9,
+        "price": 5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.2.p5.e0.9.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 664.32,
+        "shares": 20,
+        "price": 5
+      },
+      "result": 564.32,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.2.p7.5.e0.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 664.32,
+        "eligible_fraction": 0,
+        "price": 7.5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 0,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.2.p7.5.e0.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 664.32,
+        "shares": 0,
+        "price": 7.5
+      },
+      "result": 664.32,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.2.p7.5.e0.5.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 664.32,
+        "eligible_fraction": 0.5,
+        "price": 7.5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.2.p7.5.e0.5.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 664.32,
+        "shares": 20,
+        "price": 7.5
+      },
+      "result": 514.32,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.2.p7.5.e0.9.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 664.32,
+        "eligible_fraction": 0.9,
+        "price": 7.5,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.2.p7.5.e0.9.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 664.32,
+        "shares": 20,
+        "price": 7.5
+      },
+      "result": 514.32,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.2.p10.e0.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 664.32,
+        "eligible_fraction": 0,
+        "price": 10,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 0,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.2.p10.e0.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 664.32,
+        "shares": 0,
+        "price": 10
+      },
+      "result": 664.32,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.2.p10.e0.5.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 664.32,
+        "eligible_fraction": 0.5,
+        "price": 10,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.2.p10.e0.5.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 664.32,
+        "shares": 20,
+        "price": 10
+      },
+      "result": 464.32000000000005,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.2.p10.e0.9.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 664.32,
+        "eligible_fraction": 0.9,
+        "price": 10,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.2.p10.e0.9.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 664.32,
+        "shares": 20,
+        "price": 10
+      },
+      "result": 464.32000000000005,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.2.p15.e0.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 664.32,
+        "eligible_fraction": 0,
+        "price": 15,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 0,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.2.p15.e0.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 664.32,
+        "shares": 0,
+        "price": 15
+      },
+      "result": 664.32,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.2.p15.e0.5.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 664.32,
+        "eligible_fraction": 0.5,
+        "price": 15,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.2.p15.e0.5.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 664.32,
+        "shares": 20,
+        "price": 15
+      },
+      "result": 364.32000000000005,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    },
+    {
+      "id": "seller_only.f1.2.p15.e0.9.shares",
+      "type": "calculated",
+      "formula": "min(obligation_musd*eligible_fraction/price,seller_cap_m,aggregate_cap_m)",
+      "operands": {
+        "obligation_musd": 664.32,
+        "eligible_fraction": 0.9,
+        "price": 15,
+        "seller_cap_m": 20,
+        "aggregate_cap_m": 40
+      },
+      "result": 20,
+      "unit": "million shares",
+      "period": "Illustrative all remaining deferred payments",
+      "limit": "Seller-only aggregate budget with zero competing rescue usage. Not legal capacity, actual issuances, or monthly funding simulation; Eucalyptus earnouts excluded."
+    },
+    {
+      "id": "seller_only.f1.2.p15.e0.9.cash",
+      "type": "calculated",
+      "formula": "obligation_musd-shares*price",
+      "operands": {
+        "obligation_musd": 664.32,
+        "shares": 20,
+        "price": 15
+      },
+      "result": 364.32000000000005,
+      "unit": "MUSD",
+      "period": "Illustrative",
+      "limit": "Alternative cash settlement, before financing fees or cash generation; not revised QA11."
+    }
+  ],
+  "checks": {
+    "current_earnout_components_reconcile": true,
+    "long_earnout_components_reconcile": true,
+    "total_matches_previous": true,
+    "deferred_matches_model": true,
+    "earnout_matches_model": true,
+    "H1_2026_level3_matches": true,
+    "M9_2026_level3_matches": true,
+    "q3_level3_reconciles": true,
+    "weight_denominator": true,
+    "EUC_proxy_matches_model": true,
+    "ledger_logic_matches_source": true,
+    "ledger_total_reconciles": true,
+    "zava_payment_rounds": true,
+    "peptide_proxy_matches_model": true,
+    "amortization_matches_book": true,
+    "model_2027_2030_amortization_matches": true,
+    "service_expense_cash_identity": true,
+    "seller_maincase_illustration_cash": true,
+    "cash_only_matches_proxy": true,
+    "unique_ids": true,
+    "finite_values": true
+  },
+  "ledger_carrying_proxy": [
+    {
+      "date": "2026-12-01",
+      "key": "EUC_DEFERRED_2026-12-01",
+      "amount": 127753.84615384616,
+      "classification": "acquisition",
+      "status": "scheduled date passed; actual settlement unverified"
+    },
+    {
+      "date": "2026-12-01",
+      "key": "OTHER_DEFERRED_2026",
+      "amount": 2000,
+      "classification": "acquisition",
+      "status": "model date and amount only"
+    },
+    {
+      "date": "2027-03-01",
+      "key": "EUC_DEFERRED_2027-03-01",
+      "amount": 127753.84615384616,
+      "classification": "acquisition",
+      "status": "conditional future proxy"
+    },
+    {
+      "date": "2027-03-31",
+      "key": "ZAVA_FIXED_2027",
+      "amount": 40096,
+      "classification": "acquisition",
+      "status": "fixed amount per Note12 reclassification; fiscal year of settlement reported; March 31 model assumption"
+    },
+    {
+      "date": "2027-03-31",
+      "key": "RESIDUAL_EARNOUT_CARRYING_PROXY_2027",
+      "amount": 46542,
+      "classification": "mixed",
+      "status": "carrying proxy; no exact date"
+    },
+    {
+      "date": "2027-06-01",
+      "key": "EUC_DEFERRED_2027-06-01",
+      "amount": 127753.84615384616,
+      "classification": "acquisition",
+      "status": "conditional future proxy"
+    },
+    {
+      "date": "2027-06-01",
+      "key": "OTHER_DEFERRED_2027",
+      "amount": 7498,
+      "classification": "acquisition",
+      "status": "model date and amount only"
+    },
+    {
+      "date": "2027-09-01",
+      "key": "EUC_DEFERRED_2027-09-01",
+      "amount": 85169.23076923077,
+      "classification": "acquisition",
+      "status": "conditional future proxy"
+    },
+    {
+      "date": "2027-12-01",
+      "key": "EUC_DEFERRED_2027-12-01",
+      "amount": 85169.23076923077,
+      "classification": "acquisition",
+      "status": "conditional future proxy"
+    },
+    {
+      "date": "2028-03-31",
+      "key": "ZAVA_FIXED_2028",
+      "amount": 26944,
+      "classification": "acquisition",
+      "status": "same scope; exact date not disclosed"
+    },
+    {
+      "date": "2028-03-31",
+      "key": "RESIDUAL_EARNOUT_CARRYING_PROXY_2028",
+      "amount": 28592,
+      "classification": "mixed",
+      "status": "model equal split only"
+    },
+    {
+      "date": "2029-03-31",
+      "key": "RESIDUAL_EARNOUT_CARRYING_PROXY_2029",
+      "amount": 28592,
+      "classification": "mixed",
+      "status": "model equal split only; YourBio can have longer measurement horizon"
+    }
+  ],
+  "findings": [
+    {
+      "id": "G03-ACQ-01",
+      "severity": "material",
+      "finding": "Split 170766 earnout carrying amount into ZAVA fixed reclassified 67040, Level3 70475 and residual 33251 (Note12 excludes Medici and service-linked Eucalyptus portions). Current residual 22942 and noncurrent 10309. Level3 reclassifications are not payments. Fixed ZAVA fiscal settlement years 2027/28 confirmed; exact dates and FX not established.",
+      "action": "Preserve distinct buckets and model uncertainty by type rather than treating all residual as freely stock-settleable or contingent on revenue. No additional amount on top of total."
+    },
+    {
+      "id": "G03-ACQ-02",
+      "severity": "material",
+      "finding": "Frozen ledger reconciles total book amounts but the exact calendar amounts are proxies. December1 contractual anniversary passed; current primary search did not establish payment or default. The prior 553.6m deferred proxy ignores exact adjustment/accretion/FX reconciliation; no automatic reduction of opening September cash or liability at December without updating full cash ledger. YourBio noncurrent earnout measured over five years; allocating all residual by 2029 is not proven. Current bucket mismatch explicitly retained.",
+      "action": "Use dated Sep opening for replay. Future cash/stock/FX alternatives must use disjoint, actual verified settlement data or marked assumptions. Check earlier/later dates and unrecognized conditional amounts; no unsupported exact schedule."
+    },
+    {
+      "id": "G03-ACQ-03",
+      "severity": "material",
+      "finding": "Eucalyptus post-combination compensation max 131.3m remaining as of acquisition plus 6m closing expense; Medici service-conditioned cap 28.4m at acquisition and CS Bio service-conditioned cap 32.7m, not September outstanding cash. CS Bio Q2 resolution does not establish exact Q3 settlement. Service liabilities may already be included in book balances. Future post-opening expense and payment require accrual-to-cash bridge; avoid counting same opening amount in normalized EBIT, working capital and ledger or applying SBC cash proxy to cash compensation.",
+      "action": "Track separate opening accrued liability and new post-opening expense/accrual, payments (cash/share), FX and ending accrual. If EBIT retains new expense, add liability change or add back expense and deduct actual payments once. Do not add all compensation maximums to book claims or headline price."
+    },
+    {
+      "id": "G03-ACQ-04",
+      "severity": "material",
+      "finding": "FY25-result ZAVA 45.7m paid in 9M2026 (approx 2m operating and 43.682m financing), Eucalyptus 130.346m investing. 318.108m net cash acquisitions combined. Operating cash changes already inside CFO; separate peptide milestones 10m paid/20m conditional max remaining. The latter is not CS Bio earnout or proven additive to every recognized payable.",
+      "action": "Retain historical categories and no double subtract, reconcile milestone and residual liabilities before adding separate cash outflow; preserve 9M classification correction."
+    },
+    {
+      "id": "G03-ACQ-05",
+      "severity": "material",
+      "finding": "Seller share settlement constrained by eligibility, legal cash fallback, price, and aggregate linked issuance cap. Isolated grid uses QA11 seller budget and no competing rescue; cannot be read as funded forecast. Actual aggregate cap based on pre-close A shares/voting power, not current share count. June amendment cash-only Cancelled Options exclusions limit eligibility.",
+      "action": "G03-04 rerun actual monthly funding with combined issuance constraints and separate earnout/service settlement rights. Include stress from reduced eligibility, timing and prices without assuming financing."
+    },
+    {
+      "id": "G03-ACQ-06",
+      "severity": "material",
+      "finding": "2027–30 amortization schedule matches source; 2031 and later disclosed only aggregate 123.808m. Model 2031 20m is assumption, leaving finite 103.808m thereafter under that assumption. Section338(g) planned election, deductible goodwill amount not yet determined; do not add unsupported tax shield.",
+      "action": "G03-06 check finite amortization in DCF, maintain same EBITA/EBIT and D&A treatment, no double deduction or terminal perpetuation; separately assess tax election when quantified."
+    }
+  ],
+  "next": [
+    "G03-04: rebuild monthly cash and funding sensitivity (RPA loss of acceleration, delayed retained rebate collection, dated acquisition obligations, restricted collateral, combined equity cap, refinance and note conversion); distinguish funding gap from equity value zero.",
+    "G03-05/06: test operating assumptions and historical normalized multiple denominator; reconcile service accrual bridge and amortization, verify source and model precision before selecting changes."
+  ],
+  "limitations": [
+    "No current confirmation of December settlement; no full live SEC submissions coverage. Redacted vendor schedules, FX/true-ups, actual share eligibility and payout dates remain unverified. Level3 fair value is not settlement forecast; residual composition not individually quantified.",
+    "Sensitivity grid is seller-only and no monthly capital rerun or new target. Service liability example is illustrative, not company accounting. No assumption all compensation caps are additive or payable.",
+    "No fresh archival hash or full independent legal review; prior hash-matched clauses reused. No G01/G02 independent decision, no report/HTML/model modification or public promotion."
+  ],
+  "gate": "pending",
+  "report": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}

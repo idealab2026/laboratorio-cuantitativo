@@ -1,0 +1,1326 @@
+{
+  "schema": "midas_g02_board_executive_diligence_v1",
+  "company": "Hims & Hers Health, Inc.",
+  "ticker": "HIMS",
+  "as_of_date": "2026-12-09",
+  "status": "author_work_in_progress",
+  "candidate_commit": "c7d8b434f3332b1d9e6dd79899b26f42370ce480",
+  "report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "scope": "Follow-up to G02 coverage P1. Targeted public-source governance and corporate-history diligence; original/current source date and role period separated. Not a forensic investigation, independent gate review, legal opinion or verified personal clearance.",
+  "sources": {
+    "PROXY": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000060/hims-20260428.htm",
+      "date": "2026-04-28",
+      "locator": "Proxy summary pp.2–3, director biographies pp.5–10, governance and committees pp.13–17, ownership pp.22–24, related parties pp.25–26",
+      "review": "Official SEC HTML opened at selected passages; proxy independence determinations dated."
+    },
+    "VOTE": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000096/hims-20260611.htm",
+      "date": "2026-06-15",
+      "locator": "Item 5.07, June 11 meeting, record date April 15 and votes for/withheld, auditor, compensation",
+      "review": "Official SEC HTML opened."
+    },
+    "HUB": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000245/hims-20261104.htm",
+      "date": "2026-11-09",
+      "locator": "Item 5.02, appointment Nov 4, contracts Nov 5, annual cash/equity terms, termination clauses",
+      "review": "Official SEC HTML reopened; summary, not full contracts. Previously cited H05/MC03 in candidate."
+    },
+    "HUB_IR": {
+      "url": "https://investors.hims.com/news/news-details/2026/Dr--Andrew-Huberman-Joins-Hims--Hers-Board-of-Directors/default.aspx",
+      "date": "2026-11-09",
+      "locator": "Appointment announcement and academic background",
+      "review": "Official indexed issuer text."
+    },
+    "AUTOR": {
+      "url": "https://news.hims.com/newsroom/a-note-of-thanks-to-deb-autor",
+      "date": "2026-11-25",
+      "locator": "CEO announcement, Jan 2027 transition, Quality & Safety Committee, functions moved to CLO",
+      "review": "Official indexed issuer text; prospective, not effective today."
+    },
+    "CYBER25": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000022/hims-20251231.htm",
+      "date": "2026-02-23",
+      "locator": "Item 1C Cybersecurity, pp.60–62, February 2026 incident, audit oversight and quarterly CISO-equivalent reporting",
+      "review": "Official SEC HTML selected passages opened."
+    },
+    "CYBER26": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "date": "2026-11-09",
+      "locator": "Part II Item 1A cybersecurity risk, text near 'We have completed the required regulatory and individual notifications'",
+      "review": "Official SEC HTML opened at relevant passage."
+    },
+    "CA_NOTICE": {
+      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-621205",
+      "date": "2026-04-02",
+      "locator": "California AG breach notification listing, breach date",
+      "review": "Official regulator HTML index inspected; linked notification PDF not relied upon for additional unverified numbers."
+    },
+    "QUALITY": {
+      "url": "https://news.hims.com/newsroom/our-commitment-to-quality-and-safety",
+      "date": "2026-10-23",
+      "locator": "Global Head of Quality's description of pharmacy and laboratory controls, CAPA and adverse event process",
+      "review": "Issuer indexed text; policies claimed by issuer, not independent compliance test."
+    },
+    "STITCH": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1576942/000162828026069480/sfix-20261103.htm",
+      "date": "2026-11-03",
+      "locator": "Directors Continuing in Office Until the 2028 Annual Meeting, Kofi Amoo-Gottfried biography",
+      "review": "Official indexed DEF14A; states former DoorDash CMO ended May 2026, supersedes earlier HIMS proxy description of current role."
+    },
+    "MYLAN": {
+      "url": "https://www.justice.gov/archives/opa/pr/mylan-agrees-pay-465-million-resolve-false-claims-act-liability-underpaying-epipen-rebates",
+      "date": "2017-08-17",
+      "locator": "DOJ announcement, EpiPen classification and rebate allegations",
+      "review": "Official regulator indexed text; corporate settlement, no finding about Autor personally."
+    },
+    "TEVA_CASE": {
+      "url": "https://www.justice.gov/atr/case/us-v-teva-pharmaceuticals-usa-inc",
+      "date": "2020-08-25",
+      "locator": "Case overview, charged conduct 2013–15, 2023 DPA",
+      "review": "Official DOJ indexed case summary."
+    },
+    "TEVA_DPA": {
+      "url": "https://www.justice.gov/archives/opa/pr/major-generic-drug-companies-pay-over-quarter-billion-dollars-resolve-price-fixing-charges",
+      "date": "2023-08-21",
+      "locator": "Corporate DPA, Teva penalty and remedies",
+      "review": "Official DOJ indexed announcement, not full DPA PDF review."
+    },
+    "TEVA_CIVIL": {
+      "url": "https://www.justice.gov/archives/opa/pr/drug-maker-teva-pharmaceuticals-agrees-pay-450m-false-claims-act-settlement-resolve-kickback",
+      "date": "2024-10-10",
+      "locator": "Corporate civil settlement, distinct kickback and price-fixing matters",
+      "review": "Official DOJ indexed text; not added to DPA as a loss in HIMS."
+    },
+    "TEVA_2017": {
+      "url": "https://www.sec.gov/Archives/edgar/data/818686/000115752318000255/a51755385ex99_1.htm",
+      "date": "2018-02-08",
+      "locator": "FY2017 results balance sheet discussion and debt, 32.5bn rounded",
+      "review": "Issuer release filed at SEC indexed excerpt."
+    },
+    "TEVA_2022": {
+      "url": "https://www.sec.gov/Archives/edgar/data/818686/000119312523031250/d443725d10k.htm",
+      "date": "2023-02",
+      "locator": "MD&A 2022 Debt Balance and Movements, USD21,212m",
+      "review": "Official SEC indexed 10-K excerpt."
+    },
+    "VIEW": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1811856/000119312524146158/d826528d8k.htm",
+      "date": "2024-05-22",
+      "locator": "Item 1.03 Chapter 11 and effective date of reorganization, old common equity cancelled",
+      "review": "Official SEC indexed 8-K."
+    },
+    "RIPPLE": {
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26369",
+      "date": "2025-08-07",
+      "locator": "Dismissal of appeals; final judgment remains in effect",
+      "review": "Official SEC enforcement release; corporate and named defendants identified; no individual finding against Manuel."
+    },
+    "DOORDASH": {
+      "url": "https://ag.ny.gov/press-release/2025/attorney-general-james-secures-1675-million-doordash-cheating-delivery-workers",
+      "date": "2025-02-24",
+      "locator": "OAG settlement, guaranteed pay/tips May 2017–Sep2019",
+      "review": "Official regulator indexed announcement, not full assurance PDF."
+    },
+    "UBER": {
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2018/10/federal-trade-commission-gives-final-approval-settlement-uber",
+      "date": "2018-10",
+      "locator": "FTC final settlement re 2014/2016 breaches",
+      "review": "Official agency indexed text; predates Okupe's Uber role."
+    },
+    "CAO3": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000226/xslF345X06/wk-form3_1792097089.xml",
+      "date": "2026-10-15",
+      "locator": "Form 3 event Oct 9, no securities beneficially owned",
+      "review": "Official indexed Section16 filing."
+    },
+    "CAO4": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000255/xslF345X06/wk-form4_1794604649.xml",
+      "date": "2026-11-13",
+      "locator": "Table II Nov 11 grant and vesting note",
+      "review": "Official indexed Section16 filing."
+    },
+    "CAO8K": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000220/hims-20261007.htm",
+      "date": "2026-10-07",
+      "locator": "Item 5.02 CAO transition",
+      "review": "Prior G01 primary-source workpaper reopened; direct current re-opening failed. Form3 and 4 corroborate title, not all original appointment terms."
+    },
+    "CANDIDATE": {
+      "url": "https://github.com/idealab2026/laboratorio-cuantitativo/blob/c7d8b434f3332b1d9e6dd79899b26f42370ce480/research/hims/framework-2026-12-08.3/HIMS.md",
+      "locator": "§6.1–6.5; H05/MC03; §9.2",
+      "review": "Exact candidate reopened. Huberman economics already present; this work extends chronology, governance and tests, not a wholly new finding."
+    }
+  },
+  "board": [
+    {
+      "name": "Andrew Dudum",
+      "since": "2016 Hims Inc.; 2021 public board",
+      "independent_at_source_date": false,
+      "committee": "CEO/chair, nomination chair",
+      "experience": "Founder, venture studio and consumer growth",
+      "test": "Capital allocation, succession, independent challenge",
+      "source_ids": [
+        "PROXY",
+        "VOTE"
+      ]
+    },
+    {
+      "name": "Deb Autor",
+      "since": "2024-11",
+      "independent_at_source_date": false,
+      "committee": "Risk (April snapshot); announced Quality & Safety chair Jan2027",
+      "experience": "FDA, Mylan, AstraZeneca; Amneal board; regulatory advisory roles",
+      "test": "Independence status after executive transition not yet established; regulatory decisions, supplier-related conflicts and clinical oversight",
+      "source_ids": [
+        "PROXY",
+        "VOTE",
+        "AUTOR"
+      ]
+    },
+    {
+      "name": "Delos Cosgrove",
+      "since": "2021-01",
+      "independent_at_source_date": true,
+      "committee": "No listed committee in April nominee table",
+      "experience": "Cleveland Clinic CEO 2004–17, Amwell and former View director",
+      "test": "Clinical quality and care model; concurrent healthcare interests",
+      "source_ids": [
+        "PROXY",
+        "VOTE"
+      ]
+    },
+    {
+      "name": "Anja Manuel",
+      "since": "2024-04",
+      "independent_at_source_date": true,
+      "committee": "Audit, Risk (April snapshot)",
+      "experience": "Rice Hadley Gates Manuel, State Department, Ripple board",
+      "test": "International expansion, policy, financial/risk oversight",
+      "source_ids": [
+        "PROXY",
+        "VOTE"
+      ]
+    },
+    {
+      "name": "Christopher Payne",
+      "since": "2024-03",
+      "independent_at_source_date": true,
+      "committee": "Risk chair; Compensation; Nomination (April snapshot)",
+      "experience": "DoorDash president/COO 2016–23, eBay, Amazon, Robinhood board",
+      "test": "Operational scaling, consumer trust and risk management",
+      "source_ids": [
+        "PROXY",
+        "VOTE"
+      ]
+    },
+    {
+      "name": "Andrea Perez",
+      "since": "2021-03",
+      "independent_at_source_date": true,
+      "committee": "Compensation chair (April snapshot)",
+      "experience": "Nike/Jordan women's division, Sony, FP Movement",
+      "test": "Brand, Hers contribution and remuneration linked to per-share results",
+      "source_ids": [
+        "PROXY",
+        "VOTE"
+      ]
+    },
+    {
+      "name": "Kåre Schultz",
+      "since": "2024-07",
+      "independent_at_source_date": true,
+      "committee": "Risk (April snapshot)",
+      "experience": "Teva CEO 2017-11–2023-01, Lundbeck CEO, prior Novo COO",
+      "test": "Procurement, financing and pharmaceutical governance; assess actual related-party disclosures without inferring conflict from prior employment",
+      "source_ids": [
+        "PROXY",
+        "VOTE"
+      ]
+    },
+    {
+      "name": "David Wells",
+      "since": "2021-01",
+      "independent_at_source_date": true,
+      "committee": "Lead independent, Audit chair, Nomination, Risk (April snapshot)",
+      "experience": "Netflix CFO 2010–19; Wise chair, former Trade Desk director",
+      "test": "Acquired accounting, working capital, liquidity, challenge to management, cyber oversight",
+      "source_ids": [
+        "PROXY",
+        "VOTE"
+      ]
+    },
+    {
+      "name": "Kofi Amoo-Gottfried",
+      "since": "2026-06-11",
+      "independent_at_source_date": true,
+      "committee": "Compensation planned subject to election; current committee appointment not reconfirmed",
+      "experience": "Former DoorDash CMO (May 2026 exit per Stitch Fix November proxy), marketing/consumer companies",
+      "test": "Acquisition efficiency and remuneration; correct old current-employer description",
+      "source_ids": [
+        "PROXY",
+        "VOTE",
+        "STITCH"
+      ]
+    },
+    {
+      "name": "Andrew Huberman",
+      "since": "2026-11-04",
+      "independent_at_source_date": false,
+      "committee": "No committee and none expected in 8-K",
+      "experience": "Neuroscience academic, media/advisory activities",
+      "test": "Related-party marketing contract; value contribution, conflict management, scientific claims",
+      "source_ids": [
+        "HUB",
+        "HUB_IR"
+      ]
+    }
+  ],
+  "inputs": {
+    "vote_record": {
+      "date": "2026-04-15",
+      "class_A": 222525754,
+      "class_V": 8377623,
+      "votes_A": 1,
+      "votes_V": 175,
+      "broker_nonvotes": 74228233,
+      "director_votes_for_withheld": {
+        "Dudum": [
+          1504939830,
+          13028642
+        ],
+        "Amoo-Gottfried": [
+          1517440666,
+          527806
+        ],
+        "Autor": [
+          1516370269,
+          1598203
+        ],
+        "Cosgrove": [
+          1516949085,
+          1019387
+        ],
+        "Manuel": [
+          1516973593,
+          994879
+        ],
+        "Payne": [
+          1508808309,
+          9160163
+        ],
+        "Perez": [
+          1516871986,
+          1096486
+        ],
+        "Schultz": [
+          1516971244,
+          997228
+        ],
+        "Wells": [
+          1501758393,
+          16210079
+        ]
+      },
+      "source": "VOTE",
+      "limit": "Do not use April16 beneficial ownership denominator; classes voted together, actual class-level and unaffiliated-holder votes unavailable."
+    },
+    "huberman": {
+      "cash_board_annual": 0.05,
+      "equity_board_annual": 0.25,
+      "advisory_annual": 3.5,
+      "advisory_years": 2,
+      "optional_video_annual_max": 1,
+      "scicomm_annual": 5,
+      "scicomm_max_years": 3,
+      "scicomm_disclosed_personal_interest_annual": 2.1,
+      "source": "HUB; MUSD",
+      "limit": "Annualized amounts, not personal compensation paid or expense recognized; initial board proration and actual cash timing unknown. Scicomm payment includes disclosed personal economic interest; never sum it again."
+    },
+    "tevas_debt": {
+      "FY2017_rounded": 32500,
+      "FY2022": 21212,
+      "source": "TEVA_2017; TEVA_2022; MUSD",
+      "limit": "Consolidated reported debt, first date rounded; FY2017 after CEO appointment and not exact start date. No attribution to executive alone."
+    },
+    "cao": {
+      "form3_event": "2026-10-09",
+      "initial_beneficial_owned": 0,
+      "grant_date": "2026-11-11",
+      "rsu_award": 102774,
+      "vesting_years": 4,
+      "first_anniversary_share": 0.25,
+      "source": "CAO3; CAO4"
+    },
+    "base2027": {
+      "revenue_musd": 3705.2,
+      "source": "CANDIDATE §9.2 frozen model"
+    },
+    "assumptions": {
+      "incremental_contribution_before_contract_pct": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "limit": "Illustrative annual incremental contribution after all other attributable costs, before specific advisory and advertising costs. Not observed margin, not forecast."
+    }
+  },
+  "corporate_case_context": [
+    {
+      "person": "Deb Autor",
+      "organization": "Mylan",
+      "role_period": "2013–2019 quality/regulatory leadership per proxy",
+      "event_period": "2017 settlement",
+      "source_ids": [
+        "PROXY",
+        "MYLAN"
+      ],
+      "result": "DOJ announced USD465m corporate settlement of EpiPen rebate/classification allegations. Overlap in corporate tenure, different subject area; no personal responsibility established.",
+      "lesson": "Require robust compliance escalation, pricing/rebate checks and disclosure, not a personal adverse finding."
+    },
+    {
+      "person": "Kåre Schultz",
+      "organization": "Teva",
+      "role_period": "Nov2017–Jan2023 CEO",
+      "event_period": "2013–15 alleged antitrust conduct, 2020 charges, Aug2023 DPA, Oct2024 civil settlement",
+      "source_ids": [
+        "PROXY",
+        "TEVA_CASE",
+        "TEVA_DPA",
+        "TEVA_CIVIL",
+        "TEVA_2017",
+        "TEVA_2022"
+      ],
+      "result": "Charged price-fixing conduct predates his CEO tenure; proceedings during and corporate resolutions after it. 2017–22 debt fell materially. No attribution of alleged conduct or entire deleveraging personally.",
+      "lesson": "Assess both restructuring/deleveraging competence and corporate compliance context; not a prediction of HIMS outcomes."
+    },
+    {
+      "person": "Delos Cosgrove",
+      "organization": "View",
+      "role_period": "Mar2021–Aug2024 director",
+      "event_period": "Apr–May2024 Chapter 11",
+      "source_ids": [
+        "PROXY",
+        "VIEW"
+      ],
+      "result": "Company reorganized in Chapter 11 and pre-reorganization equity was cancelled during board tenure. No finding of individual causation or wrongdoing.",
+      "lesson": "Board experience includes adverse financing outcomes; examine financing discipline and mitigation, not biography-only ranking."
+    },
+    {
+      "person": "Anja Manuel",
+      "organization": "Ripple Labs",
+      "role_period": "Director from Aug2017 per proxy",
+      "event_period": "2020 enforcement, Aug2024 final judgment, Aug2025 appeals dismissed",
+      "source_ids": [
+        "PROXY",
+        "RIPPLE"
+      ],
+      "result": "SEC confirms remaining final judgment against Ripple, including $125,035,150 civil penalty and injunction. The enforcement release does not establish personal responsibility of Manuel.",
+      "lesson": "International and regulatory expertise does not eliminate organizational regulatory risk."
+    },
+    {
+      "person": "Christopher Payne; Kofi Amoo-Gottfried",
+      "organization": "DoorDash",
+      "role_period": "Payne president/COO Jan2016–Mar2023; Amoo-Gottfried marketing from May2019, CMO 2022–May2026",
+      "event_period": "May2017–Sep2019 conduct, Feb2025 state settlement",
+      "source_ids": [
+        "PROXY",
+        "STITCH",
+        "DOORDASH"
+      ],
+      "result": "NY OAG settlement $16.75m restitution and up to $1m administration cost; partial tenure overlap differs by individual, no personal attribution in consulted release.",
+      "lesson": "Evaluate clear commercial disclosures, customer trust and incentives; distinguish operational experience from finding of culpability."
+    },
+    {
+      "person": "Yemi Okupe",
+      "organization": "Uber",
+      "role_period": "Jun2019–Jun2021 divisional CFO",
+      "event_period": "2014/2016 data breaches; Oct2018 final FTC settlement",
+      "source_ids": [
+        "PROXY",
+        "UBER"
+      ],
+      "result": "FTC settlement predates Okupe's Uber employment; no adverse personal inference.",
+      "lesson": "Prior company context, not a negative individual finding."
+    },
+    {
+      "person": "Mo Elshenawy",
+      "organization": "Cruise",
+      "role_period": "Engineering and senior leadership per proxy",
+      "event_period": "2023–24",
+      "source_ids": [
+        "PROXY",
+        "CANDIDATE"
+      ],
+      "result": "Previous G01/G02 investigation already documented regulatory proceedings and GM's decision to cease robotaxi funding; not independently rechecked this iteration.",
+      "lesson": "Retain existing corporate evidence and test net technology productivity and safety; do not impute personal responsibility."
+    }
+  ],
+  "calculations": [
+    {
+      "id": "vote.class_V_max_votes",
+      "type": "calculated",
+      "formula": "class_V*votes_per_V",
+      "operands": {
+        "class_V": 8377623,
+        "votes_per_V": 175
+      },
+      "result": 1466084025,
+      "unit": "votes",
+      "period": "2026-04-15",
+      "limit": "Maximum vote capacity at meeting record date, not observed ballots."
+    },
+    {
+      "id": "vote.total_eligible",
+      "type": "calculated",
+      "formula": "class_A*votes_A+class_V_max_votes",
+      "operands": {
+        "class_A": 222525754,
+        "votes_A": 1,
+        "class_V_max_votes": 1466084025
+      },
+      "result": 1688609779,
+      "unit": "votes",
+      "period": "2026-04-15",
+      "limit": "Single-class combined vote denominator."
+    },
+    {
+      "id": "vote.class_V_vote_capacity_pct",
+      "type": "calculated",
+      "formula": "100*class_V_max_votes/total_eligible",
+      "operands": {
+        "class_V_max_votes": 1466084025,
+        "total_eligible": 1688609779
+      },
+      "result": 86.82195515107223,
+      "unit": "percent",
+      "period": "2026-04-15",
+      "limit": "Not beneficial ownership or actual exercised voting power."
+    },
+    {
+      "id": "vote.Dudum.cast",
+      "type": "calculated",
+      "formula": "for+withheld",
+      "operands": {
+        "for": 1504939830,
+        "withheld": 13028642
+      },
+      "result": 1517968472,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Excludes broker nonvotes; combined classes."
+    },
+    {
+      "id": "vote.Dudum.for_pct",
+      "type": "calculated",
+      "formula": "100*for/(for+withheld)",
+      "operands": {
+        "for": 1504939830,
+        "withheld": 13028642
+      },
+      "result": 99.14170536211242,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Combined vote-weighted result; cannot infer support by public float, minority holders or persons."
+    },
+    {
+      "id": "vote.Dudum.min_A_for",
+      "type": "calculated",
+      "formula": "max(0,for-max_V_votes)",
+      "operands": {
+        "for": 1504939830,
+        "max_V_votes": 1466084025
+      },
+      "result": 38855805,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Arithmetic minimum possible A votes for, not actual A or minority vote. A holders include controller-related shares."
+    },
+    {
+      "id": "vote.Dudum.min_A_for_pct_outstanding",
+      "type": "calculated",
+      "formula": "100*min_A_for/class_A_eligible",
+      "operands": {
+        "min_A_for": 38855805,
+        "class_A_eligible": 222525754
+      },
+      "result": 17.461262034416027,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Lower bound of Class A outstanding voted FOR, not actual participation or minority support."
+    },
+    {
+      "id": "vote.Amoo_Gottfried.cast",
+      "type": "calculated",
+      "formula": "for+withheld",
+      "operands": {
+        "for": 1517440666,
+        "withheld": 527806
+      },
+      "result": 1517968472,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Excludes broker nonvotes; combined classes."
+    },
+    {
+      "id": "vote.Amoo_Gottfried.for_pct",
+      "type": "calculated",
+      "formula": "100*for/(for+withheld)",
+      "operands": {
+        "for": 1517440666,
+        "withheld": 527806
+      },
+      "result": 99.96522944911335,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Combined vote-weighted result; cannot infer support by public float, minority holders or persons."
+    },
+    {
+      "id": "vote.Amoo_Gottfried.min_A_for",
+      "type": "calculated",
+      "formula": "max(0,for-max_V_votes)",
+      "operands": {
+        "for": 1517440666,
+        "max_V_votes": 1466084025
+      },
+      "result": 51356641,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Arithmetic minimum possible A votes for, not actual A or minority vote. A holders include controller-related shares."
+    },
+    {
+      "id": "vote.Amoo_Gottfried.min_A_for_pct_outstanding",
+      "type": "calculated",
+      "formula": "100*min_A_for/class_A_eligible",
+      "operands": {
+        "min_A_for": 51356641,
+        "class_A_eligible": 222525754
+      },
+      "result": 23.078965053186607,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Lower bound of Class A outstanding voted FOR, not actual participation or minority support."
+    },
+    {
+      "id": "vote.Autor.cast",
+      "type": "calculated",
+      "formula": "for+withheld",
+      "operands": {
+        "for": 1516370269,
+        "withheld": 1598203
+      },
+      "result": 1517968472,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Excludes broker nonvotes; combined classes."
+    },
+    {
+      "id": "vote.Autor.for_pct",
+      "type": "calculated",
+      "formula": "100*for/(for+withheld)",
+      "operands": {
+        "for": 1516370269,
+        "withheld": 1598203
+      },
+      "result": 99.89471434819102,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Combined vote-weighted result; cannot infer support by public float, minority holders or persons."
+    },
+    {
+      "id": "vote.Autor.min_A_for",
+      "type": "calculated",
+      "formula": "max(0,for-max_V_votes)",
+      "operands": {
+        "for": 1516370269,
+        "max_V_votes": 1466084025
+      },
+      "result": 50286244,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Arithmetic minimum possible A votes for, not actual A or minority vote. A holders include controller-related shares."
+    },
+    {
+      "id": "vote.Autor.min_A_for_pct_outstanding",
+      "type": "calculated",
+      "formula": "100*min_A_for/class_A_eligible",
+      "operands": {
+        "min_A_for": 50286244,
+        "class_A_eligible": 222525754
+      },
+      "result": 22.59794342725831,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Lower bound of Class A outstanding voted FOR, not actual participation or minority support."
+    },
+    {
+      "id": "vote.Cosgrove.cast",
+      "type": "calculated",
+      "formula": "for+withheld",
+      "operands": {
+        "for": 1516949085,
+        "withheld": 1019387
+      },
+      "result": 1517968472,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Excludes broker nonvotes; combined classes."
+    },
+    {
+      "id": "vote.Cosgrove.for_pct",
+      "type": "calculated",
+      "formula": "100*for/(for+withheld)",
+      "operands": {
+        "for": 1516949085,
+        "withheld": 1019387
+      },
+      "result": 99.93284531142753,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Combined vote-weighted result; cannot infer support by public float, minority holders or persons."
+    },
+    {
+      "id": "vote.Cosgrove.min_A_for",
+      "type": "calculated",
+      "formula": "max(0,for-max_V_votes)",
+      "operands": {
+        "for": 1516949085,
+        "max_V_votes": 1466084025
+      },
+      "result": 50865060,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Arithmetic minimum possible A votes for, not actual A or minority vote. A holders include controller-related shares."
+    },
+    {
+      "id": "vote.Cosgrove.min_A_for_pct_outstanding",
+      "type": "calculated",
+      "formula": "100*min_A_for/class_A_eligible",
+      "operands": {
+        "min_A_for": 50865060,
+        "class_A_eligible": 222525754
+      },
+      "result": 22.858055342214456,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Lower bound of Class A outstanding voted FOR, not actual participation or minority support."
+    },
+    {
+      "id": "vote.Manuel.cast",
+      "type": "calculated",
+      "formula": "for+withheld",
+      "operands": {
+        "for": 1516973593,
+        "withheld": 994879
+      },
+      "result": 1517968472,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Excludes broker nonvotes; combined classes."
+    },
+    {
+      "id": "vote.Manuel.for_pct",
+      "type": "calculated",
+      "formula": "100*for/(for+withheld)",
+      "operands": {
+        "for": 1516973593,
+        "withheld": 994879
+      },
+      "result": 99.93445983771394,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Combined vote-weighted result; cannot infer support by public float, minority holders or persons."
+    },
+    {
+      "id": "vote.Manuel.min_A_for",
+      "type": "calculated",
+      "formula": "max(0,for-max_V_votes)",
+      "operands": {
+        "for": 1516973593,
+        "max_V_votes": 1466084025
+      },
+      "result": 50889568,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Arithmetic minimum possible A votes for, not actual A or minority vote. A holders include controller-related shares."
+    },
+    {
+      "id": "vote.Manuel.min_A_for_pct_outstanding",
+      "type": "calculated",
+      "formula": "100*min_A_for/class_A_eligible",
+      "operands": {
+        "min_A_for": 50889568,
+        "class_A_eligible": 222525754
+      },
+      "result": 22.86906889887451,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Lower bound of Class A outstanding voted FOR, not actual participation or minority support."
+    },
+    {
+      "id": "vote.Payne.cast",
+      "type": "calculated",
+      "formula": "for+withheld",
+      "operands": {
+        "for": 1508808309,
+        "withheld": 9160163
+      },
+      "result": 1517968472,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Excludes broker nonvotes; combined classes."
+    },
+    {
+      "id": "vote.Payne.for_pct",
+      "type": "calculated",
+      "formula": "100*for/(for+withheld)",
+      "operands": {
+        "for": 1508808309,
+        "withheld": 9160163
+      },
+      "result": 99.39655116894944,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Combined vote-weighted result; cannot infer support by public float, minority holders or persons."
+    },
+    {
+      "id": "vote.Payne.min_A_for",
+      "type": "calculated",
+      "formula": "max(0,for-max_V_votes)",
+      "operands": {
+        "for": 1508808309,
+        "max_V_votes": 1466084025
+      },
+      "result": 42724284,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Arithmetic minimum possible A votes for, not actual A or minority vote. A holders include controller-related shares."
+    },
+    {
+      "id": "vote.Payne.min_A_for_pct_outstanding",
+      "type": "calculated",
+      "formula": "100*min_A_for/class_A_eligible",
+      "operands": {
+        "min_A_for": 42724284,
+        "class_A_eligible": 222525754
+      },
+      "result": 19.199703059988284,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Lower bound of Class A outstanding voted FOR, not actual participation or minority support."
+    },
+    {
+      "id": "vote.Perez.cast",
+      "type": "calculated",
+      "formula": "for+withheld",
+      "operands": {
+        "for": 1516871986,
+        "withheld": 1096486
+      },
+      "result": 1517968472,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Excludes broker nonvotes; combined classes."
+    },
+    {
+      "id": "vote.Perez.for_pct",
+      "type": "calculated",
+      "formula": "100*for/(for+withheld)",
+      "operands": {
+        "for": 1516871986,
+        "withheld": 1096486
+      },
+      "result": 99.92776622043043,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Combined vote-weighted result; cannot infer support by public float, minority holders or persons."
+    },
+    {
+      "id": "vote.Perez.min_A_for",
+      "type": "calculated",
+      "formula": "max(0,for-max_V_votes)",
+      "operands": {
+        "for": 1516871986,
+        "max_V_votes": 1466084025
+      },
+      "result": 50787961,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Arithmetic minimum possible A votes for, not actual A or minority vote. A holders include controller-related shares."
+    },
+    {
+      "id": "vote.Perez.min_A_for_pct_outstanding",
+      "type": "calculated",
+      "formula": "100*min_A_for/class_A_eligible",
+      "operands": {
+        "min_A_for": 50787961,
+        "class_A_eligible": 222525754
+      },
+      "result": 22.82340811661737,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Lower bound of Class A outstanding voted FOR, not actual participation or minority support."
+    },
+    {
+      "id": "vote.Schultz.cast",
+      "type": "calculated",
+      "formula": "for+withheld",
+      "operands": {
+        "for": 1516971244,
+        "withheld": 997228
+      },
+      "result": 1517968472,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Excludes broker nonvotes; combined classes."
+    },
+    {
+      "id": "vote.Schultz.for_pct",
+      "type": "calculated",
+      "formula": "100*for/(for+withheld)",
+      "operands": {
+        "for": 1516971244,
+        "withheld": 997228
+      },
+      "result": 99.93430509141695,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Combined vote-weighted result; cannot infer support by public float, minority holders or persons."
+    },
+    {
+      "id": "vote.Schultz.min_A_for",
+      "type": "calculated",
+      "formula": "max(0,for-max_V_votes)",
+      "operands": {
+        "for": 1516971244,
+        "max_V_votes": 1466084025
+      },
+      "result": 50887219,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Arithmetic minimum possible A votes for, not actual A or minority vote. A holders include controller-related shares."
+    },
+    {
+      "id": "vote.Schultz.min_A_for_pct_outstanding",
+      "type": "calculated",
+      "formula": "100*min_A_for/class_A_eligible",
+      "operands": {
+        "min_A_for": 50887219,
+        "class_A_eligible": 222525754
+      },
+      "result": 22.868013290722295,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Lower bound of Class A outstanding voted FOR, not actual participation or minority support."
+    },
+    {
+      "id": "vote.Wells.cast",
+      "type": "calculated",
+      "formula": "for+withheld",
+      "operands": {
+        "for": 1501758393,
+        "withheld": 16210079
+      },
+      "result": 1517968472,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Excludes broker nonvotes; combined classes."
+    },
+    {
+      "id": "vote.Wells.for_pct",
+      "type": "calculated",
+      "formula": "100*for/(for+withheld)",
+      "operands": {
+        "for": 1501758393,
+        "withheld": 16210079
+      },
+      "result": 98.93212017910739,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Combined vote-weighted result; cannot infer support by public float, minority holders or persons."
+    },
+    {
+      "id": "vote.Wells.min_A_for",
+      "type": "calculated",
+      "formula": "max(0,for-max_V_votes)",
+      "operands": {
+        "for": 1501758393,
+        "max_V_votes": 1466084025
+      },
+      "result": 35674368,
+      "unit": "votes",
+      "period": "2026-06-11",
+      "limit": "Arithmetic minimum possible A votes for, not actual A or minority vote. A holders include controller-related shares."
+    },
+    {
+      "id": "vote.Wells.min_A_for_pct_outstanding",
+      "type": "calculated",
+      "formula": "100*min_A_for/class_A_eligible",
+      "operands": {
+        "min_A_for": 35674368,
+        "class_A_eligible": 222525754
+      },
+      "result": 16.03156819322585,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Lower bound of Class A outstanding voted FOR, not actual participation or minority support."
+    },
+    {
+      "id": "board.june_independence_pct",
+      "type": "calculated",
+      "formula": "100*proxy_independent_elected/june_elected",
+      "operands": {
+        "proxy_independent_elected": 7,
+        "june_elected": 9
+      },
+      "result": 77.77777777777777,
+      "unit": "percent",
+      "period": "2026-06-11",
+      "limit": "Uses proxy independence determinations for elected nominees."
+    },
+    {
+      "id": "board.november_independence_pct_conditional",
+      "type": "calculated",
+      "formula": "100*prior_independent_count/new_board_size",
+      "operands": {
+        "prior_independent_count": 7,
+        "new_board_size": 10
+      },
+      "result": 70,
+      "unit": "percent",
+      "period": "2026-11-04",
+      "limit": "Assumes other independence determinations unchanged; no current committee roster certified."
+    },
+    {
+      "id": "huberman.annual_cash_base",
+      "type": "calculated",
+      "formula": "cash_board+advisory+scicomm",
+      "operands": {
+        "cash_board": 0.05,
+        "advisory": 3.5,
+        "scicomm": 5
+      },
+      "result": 8.55,
+      "unit": "MUSD per year",
+      "period": "Annualized November contracts",
+      "limit": "Not actual FY2026 paid or FY2027 incremental expense; includes full-year board fee despite initial proration."
+    },
+    {
+      "id": "huberman.annual_cash_with_optional",
+      "type": "calculated",
+      "formula": "base_cash+optional_video_max",
+      "operands": {
+        "base_cash": 8.55,
+        "optional_video_max": 1
+      },
+      "result": 9.55,
+      "unit": "MUSD per year",
+      "period": "Annualized",
+      "limit": "Optional is cap, not guaranteed."
+    },
+    {
+      "id": "huberman.annual_cash_and_equity_max",
+      "type": "calculated",
+      "formula": "cash_with_optional+equity_board",
+      "operands": {
+        "cash_with_optional": 9.55,
+        "equity_board": 0.25
+      },
+      "result": 9.8,
+      "unit": "MUSD per year",
+      "period": "Annualized",
+      "limit": "Cash plus grant value, not all cash or personal remuneration."
+    },
+    {
+      "id": "huberman.full_term_base_contract_cash",
+      "type": "calculated",
+      "formula": "advisory_annual*advisory_years+scicomm_annual*max_years",
+      "operands": {
+        "advisory_annual": 3.5,
+        "advisory_years": 2,
+        "scicomm_annual": 5,
+        "max_years": 3
+      },
+      "result": 22,
+      "unit": "MUSD",
+      "period": "Hypothetical full contract terms",
+      "limit": "Assumes full service duration, excludes director fees. Scicomm terminable for convenience effective no earlier than Nov5 2027; both agreements have breach termination; not a guaranteed liability."
+    },
+    {
+      "id": "huberman.full_term_cash_with_optional",
+      "type": "calculated",
+      "formula": "base_full_term+optional_annual_max*advisory_years",
+      "operands": {
+        "base_full_term": 22,
+        "optional_annual_max": 1,
+        "advisory_years": 2
+      },
+      "result": 24,
+      "unit": "MUSD",
+      "period": "Hypothetical full terms",
+      "limit": "Optional video payments fully used for two years assumed, excludes director fees; no current accrued liability inference."
+    },
+    {
+      "id": "huberman.disclosed_scicomm_interest_share",
+      "type": "calculated",
+      "formula": "100*disclosed_interest/annual_vendor_fee",
+      "operands": {
+        "disclosed_interest": 2.1,
+        "annual_vendor_fee": 5
+      },
+      "result": 42,
+      "unit": "percent",
+      "period": "Annualized",
+      "limit": "Ratio of disclosed dollar interest to fee, NOT ownership share or actual payout."
+    },
+    {
+      "id": "huberman.base_contract_cash_pct_base_sales",
+      "type": "calculated",
+      "formula": "100*(advisory+scicomm)/base_revenue",
+      "operands": {
+        "advisory": 3.5,
+        "scicomm": 5,
+        "base_revenue": 3705.2
+      },
+      "result": 0.22940731944294507,
+      "unit": "percent",
+      "period": "FY2027 hypothetical",
+      "limit": "Scale diagnostic only, do not add automatically to existing aggregate marketing/G&A budget."
+    },
+    {
+      "id": "huberman.base.required_incremental_sales_10",
+      "type": "calculated",
+      "formula": "annual_contract_cash/(incremental_contribution_pct/100)",
+      "operands": {
+        "annual_contract_cash": 8.5,
+        "incremental_contribution_pct": 10
+      },
+      "result": 85,
+      "unit": "MUSD per year",
+      "period": "Illustrative steady-state",
+      "limit": "Incremental net contribution after other attributable costs, before these marketing/advisory fees. No board compensation included, no causal attribution, no assumed marginal return; use measured incremental contribution not attributed gross bookings."
+    },
+    {
+      "id": "huberman.optional_max.required_incremental_sales_10",
+      "type": "calculated",
+      "formula": "annual_contract_cash/(incremental_contribution_pct/100)",
+      "operands": {
+        "annual_contract_cash": 9.5,
+        "incremental_contribution_pct": 10
+      },
+      "result": 95,
+      "unit": "MUSD per year",
+      "period": "Illustrative steady-state",
+      "limit": "Incremental net contribution after other attributable costs, before these marketing/advisory fees. No board compensation included, no causal attribution, no assumed marginal return; use measured incremental contribution not attributed gross bookings."
+    },
+    {
+      "id": "huberman.base.required_incremental_sales_20",
+      "type": "calculated",
+      "formula": "annual_contract_cash/(incremental_contribution_pct/100)",
+      "operands": {
+        "annual_contract_cash": 8.5,
+        "incremental_contribution_pct": 20
+      },
+      "result": 42.5,
+      "unit": "MUSD per year",
+      "period": "Illustrative steady-state",
+      "limit": "Incremental net contribution after other attributable costs, before these marketing/advisory fees. No board compensation included, no causal attribution, no assumed marginal return; use measured incremental contribution not attributed gross bookings."
+    },
+    {
+      "id": "huberman.optional_max.required_incremental_sales_20",
+      "type": "calculated",
+      "formula": "annual_contract_cash/(incremental_contribution_pct/100)",
+      "operands": {
+        "annual_contract_cash": 9.5,
+        "incremental_contribution_pct": 20
+      },
+      "result": 47.5,
+      "unit": "MUSD per year",
+      "period": "Illustrative steady-state",
+      "limit": "Incremental net contribution after other attributable costs, before these marketing/advisory fees. No board compensation included, no causal attribution, no assumed marginal return; use measured incremental contribution not attributed gross bookings."
+    },
+    {
+      "id": "huberman.base.required_incremental_sales_30",
+      "type": "calculated",
+      "formula": "annual_contract_cash/(incremental_contribution_pct/100)",
+      "operands": {
+        "annual_contract_cash": 8.5,
+        "incremental_contribution_pct": 30
+      },
+      "result": 28.333333333333336,
+      "unit": "MUSD per year",
+      "period": "Illustrative steady-state",
+      "limit": "Incremental net contribution after other attributable costs, before these marketing/advisory fees. No board compensation included, no causal attribution, no assumed marginal return; use measured incremental contribution not attributed gross bookings."
+    },
+    {
+      "id": "huberman.optional_max.required_incremental_sales_30",
+      "type": "calculated",
+      "formula": "annual_contract_cash/(incremental_contribution_pct/100)",
+      "operands": {
+        "annual_contract_cash": 9.5,
+        "incremental_contribution_pct": 30
+      },
+      "result": 31.666666666666668,
+      "unit": "MUSD per year",
+      "period": "Illustrative steady-state",
+      "limit": "Incremental net contribution after other attributable costs, before these marketing/advisory fees. No board compensation included, no causal attribution, no assumed marginal return; use measured incremental contribution not attributed gross bookings."
+    },
+    {
+      "id": "huberman.base.required_incremental_sales_40",
+      "type": "calculated",
+      "formula": "annual_contract_cash/(incremental_contribution_pct/100)",
+      "operands": {
+        "annual_contract_cash": 8.5,
+        "incremental_contribution_pct": 40
+      },
+      "result": 21.25,
+      "unit": "MUSD per year",
+      "period": "Illustrative steady-state",
+      "limit": "Incremental net contribution after other attributable costs, before these marketing/advisory fees. No board compensation included, no causal attribution, no assumed marginal return; use measured incremental contribution not attributed gross bookings."
+    },
+    {
+      "id": "huberman.optional_max.required_incremental_sales_40",
+      "type": "calculated",
+      "formula": "annual_contract_cash/(incremental_contribution_pct/100)",
+      "operands": {
+        "annual_contract_cash": 9.5,
+        "incremental_contribution_pct": 40
+      },
+      "result": 23.75,
+      "unit": "MUSD per year",
+      "period": "Illustrative steady-state",
+      "limit": "Incremental net contribution after other attributable costs, before these marketing/advisory fees. No board compensation included, no causal attribution, no assumed marginal return; use measured incremental contribution not attributed gross bookings."
+    },
+    {
+      "id": "teva.debt_change",
+      "type": "calculated",
+      "formula": "FY2022-FY2017",
+      "operands": {
+        "FY2022": 21212,
+        "FY2017": 32500
+      },
+      "result": -11288,
+      "unit": "MUSD approximate",
+      "period": "FY2017–FY2022",
+      "limit": "Consolidated result includes asset disposals/FX/other factors, not isolated personal outcome."
+    },
+    {
+      "id": "teva.debt_change_pct",
+      "type": "calculated",
+      "formula": "100*(FY2022/FY2017-1)",
+      "operands": {
+        "FY2022": 21212,
+        "FY2017": 32500
+      },
+      "result": -34.73230769230769,
+      "unit": "percent approximate",
+      "period": "FY2017–FY2022",
+      "limit": "2017 rounded; not a total shareholder return."
+    }
+  ],
+  "checks": {
+    "vote_Dudum_cast_reconciles": true,
+    "vote_Amoo_Gottfried_cast_reconciles": true,
+    "vote_Autor_cast_reconciles": true,
+    "vote_Cosgrove_cast_reconciles": true,
+    "vote_Manuel_cast_reconciles": true,
+    "vote_Payne_cast_reconciles": true,
+    "vote_Perez_cast_reconciles": true,
+    "vote_Schultz_cast_reconciles": true,
+    "vote_Wells_cast_reconciles": true,
+    "board_elected_count": true,
+    "board_nov_count": true,
+    "independence_count": true,
+    "vote_eligible_bound": true,
+    "annual_cash_matches_existing_mc03": true,
+    "contract_interest_not_double_counted": true,
+    "unique_calculation_ids": true
+  },
+  "findings": [
+    {
+      "id": "G02-GOV-01",
+      "chapters": [
+        "6.1",
+        "6.5"
+      ],
+      "finding": "Board of nine elected June 11; 7 independent by April proxy. November 4 adds expressly non-independent Huberman, ten members, conditional 7/10 if other determinations unchanged. Pendarvis and Carroll not reelected; Carroll stays Global CMO. Current post-election committee roster and replacement audit member not established by April proxy. Record former DoorDash CMO exit May 2026 per Stitch Fix Nov proxy.",
+      "action": "Add dated board and committee matrix; avoid presenting April membership as December fact."
+    },
+    {
+      "id": "G02-GOV-02",
+      "chapters": [
+        "6.5",
+        "6.7"
+      ],
+      "finding": "Voting results reflect joint voting with supervoting V shares. Do not equate overwhelming combined support with public/minority support. Compute only arithmetic Class A lower bounds, not actual minority votes. Independent lead director and Audit/Risk mandate exist but do not neutralize controller.",
+      "action": "Add vote-based checks and dated denominators, distinguish votes and economic ownership."
+    },
+    {
+      "id": "G02-GOV-03",
+      "chapters": [
+        "6.4",
+        "6.5",
+        "6.7",
+        "9.3"
+      ],
+      "finding": "Huberman annual economics were already in candidate H05/MC03. New analysis adds board independence, full-term conditional vendor expense, contractual termination, $2.1m disclosed personal interest already within Scicomm fee, and required incremental contribution test. No evidence actual commercial return or unfair price; 10-K FY26 promised full agreements.",
+      "action": "Integrate incremental diligence into existing Huberman subsection, not duplicate it. Review both agreements and approval/recusal disclosure when available; reconcile aggregate marketing and G&A before adding cash costs."
+    },
+    {
+      "id": "G02-GOV-04",
+      "chapters": [
+        "6.1",
+        "6.3",
+        "6.4"
+      ],
+      "finding": "Franklin Form3 reports no beneficial holdings on Oct9; Form4 reports 102774 service-based RSUs on Nov11 over four years with 25% first anniversary company vesting date. Not already-issued shares, grant-date fair value not stated in this Form4. Direct original Oct7 8-K inaccessible in current attempt; prior G01 record retained.",
+      "action": "Add to dated incentives and controller coverage; no automatic dilution or estimated grant-date value."
+    },
+    {
+      "id": "G02-GOV-05",
+      "chapters": [
+        "4.2",
+        "6.3",
+        "11.1"
+      ],
+      "finding": "February 2026 confirmed access to customer support platform and some data. FY25 10-K says medical record not accessed and did not then expect material impact; Q3 10-Q reports required notices completed. California AG public index corroborates notification. Distinct from FTC privacy/billing complaint; material total economic loss not disclosed in consulted sources. Audit Committee cyber oversight and quarterly security reporting; operational escalation to CTO. No personal blame or proof of effective control from reported policies.",
+      "action": "Monitor disclosed remediation evidence, subsequent litigation/costs, security incidents and confidence/retention. Avoid duplicating FTC reserve or booking unsupported losses."
+    },
+    {
+      "id": "G02-GOV-06",
+      "chapters": [
+        "6.1",
+        "6.3",
+        "6.5"
+      ],
+      "finding": "November 25 CEO announcement moves Autor's executive duties under CLO from Jan2027 and specifies future Quality & Safety committee chair. October quality statement describes controls and CAPA but does not independently verify operating compliance. No assumption independence will be restored; exact charter and current committee composition need confirmation.",
+      "action": "Verify effective transition and committee oversight, independent review of safety metrics and incident response."
+    },
+    {
+      "id": "G02-GOV-07",
+      "chapters": [
+        "6.3",
+        "6.7"
+      ],
+      "finding": "Targeted corporate case diligence extends prior Cruise review to six other case/role pairings. Context includes Teva debt reduction and timing mismatches; no cases in retrieved sources establish individual wrongdoing by the HIMS individuals reviewed. No global or person-specific clearance, no subjective numerical score.",
+      "action": "Retain dated evidence, distinguish adverse corporate events from individual accountability. Remaining prior employers and jurisdiction-specific legal/sanctions/insolvency checks not exhausted."
+    }
+  ],
+  "handoff": [
+    "Add actual elected board and November appointment to §§6.1–6.5. Correct dated committee scope; verify contemporary committee roster, Huberman agreement approval and Quality & Safety charter when available.",
+    "Connect Huberman incremental contribution, technology/cyber oversight and M&A financial controls to model without adding costs twice; full-year contracts and actual accounting pending.",
+    "No finding of individual misconduct from corporate proceedings; continue proportionate diligence of remaining prior employers and material executives, including CLO/CMO/COO/CBO, before final G02 decision.",
+    "Keep G01 pending; report Markdown/HTML and frozen valuation unchanged. Next author priority C08: international competitor and market evidence."
+  ],
+  "limitations": [
+    "Current board independence except Huberman extrapolates prior proxy determinations; exact post-election committee roster not reconfirmed. No assertion no additional changes after the last inspected filings.",
+    "Some official sources indexed extracts rather than full originals; no fresh archive hash. CAO8K direct access failed; prior verified record and later Forms 3/4 used. No PDF examined.",
+    "Corporate-history check selective, not exhaustive of personal legal records, prior employer sanctions, conflicts or insolvencies. No individual fault or proof of absence of wrongdoing; no quantitative management score.",
+    "Commercial return and contract-specific accounting/actual payments unknown; annualized/full-term hypotheticals do not change frozen model."
+  ],
+  "gate": "pending",
+  "report": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}

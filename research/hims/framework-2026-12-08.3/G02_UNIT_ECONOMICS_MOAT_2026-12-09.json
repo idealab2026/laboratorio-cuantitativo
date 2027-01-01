@@ -1,0 +1,1322 @@
+{
+  "schema": "midas_g02_unit_economics_moat_v1",
+  "ticker": "HIMS",
+  "company": "Hims & Hers Health, Inc.",
+  "as_of_date": "2026-12-09",
+  "status": "author_work_in_progress",
+  "candidate_commit": "a790eab100f7c91a19b021791217f4985a3b3eac",
+  "report_blob": "b45706eb4a87fc6f58b94ae3434dcc6aeb6c3898",
+  "scope": "G02 economic diagnostics and a disclosed peer test of proposed moat; preserve HIMS.md and HTML for pending independent G01. No new valuation, ratification or publication.",
+  "sources": [
+    {
+      "id": "HIMS_Q3",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/hims-20260930.htm",
+      "form": "10-Q",
+      "period_end": "2026-09-30",
+      "locators": [
+        "p. 2 Condensed Consolidated Statements of Operations",
+        "Note Segment Reporting p. 37 (paid customer acquisition costs)",
+        "MD&A Revenue and Key Business Metrics pp. 40-43; Marketing and Results of Operations pp. 47-51"
+      ],
+      "access": "Direct SEC HTML opened and relevant tables read in current iteration; no new archive hash claimed."
+    },
+    {
+      "id": "HIMS_Q2",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000163/hims-20260630.htm",
+      "form": "10-Q",
+      "period_end": "2026-06-30",
+      "locators": [
+        "MD&A Revenue and Key Business Metrics, subscribers at June 30 2025 and 2026"
+      ],
+      "access": "Direct SEC HTML opened and relevant rows read."
+    },
+    {
+      "id": "LFMD_Q3",
+      "url": "https://www.sec.gov/Archives/edgar/data/948320/000149315226051463/form10-q.htm",
+      "form": "10-Q",
+      "period_end": "2026-09-30",
+      "locators": [
+        "Consolidated Statements of Operations p.4; MD&A quarterly results"
+      ],
+      "access": "Official SEC indexed excerpt contains exact numerical rows; subsequent direct open/find blocked, so no complete original review or new archive hash claimed."
+    },
+    {
+      "id": "LFMD_REVENUE_NOTE",
+      "url": "https://www.sec.gov/Archives/edgar/data/948320/000149315226051463/R26.htm",
+      "locators": [
+        "SEC XBRL-rendered revenue disaggregation: telehealth subscription, product, service fee"
+      ],
+      "access": "Indexed official SEC table excerpt; direct full-document review not claimed."
+    },
+    {
+      "id": "LFMD_Q3_RELEASE",
+      "url": "https://www.globenewswire.com/news-release/2026/11/12/3402179/6480/en/lifemd-reports-third-quarter-2026-results.html",
+      "date": "2026-11-12",
+      "locators": [
+        "Issuer release key performance metrics; pharmaceutical supply arrangements; management commentary"
+      ],
+      "access": "Issuer release indexed excerpt, direct retrieval blocked; corroborated agreement announcement via indexed SEC exhibit https://www.sec.gov/Archives/edgar/data/948320/000149315226051397/ex99-1.htm. Subscriber and adjusted EBITDA values from release table ($ thousands for EBITDA)."
+    }
+  ],
+  "inputs": {
+    "HIMS": {
+      "unit": "USD thousands; subscriber count thousands",
+      "source_map": {
+        "financials": "HIMS_Q3",
+        "paid": "HIMS_Q3 segment table",
+        "sub_start": "HIMS_Q2",
+        "sub_end": "HIMS_Q3"
+      },
+      "periods": {
+        "Q3_2025": {
+          "rev": 598976,
+          "gp": 442058,
+          "paid": 202574,
+          "mkt": 232150,
+          "ops": 76848,
+          "tech": 40577,
+          "ga": 80676,
+          "ebit": 11807,
+          "sub_start": 2439,
+          "sub_end": 2471
+        },
+        "Q3_2026": {
+          "rev": 890373,
+          "gp": 509199,
+          "paid": 214137,
+          "mkt": 247280,
+          "ops": 107196,
+          "tech": 69387,
+          "ga": 151482,
+          "ebit": -66146,
+          "sub_start": 2891,
+          "sub_end": 2788
+        }
+      }
+    },
+    "LFMD": {
+      "unit": "USD actual; subscribers persons",
+      "source_map": {
+        "rev_gp_mkt": "LFMD_Q3",
+        "subrev_prodrev_servrev": "LFMD_REVENUE_NOTE",
+        "sub_adj_ebitda": "LFMD_Q3_RELEASE"
+      },
+      "periods": {
+        "Q3_2025": {
+          "rev": 47727942,
+          "gp": 40666291,
+          "mkt": 22563994,
+          "sub": 310818,
+          "subrev": 27748440,
+          "prodrev": 19979502,
+          "servrev": 0,
+          "adj_ebitda": 2787000
+        },
+        "Q3_2026": {
+          "rev": 44625086,
+          "gp": 36375617,
+          "mkt": 18500609,
+          "sub": 349744,
+          "subrev": 27714009,
+          "prodrev": 16828707,
+          "servrev": 82370,
+          "adj_ebitda": -413000
+        }
+      }
+    }
+  },
+  "calculations": [
+    {
+      "id": "HIMS.Q3_2025.mean_subscribers",
+      "type": "calculated",
+      "formula": "(sub_start+sub_end)/2",
+      "operands": {
+        "sub_start": 2439,
+        "sub_end": 2471
+      },
+      "result": 2455,
+      "unit": "thousands of subscribers",
+      "period": "Q3_2025",
+      "limit": "Mean endpoints per HIMS definition; rounded reported subscriber counts, not daily average."
+    },
+    {
+      "id": "HIMS.Q3_2025.subscriber_months",
+      "type": "calculated",
+      "formula": "mean_subscribers*months",
+      "operands": {
+        "mean_subscribers": 2455,
+        "months": 3
+      },
+      "result": 7365,
+      "unit": "thousand subscriber-months",
+      "period": "Q3_2025",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2025.gross_less_marketing",
+      "type": "calculated",
+      "formula": "gp-mkt",
+      "operands": {
+        "gp": 442058,
+        "mkt": 232150
+      },
+      "result": 209908,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Diagnostic subtotal, not issuer-defined contribution profit."
+    },
+    {
+      "id": "HIMS.Q3_2025.gross_less_marketing_ops",
+      "type": "calculated",
+      "formula": "gp-mkt-ops",
+      "operands": {
+        "gp": 442058,
+        "mkt": 232150,
+        "ops": 76848
+      },
+      "result": 133060,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Diagnostic subtotal before technology and G&A, not contribution of a cohort."
+    },
+    {
+      "id": "HIMS.Q3_2025.ebit_reconstructed",
+      "type": "calculated",
+      "formula": "gp-mkt-ops-tech-ga",
+      "operands": {
+        "gp": 442058,
+        "mkt": 232150,
+        "ops": 76848,
+        "tech": 40577,
+        "ga": 80676
+      },
+      "result": 11807,
+      "unit": "USD thousands",
+      "period": "Q3_2025",
+      "limit": "Must equal reported EBIT."
+    },
+    {
+      "id": "HIMS.Q3_2025.rev_per_subscriber_month",
+      "type": "calculated",
+      "formula": "rev/subscriber_months",
+      "operands": {
+        "rev": 598976,
+        "subscriber_months": 7365
+      },
+      "result": 81.32735913102512,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2025",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2025.gp_per_subscriber_month",
+      "type": "calculated",
+      "formula": "gp/subscriber_months",
+      "operands": {
+        "gp": 442058,
+        "subscriber_months": 7365
+      },
+      "result": 60.0214528173795,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2025",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2025.paid_per_subscriber_month",
+      "type": "calculated",
+      "formula": "paid/subscriber_months",
+      "operands": {
+        "paid": 202574,
+        "subscriber_months": 7365
+      },
+      "result": 27.504955872369315,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2025",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2025.mkt_per_subscriber_month",
+      "type": "calculated",
+      "formula": "mkt/subscriber_months",
+      "operands": {
+        "mkt": 232150,
+        "subscriber_months": 7365
+      },
+      "result": 31.52070604209097,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2025",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2025.gross_less_marketing_per_subscriber_month",
+      "type": "calculated",
+      "formula": "gross_less_marketing/subscriber_months",
+      "operands": {
+        "gross_less_marketing": 209908,
+        "subscriber_months": 7365
+      },
+      "result": 28.500746775288526,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2025",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2025.gross_less_marketing_ops_per_subscriber_month",
+      "type": "calculated",
+      "formula": "gross_less_marketing_ops/subscriber_months",
+      "operands": {
+        "gross_less_marketing_ops": 133060,
+        "subscriber_months": 7365
+      },
+      "result": 18.06653088934148,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2025",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2025.tech_per_subscriber_month",
+      "type": "calculated",
+      "formula": "tech/subscriber_months",
+      "operands": {
+        "tech": 40577,
+        "subscriber_months": 7365
+      },
+      "result": 5.509436524100475,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2025",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2025.ga_per_subscriber_month",
+      "type": "calculated",
+      "formula": "ga/subscriber_months",
+      "operands": {
+        "ga": 80676,
+        "subscriber_months": 7365
+      },
+      "result": 10.953971486761711,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2025",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2025.ebit_per_subscriber_month",
+      "type": "calculated",
+      "formula": "ebit/subscriber_months",
+      "operands": {
+        "ebit": 11807,
+        "subscriber_months": 7365
+      },
+      "result": 1.603122878479294,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2025",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2025.gross_margin",
+      "type": "calculated",
+      "formula": "100*numerator/revenue",
+      "operands": {
+        "numerator": 442058,
+        "revenue": 598976
+      },
+      "result": 73.80228924030345,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.Q3_2025.marketing_margin",
+      "type": "calculated",
+      "formula": "100*numerator/revenue",
+      "operands": {
+        "numerator": 232150,
+        "revenue": 598976
+      },
+      "result": 38.757813334757984,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.Q3_2025.paid_marketing_margin",
+      "type": "calculated",
+      "formula": "100*numerator/revenue",
+      "operands": {
+        "numerator": 202574,
+        "revenue": 598976
+      },
+      "result": 33.820052890266055,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.Q3_2025.post_marketing_margin",
+      "type": "calculated",
+      "formula": "100*numerator/revenue",
+      "operands": {
+        "numerator": 209908,
+        "revenue": 598976
+      },
+      "result": 35.04447590554546,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.Q3_2025.post_marketing_ops_margin",
+      "type": "calculated",
+      "formula": "100*numerator/revenue",
+      "operands": {
+        "numerator": 133060,
+        "revenue": 598976
+      },
+      "result": 22.214579549097127,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.Q3_2025.ebit_margin",
+      "type": "calculated",
+      "formula": "100*numerator/revenue",
+      "operands": {
+        "numerator": 11807,
+        "revenue": 598976
+      },
+      "result": 1.9711975104177797,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.Q3_2025.marketing_over_gp",
+      "type": "calculated",
+      "formula": "100*mkt/gp",
+      "operands": {
+        "mkt": 232150,
+        "gp": 442058
+      },
+      "result": 52.515733229576206,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Aggregate spending burden on gross profit, not acquisition cost per customer."
+    },
+    {
+      "id": "HIMS.Q3_2025.paid_marketing_over_gp",
+      "type": "calculated",
+      "formula": "100*paid/gp",
+      "operands": {
+        "paid": 202574,
+        "gp": 442058
+      },
+      "result": 45.82520845680884,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Issuer paid media spend divided by consolidated gross profit, not CAC or cohort payback."
+    },
+    {
+      "id": "HIMS.Q3_2025.break_even_gross_margin",
+      "type": "calculated",
+      "formula": "100*(mkt+ops+tech+ga)/rev",
+      "operands": {
+        "mkt": 232150,
+        "ops": 76848,
+        "tech": 40577,
+        "ga": 80676,
+        "rev": 598976
+      },
+      "result": 71.83109172988567,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Mechanical EBIT break-even at fixed observed revenue and operating expenses; not a forecast or achievable-target assertion."
+    },
+    {
+      "id": "HIMS.Q3_2026.mean_subscribers",
+      "type": "calculated",
+      "formula": "(sub_start+sub_end)/2",
+      "operands": {
+        "sub_start": 2891,
+        "sub_end": 2788
+      },
+      "result": 2839.5,
+      "unit": "thousands of subscribers",
+      "period": "Q3_2026",
+      "limit": "Mean endpoints per HIMS definition; rounded reported subscriber counts, not daily average."
+    },
+    {
+      "id": "HIMS.Q3_2026.subscriber_months",
+      "type": "calculated",
+      "formula": "mean_subscribers*months",
+      "operands": {
+        "mean_subscribers": 2839.5,
+        "months": 3
+      },
+      "result": 8518.5,
+      "unit": "thousand subscriber-months",
+      "period": "Q3_2026",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2026.gross_less_marketing",
+      "type": "calculated",
+      "formula": "gp-mkt",
+      "operands": {
+        "gp": 509199,
+        "mkt": 247280
+      },
+      "result": 261919,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Diagnostic subtotal, not issuer-defined contribution profit."
+    },
+    {
+      "id": "HIMS.Q3_2026.gross_less_marketing_ops",
+      "type": "calculated",
+      "formula": "gp-mkt-ops",
+      "operands": {
+        "gp": 509199,
+        "mkt": 247280,
+        "ops": 107196
+      },
+      "result": 154723,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Diagnostic subtotal before technology and G&A, not contribution of a cohort."
+    },
+    {
+      "id": "HIMS.Q3_2026.ebit_reconstructed",
+      "type": "calculated",
+      "formula": "gp-mkt-ops-tech-ga",
+      "operands": {
+        "gp": 509199,
+        "mkt": 247280,
+        "ops": 107196,
+        "tech": 69387,
+        "ga": 151482
+      },
+      "result": -66146,
+      "unit": "USD thousands",
+      "period": "Q3_2026",
+      "limit": "Must equal reported EBIT."
+    },
+    {
+      "id": "HIMS.Q3_2026.rev_per_subscriber_month",
+      "type": "calculated",
+      "formula": "rev/subscriber_months",
+      "operands": {
+        "rev": 890373,
+        "subscriber_months": 8518.5
+      },
+      "result": 104.52227504842402,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2026",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2026.gp_per_subscriber_month",
+      "type": "calculated",
+      "formula": "gp/subscriber_months",
+      "operands": {
+        "gp": 509199,
+        "subscriber_months": 8518.5
+      },
+      "result": 59.77566472970594,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2026",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2026.paid_per_subscriber_month",
+      "type": "calculated",
+      "formula": "paid/subscriber_months",
+      "operands": {
+        "paid": 214137,
+        "subscriber_months": 8518.5
+      },
+      "result": 25.137876386687797,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2026",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2026.mkt_per_subscriber_month",
+      "type": "calculated",
+      "formula": "mkt/subscriber_months",
+      "operands": {
+        "mkt": 247280,
+        "subscriber_months": 8518.5
+      },
+      "result": 29.028584844749663,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2026",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2026.gross_less_marketing_per_subscriber_month",
+      "type": "calculated",
+      "formula": "gross_less_marketing/subscriber_months",
+      "operands": {
+        "gross_less_marketing": 261919,
+        "subscriber_months": 8518.5
+      },
+      "result": 30.74707988495627,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2026",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2026.gross_less_marketing_ops_per_subscriber_month",
+      "type": "calculated",
+      "formula": "gross_less_marketing_ops/subscriber_months",
+      "operands": {
+        "gross_less_marketing_ops": 154723,
+        "subscriber_months": 8518.5
+      },
+      "result": 18.16317426777015,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2026",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2026.tech_per_subscriber_month",
+      "type": "calculated",
+      "formula": "tech/subscriber_months",
+      "operands": {
+        "tech": 69387,
+        "subscriber_months": 8518.5
+      },
+      "result": 8.14544814227857,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2026",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2026.ga_per_subscriber_month",
+      "type": "calculated",
+      "formula": "ga/subscriber_months",
+      "operands": {
+        "ga": 151482,
+        "subscriber_months": 8518.5
+      },
+      "result": 17.782708223278746,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2026",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2026.ebit_per_subscriber_month",
+      "type": "calculated",
+      "formula": "ebit/subscriber_months",
+      "operands": {
+        "ebit": -66146,
+        "subscriber_months": 8518.5
+      },
+      "result": -7.764982097787169,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3_2026",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2026.gross_margin",
+      "type": "calculated",
+      "formula": "100*numerator/revenue",
+      "operands": {
+        "numerator": 509199,
+        "revenue": 890373
+      },
+      "result": 57.18940264361116,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.Q3_2026.marketing_margin",
+      "type": "calculated",
+      "formula": "100*numerator/revenue",
+      "operands": {
+        "numerator": 247280,
+        "revenue": 890373
+      },
+      "result": 27.772630122431835,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.Q3_2026.paid_marketing_margin",
+      "type": "calculated",
+      "formula": "100*numerator/revenue",
+      "operands": {
+        "numerator": 214137,
+        "revenue": 890373
+      },
+      "result": 24.05025758867351,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.Q3_2026.post_marketing_margin",
+      "type": "calculated",
+      "formula": "100*numerator/revenue",
+      "operands": {
+        "numerator": 261919,
+        "revenue": 890373
+      },
+      "result": 29.416772521179325,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.Q3_2026.post_marketing_ops_margin",
+      "type": "calculated",
+      "formula": "100*numerator/revenue",
+      "operands": {
+        "numerator": 154723,
+        "revenue": 890373
+      },
+      "result": 17.377323885607492,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.Q3_2026.ebit_margin",
+      "type": "calculated",
+      "formula": "100*numerator/revenue",
+      "operands": {
+        "numerator": -66146,
+        "revenue": 890373
+      },
+      "result": -7.429021320278131,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.Q3_2026.marketing_over_gp",
+      "type": "calculated",
+      "formula": "100*mkt/gp",
+      "operands": {
+        "mkt": 247280,
+        "gp": 509199
+      },
+      "result": 48.562546273657254,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Aggregate spending burden on gross profit, not acquisition cost per customer."
+    },
+    {
+      "id": "HIMS.Q3_2026.paid_marketing_over_gp",
+      "type": "calculated",
+      "formula": "100*paid/gp",
+      "operands": {
+        "paid": 214137,
+        "gp": 509199
+      },
+      "result": 42.05369609916752,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Issuer paid media spend divided by consolidated gross profit, not CAC or cohort payback."
+    },
+    {
+      "id": "HIMS.Q3_2026.break_even_gross_margin",
+      "type": "calculated",
+      "formula": "100*(mkt+ops+tech+ga)/rev",
+      "operands": {
+        "mkt": 247280,
+        "ops": 107196,
+        "tech": 69387,
+        "ga": 151482,
+        "rev": 890373
+      },
+      "result": 64.61842396388928,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Mechanical EBIT break-even at fixed observed revenue and operating expenses; not a forecast or achievable-target assertion."
+    },
+    {
+      "id": "LFMD.Q3_2025.gross_less_marketing",
+      "type": "calculated",
+      "formula": "gp-mkt",
+      "operands": {
+        "gp": 40666291,
+        "mkt": 22563994
+      },
+      "result": 18102297,
+      "unit": "USD",
+      "period": "Q3_2025",
+      "limit": "Diagnostic subtotal, not issuer-defined contribution profit."
+    },
+    {
+      "id": "LFMD.Q3_2025.gross_margin",
+      "type": "calculated",
+      "formula": "100*numerator/rev",
+      "operands": {
+        "numerator": 40666291,
+        "rev": 47727942
+      },
+      "result": 85.20436728656769,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.Q3_2025.marketing_margin",
+      "type": "calculated",
+      "formula": "100*numerator/rev",
+      "operands": {
+        "numerator": 22563994,
+        "rev": 47727942
+      },
+      "result": 47.276276861047144,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.Q3_2025.post_marketing_margin",
+      "type": "calculated",
+      "formula": "100*numerator/rev",
+      "operands": {
+        "numerator": 18102297,
+        "rev": 47727942
+      },
+      "result": 37.928090425520544,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.Q3_2025.subscription_revenue_mix",
+      "type": "calculated",
+      "formula": "100*numerator/rev",
+      "operands": {
+        "numerator": 27748440,
+        "rev": 47727942
+      },
+      "result": 58.13877329971613,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Issuer disaggregated subscription revenue; definition is LFMD's, not comparable to HIMS subscriber count or revenue proxy."
+    },
+    {
+      "id": "LFMD.Q3_2025.adjusted_ebitda_margin",
+      "type": "calculated",
+      "formula": "100*numerator/rev",
+      "operands": {
+        "numerator": 2787000,
+        "rev": 47727942
+      },
+      "result": 5.839346687104171,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.Q3_2025.marketing_over_gp",
+      "type": "calculated",
+      "formula": "100*mkt/gp",
+      "operands": {
+        "mkt": 22563994,
+        "gp": 40666291
+      },
+      "result": 55.48574370846852,
+      "unit": "percent",
+      "period": "Q3_2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.Q3_2026.gross_less_marketing",
+      "type": "calculated",
+      "formula": "gp-mkt",
+      "operands": {
+        "gp": 36375617,
+        "mkt": 18500609
+      },
+      "result": 17875008,
+      "unit": "USD",
+      "period": "Q3_2026",
+      "limit": "Diagnostic subtotal, not issuer-defined contribution profit."
+    },
+    {
+      "id": "LFMD.Q3_2026.gross_margin",
+      "type": "calculated",
+      "formula": "100*numerator/rev",
+      "operands": {
+        "numerator": 36375617,
+        "rev": 44625086
+      },
+      "result": 81.51383058399036,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.Q3_2026.marketing_margin",
+      "type": "calculated",
+      "formula": "100*numerator/rev",
+      "operands": {
+        "numerator": 18500609,
+        "rev": 44625086
+      },
+      "result": 41.45786744254117,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.Q3_2026.post_marketing_margin",
+      "type": "calculated",
+      "formula": "100*numerator/rev",
+      "operands": {
+        "numerator": 17875008,
+        "rev": 44625086
+      },
+      "result": 40.05596314144918,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.Q3_2026.subscription_revenue_mix",
+      "type": "calculated",
+      "formula": "100*numerator/rev",
+      "operands": {
+        "numerator": 27714009,
+        "rev": 44625086
+      },
+      "result": 62.104102163523,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Issuer disaggregated subscription revenue; definition is LFMD's, not comparable to HIMS subscriber count or revenue proxy."
+    },
+    {
+      "id": "LFMD.Q3_2026.adjusted_ebitda_margin",
+      "type": "calculated",
+      "formula": "100*numerator/rev",
+      "operands": {
+        "numerator": -413000,
+        "rev": 44625086
+      },
+      "result": -0.9254884125041238,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.Q3_2026.marketing_over_gp",
+      "type": "calculated",
+      "formula": "100*mkt/gp",
+      "operands": {
+        "mkt": 18500609,
+        "gp": 36375617
+      },
+      "result": 50.85991805994659,
+      "unit": "percent",
+      "period": "Q3_2026",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.yoy.rev",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 890373,
+        "prior": 598976
+      },
+      "result": 48.649194625494175,
+      "unit": "percent",
+      "period": "Q3 2026 vs Q3 2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.yoy.gp",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 509199,
+        "prior": 442058
+      },
+      "result": 15.188278461197392,
+      "unit": "percent",
+      "period": "Q3 2026 vs Q3 2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.yoy.mkt",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 247280,
+        "prior": 232150
+      },
+      "result": 6.517337928063749,
+      "unit": "percent",
+      "period": "Q3 2026 vs Q3 2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.yoy.sub_end",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 2788,
+        "prior": 2471
+      },
+      "result": 12.828814245244846,
+      "unit": "percent",
+      "period": "Q3 2026 vs Q3 2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.yoy.rev",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 44625086,
+        "prior": 47727942
+      },
+      "result": -6.501130930807786,
+      "unit": "percent",
+      "period": "Q3 2026 vs Q3 2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.yoy.gp",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 36375617,
+        "prior": 40666291
+      },
+      "result": -10.550935171343756,
+      "unit": "percent",
+      "period": "Q3 2026 vs Q3 2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.yoy.mkt",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 18500609,
+        "prior": 22563994
+      },
+      "result": -18.00827016706351,
+      "unit": "percent",
+      "period": "Q3 2026 vs Q3 2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.yoy.sub",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 349744,
+        "prior": 310818
+      },
+      "result": 12.52372771203727,
+      "unit": "percent",
+      "period": "Q3 2026 vs Q3 2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.yoy.subrev",
+      "type": "calculated",
+      "formula": "100*(current/prior-1)",
+      "operands": {
+        "current": 27714009,
+        "prior": 27748440
+      },
+      "result": -0.12408265113281747,
+      "unit": "percent",
+      "period": "Q3 2026 vs Q3 2025",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.yoy.gross_margin_pp",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 57.18940264361116,
+        "prior": 73.80228924030345
+      },
+      "result": -16.61288659669229,
+      "unit": "percentage points",
+      "period": "Q3 YoY",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.yoy.gross_margin_pp",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 81.51383058399036,
+        "prior": 85.20436728656769
+      },
+      "result": -3.690536702577333,
+      "unit": "percentage points",
+      "period": "Q3 YoY",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.yoy.marketing_margin_pp",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 27.772630122431835,
+        "prior": 38.757813334757984
+      },
+      "result": -10.985183212326149,
+      "unit": "percentage points",
+      "period": "Q3 YoY",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.yoy.marketing_margin_pp",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 41.45786744254117,
+        "prior": 47.276276861047144
+      },
+      "result": -5.818409418505972,
+      "unit": "percentage points",
+      "period": "Q3 YoY",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.yoy.post_marketing_margin_pp",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 29.416772521179325,
+        "prior": 35.04447590554546
+      },
+      "result": -5.627703384366136,
+      "unit": "percentage points",
+      "period": "Q3 YoY",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.yoy.post_marketing_margin_pp",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 40.05596314144918,
+        "prior": 37.928090425520544
+      },
+      "result": 2.127872715928639,
+      "unit": "percentage points",
+      "period": "Q3 YoY",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.yoy.marketing_over_gp_pp",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 48.562546273657254,
+        "prior": 52.515733229576206
+      },
+      "result": -3.9531869559189516,
+      "unit": "percentage points",
+      "period": "Q3 YoY",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "LFMD.yoy.marketing_over_gp_pp",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 50.85991805994659,
+        "prior": 55.48574370846852
+      },
+      "result": -4.625825648521932,
+      "unit": "percentage points",
+      "period": "Q3 YoY",
+      "limit": "Reported continuing operations/issuer classifications; HIMS and LFMD differ in geography, offerings, fulfillment/accounting scope, mix and operating expense classification. Not like-for-like product margin or unit economics."
+    },
+    {
+      "id": "HIMS.yoy.rev_per_subscriber_month_delta",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 104.52227504842402,
+        "prior": 81.32735913102512
+      },
+      "result": 23.1949159173989,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3 YoY",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.yoy.gp_per_subscriber_month_delta",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 59.77566472970594,
+        "prior": 60.0214528173795
+      },
+      "result": -0.24578808767356009,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3 YoY",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.yoy.mkt_per_subscriber_month_delta",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 29.028584844749663,
+        "prior": 31.52070604209097
+      },
+      "result": -2.4921211973413087,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3 YoY",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.yoy.gross_less_marketing_per_subscriber_month_delta",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 30.74707988495627,
+        "prior": 28.500746775288526
+      },
+      "result": 2.246333109667745,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3 YoY",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.yoy.gross_less_marketing_ops_per_subscriber_month_delta",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 18.16317426777015,
+        "prior": 18.06653088934148
+      },
+      "result": 0.09664337842866999,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3 YoY",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.yoy.tech_per_subscriber_month_delta",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 8.14544814227857,
+        "prior": 5.509436524100475
+      },
+      "result": 2.6360116181780944,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3 YoY",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.yoy.ga_per_subscriber_month_delta",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": 17.782708223278746,
+        "prior": 10.953971486761711
+      },
+      "result": 6.828736736517035,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3 YoY",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.yoy.ebit_per_subscriber_month_delta",
+      "type": "calculated",
+      "formula": "current-prior",
+      "operands": {
+        "current": -7.764982097787169,
+        "prior": 1.603122878479294
+      },
+      "result": -9.368104976266464,
+      "unit": "USD per mean subscriber-month",
+      "period": "Q3 YoY",
+      "limit": "Consolidated amount per mean subscriber-month; includes non-subscriber activity, acquired businesses and product mix; not cohort contribution, CAC, LTV, subscription-only revenue, or causal attribution."
+    },
+    {
+      "id": "HIMS.Q3_2026.break_even_gap",
+      "type": "calculated",
+      "formula": "break_even_gross_margin-gross_margin",
+      "operands": {
+        "break_even_gross_margin": 64.61842396388928,
+        "gross_margin": 57.18940264361116
+      },
+      "result": 7.429021320278125,
+      "unit": "percentage points",
+      "period": "Q3 2026",
+      "limit": "Mechanical shortfall at fixed revenue and costs; no forward assumption."
+    }
+  ],
+  "checks": {
+    "hims_ebit_2025": true,
+    "hims_ebit_2026": true,
+    "lfmd_revenue_2025": true,
+    "lfmd_revenue_2026": true,
+    "hims_break_even_identity": true,
+    "hims_arpu_rounding_2025": true,
+    "hims_arpu_rounding_2026": true,
+    "hims_per_subscriber_ebit_bridge": true
+  },
+  "findings": [
+    {
+      "id": "G02-UNIT-01",
+      "severity": "material",
+      "chapters": [
+        "4.1",
+        "4.6",
+        "5.3",
+        "8.1"
+      ],
+      "finding": "The increment in HIMS total revenue per mean subscriber-month is not replicated in gross profit per same denominator. Gross profit less all marketing per mean subscriber-month rises but the residual after marketing and operations is almost flat; higher technology and G&A per denominator take EBIT negative. Neither mix-driven ARPU nor these ratios identify pricing power or actual cohort economics.",
+      "action": "Integrate table, bridge, numerator/denominator qualifications and monitoring tests after independent G01 review. Keep CAC and LTV N/D without compatible gross additions and cohort lifetime costs."
+    },
+    {
+      "id": "G02-MOAT-02",
+      "severity": "material",
+      "chapters": [
+        "3.13",
+        "3.14",
+        "4.5",
+        "4.7"
+      ],
+      "finding": "LFMD reports integrated fulfillment and announced arrangements for branded GLP-1 medications from both Novo and Lilly. Those capabilities are not unique to HIMS. LFMD reported gross margin fell YoY, but its residual gross profit less selling and marketing as a percent of revenue rose, while HIMS's declined. HIMS has substantially greater consolidated scale/growth but an economically homogeneous superiority is not established.",
+      "action": "Add LFMD as a direct counterexample to claimed exclusivity, not a pure comparable for all HIMS product lines. Do not equate aggregate marketing ratios with CAC or margin differences with competitive superiority."
+    },
+    {
+      "id": "G02-RECURRENCE-03",
+      "severity": "material",
+      "chapters": [
+        "3.14",
+        "4.1",
+        "4.5"
+      ],
+      "finding": "LFMD reported subscriber growth while disaggregated subscription revenue was broadly flat. Rising subscription mix partly reflects a lower total revenue denominator. This supports a general requirement to test monetization and churn separately from subscriber counts; LFMD and HIMS have different definitions.",
+      "action": "Do not infer customer retention or average recurring revenue by dividing LFMD quarterly flows by closing subscribers. Seek actual average cohort data and a HIMS subscription revenue breakdown."
+    }
+  ],
+  "g03_handoff": [
+    "Compare frozen margin trajectory with observed gross margin and fixed-cost break-even gap. The latter is a static diagnostic, not a normalized margin or assumption.",
+    "Do not apply moat premium or discount automatically from an imperfect peer comparison; require contribution after full costs and capital, retained cash and evidence of differential competitive durability."
+  ],
+  "limitations": [
+    "HIMS numerator includes non-subscriber sales; acquired businesses and shorter shipping cadences change comparability. Marketing spend includes brand and media, not per-new-customer CAC. Operations includes support functions not all variable costs.",
+    "LifeMD direct full 10-Q and exhibit opening blocked in this iteration. Exact indexed excerpts and issuer release are useful evidence but full original, accounting classifications and newly announced commercial terms remain to be verified independently. No claim of exclusivity or comparative clinical quality.",
+    "No peer CAC, LTV, churn or product-level contribution directly comparable. No independent review, no new changes to published QA11, candidate Markdown or HTML."
+  ],
+  "gate": "pending",
+  "report": "unchanged",
+  "valuation": "unchanged",
+  "publication": "unchanged"
+}
