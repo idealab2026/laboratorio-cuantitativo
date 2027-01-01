@@ -6,7 +6,7 @@ import {renderCashReview,archive94,notice94,reviseRecord94,series94} from "./the
 export {valuationExample,reviseRecord94};
 export const mountThesisMethod=root=>mountThesisAlgorithm(root,THESIS_IMPACT);
 import {renderThesisLatex} from "./thesis-latex.mjs?v=8409af78cfed";
-import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=13974ff9bcf6";
+import {nativeValuationLink,renderThesisDocumentArchive,valuationHorizonYears,isValuationUnderReview} from "./public-theses.mjs?v=53cf9538d7ae";
 import {renderCanonicalSource,renderExplanatoryCharts,renderFocusList} from "./thesis-insights.mjs?v=ad7f08f1db15";
 import {renderFinancialSankey} from "./financial-sankey.mjs?v=8703c77268d8";
 /* IDEA LAB / MIDAS — one editorial renderer for every public investment thesis.
@@ -4768,6 +4768,8 @@ export function verifyFullReports(doc,allowed,reviewedHimsEdition=null){
     r.framework_version==="2026-12-15.1"&&r.html_sha256==="8c74de17d40b59bb55cc06054e02c9e1519151da8b1c4e79fe59508b4d2e2c5f";
   const reviewedCms=r?.ticker==="CMS"&&r.version==="CMS · 2026-12-31 · 9.4.7"&&
     r.framework_version==="2026-12-15.1"&&r.html_sha256==="4ff18e5b66cffb3ebcf86a7462b5fe2e647ffdc15aed186217abc6de5be2fea8";
+  const reviewedXe=r?.ticker==="XE"&&r.version==="XE · 2026-12-31 · 9.4.7"&&
+    r.framework_version==="2026-12-15.1"&&r.html_sha256==="313ee4ad44637cafa693a908ee0a9609bf3613bf6966ac51f78185202449a4ea";
   const reviewedDte=r?.ticker==="DTE"&&r.version==="DTE · 2026-12-31 · 9.4.7"&&
     r.framework_version==="2026-12-15.1"&&r.html_sha256==="c5349b60fcf627ec9307359823bc33af6a73404643324edbefed14cc292bd624";
   const reviewedFirstEnergy=r?.ticker==="FE"&&r.version==="FE · 2026-12-31 · 9.4.7"&&
@@ -4799,7 +4801,7 @@ export function verifyFullReports(doc,allowed,reviewedHimsEdition=null){
   const reviewedAdobe=r?.ticker==="ADBE"&&r.version==="ADBE · 2026-12-15 · v2.1"&&
     r.framework_version==="2026-12-15.1"&&r.html_sha256==="0b15354a0b3fd40bb9793eb5cdbc3cfc5f4c3a2bf9811b9bc4df9f6a3ea1a75f";
   if(!r||!tickerPattern.test(r.ticker||"")||out.has(r.ticker)||!allowed.has(r.ticker)||r.publication_gate!=="approved"||
-     typeof r.source_text!=="string"||r.source_text.length<500||(reviewedZegona?r.source_text.length!==186474:reviewedMpMaterials?r.source_text.length!==204014:reviewedAep?r.source_text.length!==193374:reviewedCms?r.source_text.length!==191488:reviewedDte?r.source_text.length!==198904:reviewedFirstEnergy?r.source_text.length!==206854:reviewedMoog?r.source_text.length!==198169:reviewedVistra?r.source_text.length!==187822:reviewedVista?r.source_text.length!==218850:reviewedNabtesco?r.source_text.length!==210568:reviewedHarmonicDrive?r.source_text.length!==205459:reviewedAsts?r.source_text.length!==200790:reviewedNovanta?r.source_text.length!==198818:reviewedSymbotic?r.source_text.length!==173865:reviewedCaterpillar?r.source_text.length!==195550:reviewedCloudflare?r.source_text.length!==191014:reviewedNvidia?r.source_text.length!==217261:reviewedDuol?r.source_text.length!==275821:reviewedAdobe?r.source_text.length!==195981:r.source_text.length>180000)||
+     typeof r.source_text!=="string"||r.source_text.length<500||(reviewedZegona?r.source_text.length!==186474:reviewedMpMaterials?r.source_text.length!==204014:reviewedAep?r.source_text.length!==193374:reviewedCms?r.source_text.length!==191488:reviewedXe?r.source_text.length!==170445:reviewedDte?r.source_text.length!==198904:reviewedFirstEnergy?r.source_text.length!==206854:reviewedMoog?r.source_text.length!==198169:reviewedVistra?r.source_text.length!==187822:reviewedVista?r.source_text.length!==218850:reviewedNabtesco?r.source_text.length!==210568:reviewedHarmonicDrive?r.source_text.length!==205459:reviewedAsts?r.source_text.length!==200790:reviewedNovanta?r.source_text.length!==198818:reviewedSymbotic?r.source_text.length!==173865:reviewedCaterpillar?r.source_text.length!==195550:reviewedCloudflare?r.source_text.length!==191014:reviewedNvidia?r.source_text.length!==217261:reviewedDuol?r.source_text.length!==275821:reviewedAdobe?r.source_text.length!==195981:r.source_text.length>180000)||
      /https?:\/\/|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\bpersonal_[a-z0-9_]+/i.test(r.source_text))throw Error("Informe no aprobado o no redactado: "+(r?.ticker||"?"));
   partitionThesisResearch(r);
   if(r.valuation_presentation!==undefined&&r.valuation_presentation!=="historical_under_review")throw Error("Presentación de valoración inválida");

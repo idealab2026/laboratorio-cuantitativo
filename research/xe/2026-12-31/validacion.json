@@ -1,0 +1,221 @@
+{
+  "version": "XE · 2026-12-31 · 9.4.7",
+  "scope": "Seguimiento con reservas. Flujos finitos por planta y control industrial. Sin previsión de cotización ni precio operativo de entrada. PDF y libro restringidos.",
+  "web": "313ee4ad44637cafa693a908ee0a9609bf3613bf6966ac51f78185202449a4ea",
+  "pdf": "fba61c46c91c820277e1756bbb580260370d6745776163a2f6cbee26caf54763",
+  "files": {
+    "index.html": "313ee4ad44637cafa693a908ee0a9609bf3613bf6966ac51f78185202449a4ea",
+    "entrega.json": "c920da224c1141b7717ec1dfe067473dd6be0bfd19723522c1acda45061c919f",
+    "calculos.json": "7a500acd390056ea0151e5f0f8faff4f30838d43b685c5b4832978ffcb37c157"
+  },
+  "previous_record": "f93c0830fc3bc0a565fc02fa80039b297e79864eb97951ed679ec0f255fe9ca0",
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "0d73fad902afbef6d61b8a46b1b5d502a289d6cc4a5126943c855aa6ac0bf2d4",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "0955df3ec9a6f12fb53aa8e690356c91bc78265d2118dfde208db509f8a51061",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "ce35b39f087afab394d86b8ce14dbcc1122158d005733c9452bd638ff1b8d106",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "9c39d80038c7245587c9310f2b6619fc48df0f92a61acbb91abb643bbfe774b2",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "14d16ae7cd8b2b96f4b4ecc625bffd25a74afa93cf4a99368c26cab43e8f24ab",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "XE",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "fe036195c92ce2447c4cb245046033753008958fa702a1059df9ca5a3764ab3c",
+    "web": "313ee4ad44637cafa693a908ee0a9609bf3613bf6966ac51f78185202449a4ea",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "5c1b4ac9e18d9ba84652608ae5c6bea00dd7ada8182d71106eb9e98dfb93d86f",
+    "pdf": "fba61c46c91c820277e1756bbb580260370d6745776163a2f6cbee26caf54763",
+    "pages": 105,
+    "anchors": {
+      "6.6": 39,
+      "9.1": 51,
+      "9.5": 74,
+      "9.10.1": 82,
+      "11.4": 96
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 105,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 62,
+        "supplement": 0,
+        "documents": 62,
+        "groups": 7,
+        "digest": "f60840f0375a3d62bdffb6a2d7b7b209e1a46e9bc9ee15beb4de005c8abed999"
+      },
+      "print": {
+        "first_page": 103,
+        "last_page": 105,
+        "destinations": 62
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 5,
+      "chart:business_sankey_detail": 6,
+      "chart:revenue_mix": 8,
+      "chart:business_canvas": 9,
+      "chart:pestel": 12,
+      "chart:porter": 15,
+      "chart:competitive_position": 17,
+      "chart:moat_map": 20,
+      "chart:vrio": 21,
+      "chart:income_sankey": 23,
+      "chart:income_sankey_annual": 24,
+      "chart:income_sankey_nature": 25,
+      "chart:income_sankey_nonop": 26,
+      "chart:revenue_growth": 27,
+      "chart:margin_history": 27,
+      "chart:margin_bridge": 28,
+      "chart:profit_margins": 29,
+      "chart:cash_conversion": 30,
+      "chart:leverage": 31,
+      "chart:roic_reinvestment": 32,
+      "chart:dilution": 34,
+      "chart:per_share": 34,
+      "chart:guidance_actual": 40,
+      "chart:capital_allocation": 43,
+      "chart:swot": 45,
+      "chart:came": 45,
+      "chart:operating_kpis": 50,
+      "chart:direction_path": 54,
+      "chart:scenario_fundamentals": 58,
+      "chart:scenario_margin": 58,
+      "chart:scenario_fcff": 59,
+      "chart:sales_price_indexed": 62,
+      "chart:operating_scale": 62,
+      "chart:sales_multiple_overlay": 63,
+      "chart:operating_market": 63,
+      "chart:sales_cash_ltm": 64,
+      "chart:operating_conversion": 64,
+      "chart:cash_multiple_ltm": 65,
+      "chart:cash_price_divergence": 65,
+      "chart:historical_multiples": 67,
+      "chart:scenario_targets": 80,
+      "chart:scenario_total_return": 80,
+      "chart:scenario_paths": 81,
+      "chart:entry_price": 82,
+      "chart:reinvestment_sensitivity": 86,
+      "chart:valuation_sensitivity": 88,
+      "chart:relative_total_return": 89,
+      "chart:rolling_alpha_beta": 90
+    },
+    "pdf_inventory": "6c2b6c06d52d3afee7306ba3d7fc6f043737baf85b6e18c175ff5ffe0c361517",
+    "independent_review": "14d16ae7cd8b2b96f4b4ecc625bffd25a74afa93cf4a99368c26cab43e8f24ab",
+    "receipt": "660af9bd9a067e7f1b117ec431a820c0179dee9fccaca744bbda467888d0976c",
+    "record": "b0c3aa242a686540f798e80afcd3b710e4b5d3e372e077f7fa89a66691755312"
+  },
+  "extraction": {
+    "web": "313ee4ad44637cafa693a908ee0a9609bf3613bf6966ac51f78185202449a4ea",
+    "pdf": "fba61c46c91c820277e1756bbb580260370d6745776163a2f6cbee26caf54763",
+    "pages": 105,
+    "pdf_inventory": "6c2b6c06d52d3afee7306ba3d7fc6f043737baf85b6e18c175ff5ffe0c361517",
+    "sha256": "660af9bd9a067e7f1b117ec431a820c0179dee9fccaca744bbda467888d0976c"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "14d16ae7cd8b2b96f4b4ecc625bffd25a74afa93cf4a99368c26cab43e8f24ab",
+    "index": "f60840f0375a3d62bdffb6a2d7b7b209e1a46e9bc9ee15beb4de005c8abed999",
+    "web": "313ee4ad44637cafa693a908ee0a9609bf3613bf6966ac51f78185202449a4ea",
+    "pdf": "fba61c46c91c820277e1756bbb580260370d6745776163a2f6cbee26caf54763",
+    "evidence": {
+      "hims": "fe4a9f971bf0e9f4f25796a4fc9108a5a5f10ba8377b3bb9bf48971e33e59792",
+      "desktop": "dae47e528bce3c8ef6f420300021110428051de8ebe8a94b072d25333cf0ec5b",
+      "mobile": "8dd8716e940f742dbdb9d0b8f1083bb07a231169bf1e206ab7265697e2c0e2ef",
+      "search": "4b9c8600950a4363af6a0a4470d7f8e30fc57c653d77b58e238580a52fec0802",
+      "index": "d22c40bd1508dbeeac967576a1cc3318a845308b8780d2510d9ed0a52b445696",
+      "print": "b14a26f8520074993e273dd265eb2e2592ea236ee8bd26720a6d0cf2991c2a60",
+      "permissions": "c5235b1cfdb8b16a7ea6340f3fbbc74837a924cd72ba2da0c1296eee66ccdeee"
+    }
+  },
+  "sector_review": {
+    "status": "PASS",
+    "sector": "5c1b4ac9e18d9ba84652608ae5c6bea00dd7ada8182d71106eb9e98dfb93d86f",
+    "G02": "0955df3ec9a6f12fb53aa8e690356c91bc78265d2118dfde208db509f8a51061",
+    "G03": "ce35b39f087afab394d86b8ce14dbcc1122158d005733c9452bd638ff1b8d106",
+    "G04": "9c39d80038c7245587c9310f2b6619fc48df0f92a61acbb91abb643bbfe774b2",
+    "G05": "14d16ae7cd8b2b96f4b4ecc625bffd25a74afa93cf4a99368c26cab43e8f24ab",
+    "challenge": "Se probaron la pérdida de ayuda, los retrasos, el suministro de combustible, la erosión del margen, las emisiones, la restitución del capital y la cancelación de la prima.",
+    "evidence": "Las cohortes se siguen hasta el cierre, incluidos el gasto de desarrollo, las recargas, el circulante y la capacidad. Los anuncios solapados quedan fuera de ingresos firmes.",
+    "limits": "La referencia industrial no demuestra margen futuro. La ampliación exigida supera el patrimonio simulado en el centro y la previsión queda suspendida.",
+    "continuity": {
+      "status": "PASS",
+      "decision": "ecfccdee4aefb2d1f092b7c87faa94d9d04cae4d639b1d44fd80c291c1e0a813",
+      "G02": "0955df3ec9a6f12fb53aa8e690356c91bc78265d2118dfde208db509f8a51061",
+      "G03": "ce35b39f087afab394d86b8ce14dbcc1122158d005733c9452bd638ff1b8d106",
+      "G04": "9c39d80038c7245587c9310f2b6619fc48df0f92a61acbb91abb643bbfe774b2",
+      "G05": "14d16ae7cd8b2b96f4b4ecc625bffd25a74afa93cf4a99368c26cab43e8f24ab",
+      "version": "G02.02/2026-12-29.1",
+      "tests": "b12df3ca2ac0efa1e155108d1a66aa8ab63733324a5a724530c5423ca18557c6",
+      "counter": "Cobro inmediato y anticipo a cuatro, seis y ocho años frente a la transición industrial con los mismos plazos. Extinción sin perpetuidad propia.",
+      "symmetry": "Dos puntos al alza y a la baja en la referencia, la empresa y las dos juntas. La diferencia se anula y el valor económico cambia.",
+      "transmission": "La indexación modifica los contratos y los costes. La rentabilidad de la referencia altera el múltiplo del contraste y mantiene intactos los flujos propios.",
+      "sheet": "Se verificaron los plazos, los dos signos y los cambios de referencia a 3,56 y 4,465. Fórmulas y valores restaurados.",
+      "limits": "El 4 % inicial del industrial es una sensibilidad. Las cifras de salida dependen de permisos, capital y utilización sin acreditar."
+    },
+    "maturity": {
+      "status": "PASS",
+      "decision": "ecfccdee4aefb2d1f092b7c87faa94d9d04cae4d639b1d44fd80c291c1e0a813",
+      "G02": "0955df3ec9a6f12fb53aa8e690356c91bc78265d2118dfde208db509f8a51061",
+      "G03": "ce35b39f087afab394d86b8ce14dbcc1122158d005733c9452bd638ff1b8d106",
+      "G04": "9c39d80038c7245587c9310f2b6619fc48df0f92a61acbb91abb643bbfe774b2",
+      "G05": "14d16ae7cd8b2b96f4b4ecc625bffd25a74afa93cf4a99368c26cab43e8f24ab",
+      "version": "G02.02/2026-12-30.1",
+      "tests": "c4b2eb3efc5515274870ae376c402745db42798386720dfb2b5c1fc3bd5ae335",
+      "capital": "Cada trimestre se repone la reserva con capital neto de fricción. El déficit posterior ya figura en el descuento y no se resta dos veces.",
+      "maturity": "Se recalculó cada vencimiento, primera carga y reposición. El último año libera el circulante. Se distinguen los flujos del industrial en régimen.",
+      "external": "Panel de ventas y pérdidas en 2027, lectura del último trimestre, objetivo individual y panel a doce meses. La prueba externa supera la cota de desarrollo.",
+      "history": "Dos emisores admitidos y nueve observaciones anuales anteriores, filtro más próximo y cotizaciones actuales. Sin historial financiero de guía comparable.",
+      "sheet": "Se contrastaron caja, inversión, impuestos, títulos, capital requerido y derechos. Las 61 perturbaciones se restauraron en la hoja nativa.",
+      "publication": "La ficha, el artículo y el PDF concilian las tasas anuales por días y cinco ejercicios. El CSV usa el plazo fechado.",
+      "limits": "La falta de inversión comprometida, los precios contractuales desconocidos y el acceso al capital condicionan los resultados."
+    }
+  },
+  "growth_sha256": "d865f5b7a09f342c949cb0fadf1628f1cdb3b2d02353a78647080e2f1e11393c",
+  "private_review": "14d16ae7cd8b2b96f4b4ecc625bffd25a74afa93cf4a99368c26cab43e8f24ab",
+  "privacy_review": "c5235b1cfdb8b16a7ea6340f3fbbc74837a924cd72ba2da0c1296eee66ccdeee",
+  "framework_coverage": "aa9db2346697e118faff403fe13930ddf493b76eb3a2930b9426a247ba35f009",
+  "method_review": {
+    "version": "G02.02/2026-12-30.2",
+    "status": "PASS",
+    "plan": "ecfccdee4aefb2d1f092b7c87faa94d9d04cae4d639b1d44fd80c291c1e0a813",
+    "result": "e4dfd0c748b5228472ac85c789d25060415fcb4f4bb9d4a4d0bb4b9be38a65f6",
+    "G02": "0955df3ec9a6f12fb53aa8e690356c91bc78265d2118dfde208db509f8a51061",
+    "G03": "ce35b39f087afab394d86b8ce14dbcc1122158d005733c9452bd638ff1b8d106",
+    "G04": "9c39d80038c7245587c9310f2b6619fc48df0f92a61acbb91abb643bbfe774b2",
+    "G05": "14d16ae7cd8b2b96f4b4ecc625bffd25a74afa93cf4a99368c26cab43e8f24ab",
+    "sources": "Los documentos de la oferta, el 10-Q y el calendario regulatorio se contrastaron con investigación sectorial, la previsión externa y la muestra industrial.",
+    "economics": "Se conserva el descuento de contratos finitos al reabrir el método con conocimiento del resultado. El precio industrial de una venta anual no incorpora la espera de las recargas.",
+    "challenge": "Se reprodujeron el margen favorable y adverso, los paneles externos, la eliminación de la prima, el precio de los títulos y la falta de capital o de combustible.",
+    "sheet": "Las 14 pestañas y 10.197 fórmulas se comprobaron tras la restauración. Se verificaron los dos plazos, los derechos y la separación del contraste industrial.",
+    "pdf": "Se cotejaron 105 páginas, 389 posiciones, 62 referencias y 48 figuras. La portada identifica una simulación sin precio operativo.",
+    "delivery": "El registro, la tabla, los enlaces y la exportación recogen el cierre de diciembre de 2026 y el horizonte de diciembre de 2031. Se suspenden los casos inviables."
+  }
+}

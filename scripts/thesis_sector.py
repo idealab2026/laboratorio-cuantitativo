@@ -5,6 +5,7 @@ the document check during G05 inspection and again on the final Pages files.
 """
 import argparse
 import thesis_method
+import thesis_finite
 from datetime import date
 import hashlib
 import json
@@ -227,6 +228,10 @@ def visible_capital(sector, tables, sections):
 
 
 def inputs(plan, ticker, cutoff, horizon):
+    if "finiteProtocol" in plan:
+        _sector_inputs(plan, ticker, cutoff, horizon)
+        thesis_method.validate(plan)
+        return thesis_finite.validate(plan)
     digest = _capital_inputs(plan, ticker, cutoff, horizon)
     thesis_method.validate(plan)
     return digest
@@ -442,7 +447,9 @@ def visible_benchmarks(sector, sections):
 
     if "continuity" in sector:
         tests = sector["continuity"]["tests"]
-        for key in ("marketDown", "marketUp", "issuerDown", "issuerUp", "short", "long", "fade", "delta"):
+        for key in (("marketDown", "marketUp", "issuerDown", "issuerUp", "bothDown", "bothUp", "neutral")
+                    if "finiteProtocol" in sector["plan"] else
+                    ("marketDown", "marketUp", "issuerDown", "issuerUp", "short", "long", "fade", "delta")):
             shown(valuation, "continuity", key, tests[key]["price"])
         for key in ("duration", "short", "long"):
             shown(outer, "duration", key, sector["plan"]["continuation"][key])
@@ -527,6 +534,11 @@ def sensitivity(exit_data, target):
 
 
 def calculate(data, ticker, record):
+    plan = data["sector"]["plan"]
+    if "finiteProtocol" in plan:
+        from thesis_runoff import reconcile as reconcile_runoff
+        inputs(plan, ticker, record["referenceDate"], int(record["targetDate"][:4]))
+        return reconcile_runoff(data, ticker, record)
     sector = _capital_calculation(data, ticker, record)
     thesis_method.validate_results(sector, record)
     return sector
@@ -643,7 +655,10 @@ def document(sector, article):
             check(any(n.attrs.get("data-sector") == k and n.text
                       for n in sections[id_].all("tr", "p", "li")), k + " · enlace con " + id_)
     visible_benchmarks(sector, sections)
-    if "maturity" in plan:
+    if "finiteProtocol" in plan:
+        from thesis_runoff import visible as visible_runoff
+        visible_runoff(sector,tables,sections)
+    elif "maturity" in plan:
         visible_capital(sector,tables,sections)
     if "methodReview" in plan:
         thesis_method.visible(sector, sections)

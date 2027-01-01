@@ -111,7 +111,7 @@ def _date(value):
 
 def _scenario_plot(rows, ref, currency="USD"):
     """Prices share a zero origin. The line marks the dated reference."""
-    scale = 258 / (math.ceil(max([ref]+[r[1] for r in rows])/5)*5)
+    scale = 258 / (math.ceil(max([ref]+[r[1] for r in rows if r[1] is not None])/5)*5)
     x0 = 138
     ref_x = x0+ref*scale
     pieces = ['<svg viewBox="0 0 640 164" role="img" aria-label="Precio de salida y rentabilidad anual por escenario">',
@@ -125,6 +125,14 @@ def _scenario_plot(rows, ref, currency="USD"):
     for i, (name, price, ret, key) in enumerate(rows):
         y = 37+i*34
         color = colors[key]
+        if price is None or ret is None:
+            if price is not None or ret is not None or key == "base":
+                raise ValueError("Incomplete valuation and return pair")
+            pieces.append(f'<g font-size="13" fill="#13334c"><text x="6" y="{y+5}">{escape(name)}</text>'
+                          f'<text x="149" y="{y+5}" fill="{color}">Sin valoración</text>'
+                          f'<text x="519" y="{y+5}" text-anchor="end">N/D</text>'
+                          f'<text x="637" y="{y+5}" text-anchor="end">N/D</text></g>')
+            continue
         x = x0+price*scale
         weight = 700 if key == "base" else 500
         pieces.append(f'<g font-size="14" font-weight="{weight}" fill="{color if key=="base" else "#13334c"}">'
