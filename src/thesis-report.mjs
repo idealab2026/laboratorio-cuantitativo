@@ -4733,7 +4733,8 @@ function entries(record){
  }).join("")+'</tbody></table>';
 }
 export function verifyFullReports(doc,allowed,reviewedHimsEdition=null){
- if(!doc||doc.schema!=="midas_canonical_web_reports_v1"||!Array.isArray(doc.reports)||doc.reports.length>25)throw Error("Catálogo de informes íntegros inválido");
+ // Each issuer in the verified public register can have one full report.
+ if(!doc||doc.schema!=="midas_canonical_web_reports_v1"||!Array.isArray(doc.reports)||doc.reports.length>allowed.size)throw Error("Catálogo de informes íntegros inválido");
  const out=new Map();
  for(const r of doc.reports){
   // The certified HIMS master has embedded public sources and is opened
