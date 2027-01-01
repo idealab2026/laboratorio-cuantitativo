@@ -7,6 +7,7 @@ import re
 import sys
 sys.dont_write_bytecode = True
 from private_disclosure import configured_terms, contains_private_term
+from monthly_journals import monthly_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASE = {"src/theme.js", "src/theme.css", "src/live-session.mjs", "src/original-paper.mjs", "data/original-track-map.json","data/historical-paper-results.csv", "data/historical-paper-curves.csv","index.html", "private-paper.html", "private-theses.html", "src/private-paper.mjs", "src/private-paper-view.mjs", "src/private-theses.mjs", "src/private-theses-view.mjs", "research.html", "styles.css", "favicon.svg", "logo.svg", "src/site.mjs", "src/glossary.mjs", "src/algorithm-detail.mjs", "src/operations-audit.mjs", "src/operation-lots.mjs", "src/metrics.mjs", "src/learning.mjs", "src/learning-view.mjs", "src/paper-methods.mjs", "src/paper-ledger.mjs", "src/competition-roster.mjs", "src/central-roster.mjs", "src/central-candidates.mjs", "src/paper-feed.mjs", "data/demo.json", "data/fx-forecast-ledger.json", "data/sec-filings.json", "data/competition-roster.json", "data/strategy-candidates.json", "data/institutional-paper-feed.json", "data/public-theses.json", "data/public-closes.json", "data/operational-clock.json", "src/public-theses.mjs"}
@@ -90,6 +91,9 @@ if engine_manifest.exists():
     REPOSITORY |= set(engine_paths) | {"data/engine-files.json"}
     for directory in ["market_data/snapshots/XNYS","weekly_ml_state/forecasts","weekly_ml_daily_state/forecasts"]:
         REPOSITORY |= {str(p.relative_to(ROOT)) for p in (ROOT/directory).rglob("*.json") if p.is_file()}
+# Monthly decisions and reviews go through the full source scan, never RELEASE.
+REPOSITORY.update({"scripts/monthly_journals.py", "scripts/test_monthly_journals.py"})
+REPOSITORY.update(monthly_sources(ROOT))
 # Admit the two dated engine journals to the source audit only. Pages never copies them.
 for directory in ("tfg_state/signals", "weekly_ml_state/evaluations"):
     REPOSITORY |= {
