@@ -218,6 +218,10 @@ REPOSITORY.add("scripts/package_aep.py")
 REPOSITORY.update("research/aep/2026-12-31/" + name for name in (
     "index.html", "calculos.json", "entrega.json", "validacion.json"
 ))
+REPOSITORY.add("scripts/package_cms.py")
+REPOSITORY.update("research/cms/2026-12-31/" + name for name in (
+    "index.html", "calculos.json", "entrega.json", "validacion.json"
+))
 REPOSITORY.add("scripts/package_dte.py")
 REPOSITORY.update("research/dte/2026-12-31/" + name for name in (
     "index.html", "calculos.json", "entrega.json", "validacion.json"
