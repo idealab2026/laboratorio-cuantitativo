@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2027-01-01T03:44:24.048847+00:00",
+  "generated_at_utc": "2027-01-01T03:46:55.921089+00:00",
   "principle": "Comparar rentabilidad acumulada y riesgo observado; no ordenar carteras con distintas fechas de inicio o supuestos de ejecución.",
   "counts": {
     "paper_with_diary": 20,
@@ -10380,9 +10380,9 @@
     }
   ],
   "market_data": {
-    "age_seconds": 385,
+    "age_seconds": 18695,
     "captured_at_utc": "2026-12-31T22:35:19+00:00",
-    "checked_at_utc": "2026-12-31T22:41:44.800961+00:00",
+    "checked_at_utc": "2027-01-01T03:46:54.029631+00:00",
     "consumers": {
       "buy_the_dip_strategy": {
         "ledger_status": "observed",
@@ -10466,12 +10466,12 @@
       }
     },
     "coverage": {
-      "frozen_constituents_observed": 488,
-      "missing": 15,
-      "observed": 489,
+      "frozen_constituents_observed": 489,
+      "missing": 14,
+      "observed": 490,
       "requested": 504
     },
-    "effective_sha256": "5d6fe6944628493cf0192b89041887930dd613153462a73bc86149ee97501b7c",
+    "effective_sha256": "d5fcbb8cd06483636b756a8b73d8751500b0584bc42e79b246092672945644eb",
     "engine_health": "not_assessed",
     "excluded_provider_rows": [],
     "expected_session": "2026-12-31",
@@ -10557,14 +10557,11 @@
         }
       },
       "same_security_alias_pending": {},
-      "unclassified": [
-        "C"
-      ]
+      "unclassified": []
     },
     "missing_symbols": [
       "AES",
       "AVB",
-      "C",
       "CTRA",
       "DAY",
       "EA",
@@ -10598,13 +10595,14 @@
       "WRB": "yahoo_regular_range_daily_ocv_v1"
     },
     "revision_hashes": [
-      "5d6fe6944628493cf0192b89041887930dd613153462a73bc86149ee97501b7c"
+      "5d6fe6944628493cf0192b89041887930dd613153462a73bc86149ee97501b7c",
+      "d5fcbb8cd06483636b756a8b73d8751500b0584bc42e79b246092672945644eb"
     ],
-    "run_id": "53049089081",
+    "run_id": "53083793313",
     "schema": "midas.xnys_source_health.v1",
     "sha256": "418eb8a2b967f103f5eb9b4360a5eb34d9f62b231a7550d7c24dff69fe9291e0",
     "status": "snapshot_verified",
-    "trigger_event": "workflow_dispatch",
+    "trigger_event": "schedule",
     "unavailable_symbols": [
       "AES",
       "AVB",
@@ -10622,6 +10620,6 @@
       "WBD"
     ],
     "view_policy": "midas.xnys_suspension_view.v1",
-    "view_sha256": "5700fdf97747975432b9d1267366eeda10224f37a1a4abf75b9bc504314fcdb8"
+    "view_sha256": "6ead33db3d8fb5b275d64fc3d1949824b65ace96fdc342575b030cd4f1ec0865"
   }
 }
