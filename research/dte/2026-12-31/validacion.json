@@ -1,0 +1,220 @@
+{
+  "version": "DTE · 2026-12-31 · 9.4.7",
+  "scope": "Publicación autorizada en MIDAS. Seguimiento condicionado con reservas. El caso extraordinario solo sirve como prueba de estrés. Acceso restringido al PDF y la hoja.",
+  "web": "c5349b60fcf627ec9307359823bc33af6a73404643324edbefed14cc292bd624",
+  "pdf": "4bb6926f8ff6d4f11ead892d109796ae863ae7e00fe7702815ad75d4ae8bac17",
+  "files": {
+    "index.html": "c5349b60fcf627ec9307359823bc33af6a73404643324edbefed14cc292bd624",
+    "entrega.json": "2f569604c94ca61ebc1144017400f8ded54f7d9c323d7f8cded844c125ef15d3",
+    "calculos.json": "ac24c5676da42f305b33fa66b97e3401f4665dd0377d9edbe24695430598e66a"
+  },
+  "previous_record": "c3a24700ef8f0ddff616582a560091d5118d882b0b4110d96cf7566a18c21947",
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "d9d449884c426730fdffcf6bff08684ec80a25388974ac75c7d99242edd6f7fd",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "0f084d399f3e032547cf1f8d1e895fdad2f668fd41624486496cb5f3b3fb985b",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "860aa67ef8defe3c029fd84f6f62823bfceab0702750362c8bc26725f02454f3",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "2916ea0a55df36a987545154494a2bcd63e06335fab38f251cf280ae0e9758e3",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "6cb6ab8c407e0fa878bc55e7ffddd38df1fc59a013c05d95f5c96b940ba7b2ac",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "DTE",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "13ff9d0987cb3e3abef8edae8b1b893a4eefa3a950887accab2ab916bce48b8e",
+    "web": "c5349b60fcf627ec9307359823bc33af6a73404643324edbefed14cc292bd624",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "390a8baac098914dcc527afb15d468a262a4efda919af7a944f479aa55a0e353",
+    "pdf": "4bb6926f8ff6d4f11ead892d109796ae863ae7e00fe7702815ad75d4ae8bac17",
+    "pages": 117,
+    "anchors": {
+      "6.6": 45,
+      "9.1": 57,
+      "9.5": 83,
+      "9.10.1": 93,
+      "11.4": 106
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 117,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 94,
+        "supplement": 0,
+        "documents": 94,
+        "groups": 6,
+        "digest": "ea5a51e552fb751ee2f7ac9350e9c70c2eda28f5493749835b91316b26f9f6ac"
+      },
+      "print": {
+        "first_page": 115,
+        "last_page": 117,
+        "destinations": 94
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 5,
+      "chart:business_sankey_detail": 6,
+      "chart:revenue_mix": 9,
+      "chart:business_canvas": 10,
+      "chart:pestel": 13,
+      "chart:porter": 16,
+      "chart:competitive_position": 19,
+      "chart:moat_map": 22,
+      "chart:vrio": 23,
+      "chart:income_sankey": 25,
+      "chart:income_sankey_annual": 27,
+      "chart:income_sankey_nature": 28,
+      "chart:income_sankey_nonop": 29,
+      "chart:revenue_growth": 30,
+      "chart:margin_history": 31,
+      "chart:margin_bridge": 32,
+      "chart:profit_margins": 32,
+      "chart:cash_conversion": 34,
+      "chart:leverage": 36,
+      "chart:roic_reinvestment": 37,
+      "chart:dilution": 39,
+      "chart:per_share": 39,
+      "chart:guidance_actual": 47,
+      "chart:capital_allocation": 49,
+      "chart:swot": 51,
+      "chart:came": 52,
+      "chart:operating_kpis": 56,
+      "chart:direction_path": 61,
+      "chart:scenario_fundamentals": 65,
+      "chart:scenario_margin": 66,
+      "chart:scenario_fcff": 66,
+      "chart:sales_price_indexed": 69,
+      "chart:operating_scale": 70,
+      "chart:sales_multiple_overlay": 70,
+      "chart:operating_market": 71,
+      "chart:sales_cash_ltm": 72,
+      "chart:operating_conversion": 73,
+      "chart:cash_multiple_ltm": 73,
+      "chart:cash_price_divergence": 74,
+      "chart:historical_multiples": 76,
+      "chart:scenario_targets": 90,
+      "chart:scenario_total_return": 91,
+      "chart:scenario_paths": 91,
+      "chart:entry_price": 92,
+      "chart:reinvestment_sensitivity": 96,
+      "chart:valuation_sensitivity": 97,
+      "chart:relative_total_return": 99,
+      "chart:rolling_alpha_beta": 100
+    },
+    "pdf_inventory": "a8554855246e94d19219cf584ee635100d8ccdb286343b3979b390a673ec7e53",
+    "independent_review": "6cb6ab8c407e0fa878bc55e7ffddd38df1fc59a013c05d95f5c96b940ba7b2ac",
+    "receipt": "883d7599107a45937e6e4ef31a48a86671e463a7b083f6fbc20a22230c5a4c58",
+    "record": "a35c544f4bb1ec725bb6a87587c885e93ceb918741cbc2da5ca80a2e270cb76b"
+  },
+  "extraction": {
+    "web": "c5349b60fcf627ec9307359823bc33af6a73404643324edbefed14cc292bd624",
+    "pdf": "4bb6926f8ff6d4f11ead892d109796ae863ae7e00fe7702815ad75d4ae8bac17",
+    "pages": 117,
+    "pdf_inventory": "a8554855246e94d19219cf584ee635100d8ccdb286343b3979b390a673ec7e53",
+    "sha256": "883d7599107a45937e6e4ef31a48a86671e463a7b083f6fbc20a22230c5a4c58"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "6cb6ab8c407e0fa878bc55e7ffddd38df1fc59a013c05d95f5c96b940ba7b2ac",
+    "index": "ea5a51e552fb751ee2f7ac9350e9c70c2eda28f5493749835b91316b26f9f6ac",
+    "web": "c5349b60fcf627ec9307359823bc33af6a73404643324edbefed14cc292bd624",
+    "pdf": "4bb6926f8ff6d4f11ead892d109796ae863ae7e00fe7702815ad75d4ae8bac17",
+    "evidence": {
+      "hims": "771f68c45d5758ae782996a9d29a6a8d39bf8be9adae74f5c41f6cc790e1ccd7",
+      "desktop": "30247624abe6246c68f1a91266a5fc81e8d884f81ff7c4babbeb8ef7e1dc64aa",
+      "mobile": "2fe3450a2028f291e216539fc7463fda6e87b6a4a646fd833724437584a8c71b",
+      "search": "d6b04d2f24d0f31a01419ae0d8dae5ee189159b27dae0b2e2708360f57ebf6a0",
+      "index": "369457c4b73bac831f624d404e17f9e8a1a8a927fc4e652d88b58a7625f09906",
+      "print": "dd30468f6bc3e8afb20683c347649626e8a674c344508a47a43c25fa06f508f2",
+      "permissions": "e3184cfdbed1838aeda748f02364076e1e075d1a3d56b0127db70d203d8debea"
+    }
+  },
+  "sector_review": {
+    "status": "PASS",
+    "sector": "390a8baac098914dcc527afb15d468a262a4efda919af7a944f479aa55a0e353",
+    "G02": "0f084d399f3e032547cf1f8d1e895fdad2f668fd41624486496cb5f3b3fb985b",
+    "G03": "860aa67ef8defe3c029fd84f6f62823bfceab0702750362c8bc26725f02454f3",
+    "G04": "2916ea0a55df36a987545154494a2bcd63e06335fab38f251cf280ae0e9758e3",
+    "G05": "6cb6ab8c407e0fa878bc55e7ffddd38df1fc59a013c05d95f5c96b940ba7b2ac",
+    "challenge": "Se probaron por separado la carga de los centros de datos, la tarifa, el margen de Electric, la recuperación regulada, la transmisión de Vantage y el coste de financiar la nueva inversión.",
+    "evidence": "La revisión cotejó los veinte presupuestos anuales, los títulos de cierre y los derechos de los accionistas. A diciembre de 2031 el PER arroja 158,97 USD frente a 161,42 por EV sobre EBIT y 16,37 por flujos.",
+    "limits": "La comparación histórica usa cuatro empresas reguladas. Sigue pendiente confirmar la financiación de las obras y el calendario efectivo. La previsión autónoma permanece suspendida y los dividendos dependen de su declaración.",
+    "continuity": {
+      "status": "PASS",
+      "decision": "16c2f2c62cf8d9de375cfcfd1eec0d10e13930005559db3d41ebc1569d51d8e8",
+      "G02": "0f084d399f3e032547cf1f8d1e895fdad2f668fd41624486496cb5f3b3fb985b",
+      "G03": "860aa67ef8defe3c029fd84f6f62823bfceab0702750362c8bc26725f02454f3",
+      "G04": "2916ea0a55df36a987545154494a2bcd63e06335fab38f251cf280ae0e9758e3",
+      "G05": "6cb6ab8c407e0fa878bc55e7ffddd38df1fc59a013c05d95f5c96b940ba7b2ac",
+      "version": "G02.02/2026-12-29.1",
+      "tests": "fa2d90bd9c9124efe8fb69358536bd171b1ae4895e3cf5902af79c9c525af986",
+      "counter": "A la salida de 2031 el flujo descontado implica 12,54 USD por acción con dos años de transición, 16,37 USD con cinco y 20,09 USD con ocho. Se mantienen los mismos derechos del accionista y el mismo coste de capital.",
+      "symmetry": "G04 comprobó variaciones favorables y desfavorables en el coste de la deuda y en la recuperación de costes. Se contrastaron la persistencia del incremento histórico de ventas por negocio y la de su tasa de crecimiento.",
+      "transmission": "La demanda y los ingresos que autorice el regulador afectan a la conversión del margen en caja. La inversión cambia el endeudamiento, los intereses y la dilución por nuevas acciones. Se concilian las tres vías al mismo horizonte.",
+      "sheet": "G04 y G05 cotejaron los veinte ejercicios y los cambios de sentido contrario en la hoja. Se verificaron la suspensión por falta de recursos y la restauración de la base con sus fórmulas.",
+      "limits": "El historial no resuelve la recuperación de costes futura. Las diferencias entre Michigan y las demás jurisdicciones, las emisiones necesarias y la venta de Vantage limitan la inferencia."
+    },
+    "maturity": {
+      "status": "PASS",
+      "decision": "16c2f2c62cf8d9de375cfcfd1eec0d10e13930005559db3d41ebc1569d51d8e8",
+      "G02": "0f084d399f3e032547cf1f8d1e895fdad2f668fd41624486496cb5f3b3fb985b",
+      "G03": "860aa67ef8defe3c029fd84f6f62823bfceab0702750362c8bc26725f02454f3",
+      "G04": "2916ea0a55df36a987545154494a2bcd63e06335fab38f251cf280ae0e9758e3",
+      "G05": "6cb6ab8c407e0fa878bc55e7ffddd38df1fc59a013c05d95f5c96b940ba7b2ac",
+      "version": "G02.02/2026-12-30.1",
+      "tests": "a31f412742d6231dd6aee2276ce60937af04b482d24b38dfc0383e76499e8c30",
+      "capital": "La inversión bruta suma 44.200 millones de USD en cinco años. La reposición se aproxima por la amortización. La expansión y el consumo de circulante se deducen del flujo disponible antes de financiar el negocio.",
+      "maturity": "A partir de 2032 se mantienen tres años las tasas finales por negocio y se reducen las diferencias durante cinco años. Se capitaliza el flujo de 2040 al 2 % con descuento del 7,344 %. El valor residual pesa el 73,51 % del valor de empresa.",
+      "external": "Las condiciones de los contratos de grandes consumidores aprobadas por Michigan se separan de los supuestos de utilización, conexiones y precios de la electricidad. El plan de la dirección se reconstruye como alternativa.",
+      "history": "Se cotejaron quince ventanas de doce meses desde marzo de 2023 hasta septiembre de 2026. La caja tras la inversión es negativa en las quince. Se mantiene la fecha propia de cada cotización y se muestra el cierre de diciembre por separado.",
+      "sheet": "G05 volvió a cotejar las catorce pestañas y las 1.651 fórmulas con la lectura nativa restaurada. El precio al cierre emplea el beneficio sobre títulos finales. El BPA anual emplea los títulos medios.",
+      "publication": "La ficha y la exportación distinguen el precio de entrada para exigir un 15 % anual de la valoración condicional por acción a diciembre de 2031. El informe compara hipótesis de inversión y duración.",
+      "limits": "El flujo empresarial es negativo en 2031 en las cuatro trayectorias. La disposición de crédito, la ejecución de las emisiones y la recuperación de costes son condiciones necesarias. El coeficiente de deuda es aproximado."
+    }
+  },
+  "growth_sha256": "6103676da722c16a7849ec65d77b48c03832d5f751c20e7c6227f6b7ffc45594",
+  "private_review": "002276aa5e700f02a3e7824e25e2aeb9ea9b4bafd4993140a9e89100cb566a0f",
+  "privacy_review": "e3184cfdbed1838aeda748f02364076e1e075d1a3d56b0127db70d203d8debea",
+  "method_review": {
+    "version": "G02.02/2026-12-30.2",
+    "status": "PASS",
+    "plan": "16c2f2c62cf8d9de375cfcfd1eec0d10e13930005559db3d41ebc1569d51d8e8",
+    "result": "40566be6a668aa813131c75651d4a987b9c0b8f48fdf489549cf281b163afb5c",
+    "G02": "0f084d399f3e032547cf1f8d1e895fdad2f668fd41624486496cb5f3b3fb985b",
+    "G03": "860aa67ef8defe3c029fd84f6f62823bfceab0702750362c8bc26725f02454f3",
+    "G04": "2916ea0a55df36a987545154494a2bcd63e06335fab38f251cf280ae0e9758e3",
+    "G05": "6cb6ab8c407e0fa878bc55e7ffddd38df1fc59a013c05d95f5c96b940ba7b2ac",
+    "sources": "Para 2027, Yahoo Finance reúne nueve estimaciones de ventas y once de beneficio por acción. Se contrastan con la guía de DTE. Las referencias de S&P Global y BMO a doce meses cubren un horizonte más corto.",
+    "economics": "El PER se seleccionó antes de calcular la salida por su relación con el resultado después de intereses y la dilución. El contraste EV sobre EBIT y el descuento de flujos muestran el riesgo de prolongar la inversión después de 2031.",
+    "challenge": "La sustitución de ventas y beneficio iniciales por las previsiones externas arroja 159,32 USD por PER y 16,72 USD por flujos. Se cotejaron seis presupuestos de contraste y los derechos del accionista a la misma fecha.",
+    "sheet": "La hoja recalcula el PER y los flujos. Mantiene fijo el múltiplo EV sobre EBIT auxiliar para aislar las variaciones de resultados. El motor lo recalcula. Se verificaron los cuatro casos y las suspensiones.",
+    "pdf": "Se conservan siete observaciones externas, las tres vías a diciembre de 2031 y el presupuesto externo. El accionista depende de márgenes, financiación y repartos sujetos a revisión.",
+    "delivery": "El registro, el informe y la exportación se concilian con el precio de salida por PER. El caso extraordinario permanece solo como prueba de estrés sin objetivo ni probabilidad asignada. La previsión sigue suspendida."
+  }
+}
