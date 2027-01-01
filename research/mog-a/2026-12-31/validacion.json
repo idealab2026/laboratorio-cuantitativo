@@ -1,0 +1,220 @@
+{
+  "version": "MOG.A · 2026-12-31 · 9.4.7",
+  "scope": "Difusión en MIDAS autorizada el 1 de enero de 2027 con reservas. Seguimiento condicionado. El PDF y la hoja permanecen privados. La decisión histórica de G02 se conserva tal como se registró antes de la autorización. Sus datos de plan y supuestos están en sector.plan e inputs.initial.",
+  "web": "767f905bb29f85765c5c1b52872ab05b812f8c52500814d9ed5b18d1df01484b",
+  "pdf": "b0c498b4d40917e25429ea26d53a1c991cac6a3a837c54da8a2f6be71bc25a3e",
+  "files": {
+    "index.html": "767f905bb29f85765c5c1b52872ab05b812f8c52500814d9ed5b18d1df01484b",
+    "entrega.json": "3e35f6b01b6ff7f6dbbe45104af48cdea67c61a87e1d8d5ebdbb1567023d82ea",
+    "calculos.json": "94ff24a4de823481906d294a8e91a3a132df5d4fc69ec621381f98d5ee97e1d2"
+  },
+  "previous_record": "7c01a8e3e78a9741be91f32b72f7b9ab576a23324d7230f62ea8dffed54d8d50",
+  "reviews": [
+    {
+      "gate": "G01",
+      "sha256": "ef882c68f2d3ba978c03d8b8bed18a83fed3f8ca018773537e2473faab917a53",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G02",
+      "sha256": "6b0e1dd58549f3098600ce666771b6f3ac3ae087d7b6319800efbcd3bbbaa423",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G03",
+      "sha256": "1a82dcd467e25264a2b1b6fe783a22c6b3af965b0c77100ada43d334bb262a1b",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G04",
+      "sha256": "2d6ecc654005b7f2b420c482e0fc06a052274555bde1d8d7500122b96dd73733",
+      "status": "PASS_WITH_RESERVATIONS"
+    },
+    {
+      "gate": "G05",
+      "sha256": "0bc272533696fc02597a607a4ffbf5ab2b627a035a4f3eb29efbc92dd82a6b4a",
+      "status": "PASS_WITH_RESERVATIONS"
+    }
+  ],
+  "editorial": {
+    "contract": "G05.04/2026-12-16.2",
+    "ticker": "MOG.A",
+    "sankey_template": "HIMS-SANKEY-2026-12-16.3",
+    "sankey_inputs": "848a6f1ca964250c382067ce60d469da342be78b16faa2d7b07b145519338a57",
+    "web": "767f905bb29f85765c5c1b52872ab05b812f8c52500814d9ed5b18d1df01484b",
+    "reader": {
+      "css": "4d9e816d9d3b7cf66b0576f6304f6c2362f6bb48a3b9c4b4b142a8a389797eba",
+      "mjs": "5acc306e6d914d63cb7e748ea2cfa1b2627f326be95a1c7c81c288add6b09191"
+    },
+    "positions": 389,
+    "chapters": 13,
+    "template": "bd606865115721e7e08f9dd7fe5ecaad85af427b836c31a94ab7588c8f1548e3",
+    "sector": "e63d21e0872467c87801d0f7fab4c78b0ae87e21dafe3bf55aff0ff3a44f1d8f",
+    "pdf": "b0c498b4d40917e25429ea26d53a1c991cac6a3a837c54da8a2f6be71bc25a3e",
+    "pages": 115,
+    "anchors": {
+      "6.6": 44,
+      "9.1": 56,
+      "9.5": 82,
+      "9.10.1": 91,
+      "11.4": 103
+    },
+    "two_column_chapters": 13,
+    "page_marks": 4,
+    "verified_folios": 115,
+    "archive": {
+      "index": {
+        "contract": "G05.04/documentos/2026-12-21.1",
+        "references": 105,
+        "supplement": 0,
+        "documents": 105,
+        "groups": 6,
+        "digest": "c040891df5473ac320ffe48264a10f8ff63de2e96cb7bbc4daa4e96ad80e4e23"
+      },
+      "print": {
+        "first_page": 113,
+        "last_page": 115,
+        "destinations": 105
+      }
+    },
+    "figure_pages": {
+      "chart:business_sankey": 5,
+      "chart:business_sankey_detail": 7,
+      "chart:revenue_mix": 9,
+      "chart:business_canvas": 10,
+      "chart:pestel": 13,
+      "chart:porter": 16,
+      "chart:competitive_position": 19,
+      "chart:moat_map": 22,
+      "chart:vrio": 23,
+      "chart:income_sankey": 25,
+      "chart:income_sankey_annual": 27,
+      "chart:income_sankey_nature": 28,
+      "chart:income_sankey_nonop": 29,
+      "chart:revenue_growth": 30,
+      "chart:margin_history": 31,
+      "chart:margin_bridge": 32,
+      "chart:profit_margins": 33,
+      "chart:cash_conversion": 34,
+      "chart:leverage": 36,
+      "chart:roic_reinvestment": 37,
+      "chart:dilution": 38,
+      "chart:per_share": 39,
+      "chart:guidance_actual": 46,
+      "chart:capital_allocation": 48,
+      "chart:swot": 50,
+      "chart:came": 50,
+      "chart:operating_kpis": 55,
+      "chart:direction_path": 59,
+      "chart:scenario_fundamentals": 64,
+      "chart:scenario_margin": 64,
+      "chart:scenario_fcff": 65,
+      "chart:sales_price_indexed": 68,
+      "chart:operating_scale": 68,
+      "chart:sales_multiple_overlay": 69,
+      "chart:operating_market": 69,
+      "chart:sales_cash_ltm": 70,
+      "chart:operating_conversion": 70,
+      "chart:cash_multiple_ltm": 71,
+      "chart:cash_price_divergence": 71,
+      "chart:historical_multiples": 74,
+      "chart:scenario_targets": 88,
+      "chart:scenario_total_return": 89,
+      "chart:scenario_paths": 89,
+      "chart:entry_price": 90,
+      "chart:reinvestment_sensitivity": 94,
+      "chart:valuation_sensitivity": 95,
+      "chart:relative_total_return": 96,
+      "chart:rolling_alpha_beta": 97
+    },
+    "pdf_inventory": "c5c5db1abec9b67cd04d450edbe5839a731e1b13fc983b87d0f79b3cebfcb509",
+    "independent_review": "0bc272533696fc02597a607a4ffbf5ab2b627a035a4f3eb29efbc92dd82a6b4a",
+    "receipt": "9e508c0d771725f55f407585823601f2673ef65a237743fe3072c6acbf35685b",
+    "record": "5bb8ae1eafbea04ecb2de6fa5c241b0133b669c5540e4815602c1bfca4a7482b"
+  },
+  "extraction": {
+    "web": "767f905bb29f85765c5c1b52872ab05b812f8c52500814d9ed5b18d1df01484b",
+    "pdf": "b0c498b4d40917e25429ea26d53a1c991cac6a3a837c54da8a2f6be71bc25a3e",
+    "pages": 115,
+    "pdf_inventory": "c5c5db1abec9b67cd04d450edbe5839a731e1b13fc983b87d0f79b3cebfcb509",
+    "sha256": "9e508c0d771725f55f407585823601f2673ef65a237743fe3072c6acbf35685b"
+  },
+  "archive_review": {
+    "status": "PASS",
+    "review": "0bc272533696fc02597a607a4ffbf5ab2b627a035a4f3eb29efbc92dd82a6b4a",
+    "index": "c040891df5473ac320ffe48264a10f8ff63de2e96cb7bbc4daa4e96ad80e4e23",
+    "web": "767f905bb29f85765c5c1b52872ab05b812f8c52500814d9ed5b18d1df01484b",
+    "pdf": "b0c498b4d40917e25429ea26d53a1c991cac6a3a837c54da8a2f6be71bc25a3e",
+    "evidence": {
+      "hims": "75b777a1bbfd7878b7417558a76a189bb0b18fffb0fb3107601d3ccbd7856ad9",
+      "desktop": "67672ac17e1d32bb786969fc38167de43670e4b4424d917604507cf9be5223be",
+      "mobile": "2d68c22eb7d8ab55d30c50c8244f4c79a47ccc7f5fc954078703837727a8833d",
+      "search": "0d1ff9f9d41e56b5c881d8ef4c8e1ff678827d256be26287b195b2191f5fe8d4",
+      "index": "ee517afa4c878bcce0870539756dcb6050902d5242c03b78ecde0553d68226a9",
+      "print": "d2f456c6e7d1f5108bdf2d75628a3db949e81b09a867ce8355836679d48ad606",
+      "permissions": "6ee772eace2459d3a457c0c4a38d1a2fb99fa1c593c0a120664260f21e8852bd"
+    }
+  },
+  "sector_review": {
+    "G02": "6b0e1dd58549f3098600ce666771b6f3ac3ae087d7b6319800efbcd3bbbaa423",
+    "G03": "1a82dcd467e25264a2b1b6fe783a22c6b3af965b0c77100ada43d334bb262a1b",
+    "G04": "2d6ecc654005b7f2b420c482e0fc06a052274555bde1d8d7500122b96dd73733",
+    "G05": "0bc272533696fc02597a607a4ffbf5ab2b627a035a4f3eb29efbc92dd82a6b4a",
+    "status": "PASS",
+    "sector": "e63d21e0872467c87801d0f7fab4c78b0ae87e21dafe3bf55aff0ff3a44f1d8f",
+    "continuity": {
+      "G02": "6b0e1dd58549f3098600ce666771b6f3ac3ae087d7b6319800efbcd3bbbaa423",
+      "G03": "1a82dcd467e25264a2b1b6fe783a22c6b3af965b0c77100ada43d334bb262a1b",
+      "G04": "2d6ecc654005b7f2b420c482e0fc06a052274555bde1d8d7500122b96dd73733",
+      "G05": "0bc272533696fc02597a607a4ffbf5ab2b627a035a4f3eb29efbc92dd82a6b4a",
+      "version": "G02.02/2026-12-29.1",
+      "status": "PASS",
+      "decision": "2022c105e3a6048d32c0d6ee1ef43cc9f6881d49e77318587152faf57e27d926",
+      "tests": "dd839ce498fb954ec11498f15fdb27af5b0490eb3920195c5b01c0d3c8e3f81d",
+      "counter": "El precio por flujos con una transición de dos, cinco u ocho años es 303,78, 312,32 y 320,22 USD por acción, respectivamente. Se conservan el puente de caja y los derechos.",
+      "symmetry": "Movimientos de ambos signos en demanda y coste. Escenario de presión crediticia separado.",
+      "transmission": "El capital y la demanda posterior a FY31 determinan la caja del comprador. Las pruebas de múltiplos conservan los derechos.",
+      "sheet": "Contrastes aislados y cierre nativo. La prima se recalcula en el motor.",
+      "limits": "La duración de la ventaja sobre el sector es condicional. La comparación de múltiplos requiere el mismo plazo en el denominador y en el numerador."
+    },
+    "maturity": {
+      "G02": "6b0e1dd58549f3098600ce666771b6f3ac3ae087d7b6319800efbcd3bbbaa423",
+      "G03": "1a82dcd467e25264a2b1b6fe783a22c6b3af965b0c77100ada43d334bb262a1b",
+      "G04": "2d6ecc654005b7f2b420c482e0fc06a052274555bde1d8d7500122b96dd73733",
+      "G05": "0bc272533696fc02597a607a4ffbf5ab2b627a035a4f3eb29efbc92dd82a6b4a",
+      "version": "G02.02/2026-12-30.1",
+      "status": "PASS",
+      "decision": "2022c105e3a6048d32c0d6ee1ef43cc9f6881d49e77318587152faf57e27d926",
+      "tests": "729f9d68f0dfa0757828808e2f6c91ef92526d9973cf5176a9c9dce799366119",
+      "capital": "Se deducen las inversiones netas y el capital circulante. Se separan las altas de arrendamientos financieros del gasto pagado y de los pagos de principal.",
+      "maturity": "Tres años de persistencia y cinco de convergencia antes del crecimiento nominal estable del 2,5 %. El valor residual representa el 62,98 % del valor de empresa descontado.",
+      "external": "Moog prevé 250 M USD de flujo libre en 2027. El cálculo central obtiene 203,84 M y somete la diferencia a prueba por separado. Se contrasta el presupuesto de los analistas.",
+      "history": "Se verifican 22 cortes de mercado y 16 observaciones de cuatro comparables, con criterios de exclusión y límites explícitos.",
+      "sheet": "Las cuatro salidas y la TIR bruta se concilian con las 14 pestañas y 2.242 fórmulas del libro nativo restaurado.",
+      "publication": "La salida a septiembre de 2031 y el precio de entrada para el 15 % se cotejan en el lector, la ficha y su exportación. La previsión autónoma sigue suspendida.",
+      "limits": "La estimación del retorno incremental y el coste de oportunidad son hipótesis, no hechos."
+    },
+    "challenge": "Se prueban la trayectoria sectorial sin mejora relativa y el contraste sin prima.",
+    "evidence": "Cuatro divisiones con hipótesis, límites y fuentes en sector.plan y el capítulo 3. El contraste sectorial se mantiene separado del descuento de flujos.",
+    "limits": "Falta denominador de gasto contratable y desglose de humanoides. Hipótesis condicionadas."
+  },
+  "method_review": {
+    "G02": "6b0e1dd58549f3098600ce666771b6f3ac3ae087d7b6319800efbcd3bbbaa423",
+    "G03": "1a82dcd467e25264a2b1b6fe783a22c6b3af965b0c77100ada43d334bb262a1b",
+    "G04": "2d6ecc654005b7f2b420c482e0fc06a052274555bde1d8d7500122b96dd73733",
+    "G05": "0bc272533696fc02597a607a4ffbf5ab2b627a035a4f3eb29efbc92dd82a6b4a",
+    "version": "G02.02/2026-12-30.2",
+    "status": "PASS",
+    "plan": "2022c105e3a6048d32c0d6ee1ef43cc9f6881d49e77318587152faf57e27d926",
+    "result": "2c40393096a3cc39ea69f47d9df344ae4a83afcb0e2891335c456eda729f9668",
+    "sources": "105 referencias. Las expectativas externas de 2027 sitúan las ventas en 4.960 M USD, el BPA en 13,33 y el flujo libre en 239,7 M. Se contrastan con las previsiones de Moog y sus cuentas anuales.",
+    "economics": "El descuento de flujos empresariales recoge el coste de ampliar la capacidad y el capital circulante. El cálculo relativo contrasta la valoración con la de otros proveedores de equipos. Se conservan las dos vías al cierre fiscal de 2031.",
+    "challenge": "Sustituir la previsión operativa por la externa da 313,74 USD frente a 312,32 USD por flujos. El contraste con comparables arroja 901,37 USD y el ajuste aditivo da 899,69 USD. La dispersión impide un pronóstico bursátil.",
+    "sheet": "La hoja enlaza la celda E67 con F39 y conserva las cuatro trayectorias tras 61 pruebas de cambios y restauraciones. Los factores de comparación se fijan en la fecha de corte. El motor local recalcula la prima.",
+    "pdf": "Se cotejaron 115 páginas, 389 posiciones, 105 destinos del archivo y las valoraciones de salida y de entrada, que conservan las fechas exactas.",
+    "delivery": "El informe y los cálculos son públicos. La ficha y el CSV distinguen los tres escenarios ordinarios de la prueba de estrés. El PDF y la hoja de cálculo pertenecen a IDEA LAB y exigen identificación."
+  },
+  "growth_sha256": "f8dcee4d908fa67800d832908a8b649363369db2f0b0586bdf3d28e1fe18df65",
+  "private_review": "3f0c9786ecf7e0dcf18f547385219a269903d2e929e16d1c927f6ef08c7f1f4a",
+  "privacy_review": "6ee772eace2459d3a457c0c4a38d1a2fb99fa1c593c0a120664260f21e8852bd"
+}

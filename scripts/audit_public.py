@@ -226,6 +226,10 @@ REPOSITORY.add("scripts/package_dte.py")
 REPOSITORY.update("research/dte/2026-12-31/" + name for name in (
     "index.html", "calculos.json", "entrega.json", "validacion.json"
 ))
+REPOSITORY.add("scripts/package_moog.py")
+REPOSITORY.update("research/mog-a/2026-12-31/" + name for name in (
+    "index.html", "calculos.json", "entrega.json", "validacion.json"
+))
 REPOSITORY.add("scripts/package_vst.py")
 REPOSITORY.update("research/vst/2026-12-29/" + name for name in (
     "index.html", "calculos.json", "entrega.json", "validacion.json"
