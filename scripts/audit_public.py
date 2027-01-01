@@ -222,6 +222,11 @@ REPOSITORY.add("scripts/package_cms.py")
 REPOSITORY.update("research/cms/2026-12-31/" + name for name in (
     "index.html", "calculos.json", "entrega.json", "validacion.json"
 ))
+REPOSITORY.update({"scripts/thesis_finite.py", "scripts/thesis_runoff.py", "scripts/test_thesis_finite.py"})
+REPOSITORY.add("scripts/package_xe.py")
+REPOSITORY.update("research/xe/2026-12-31/" + name for name in (
+    "index.html", "calculos.json", "entrega.json", "validacion.json"
+))
 REPOSITORY.add("scripts/package_dte.py")
 REPOSITORY.update("research/dte/2026-12-31/" + name for name in (
     "index.html", "calculos.json", "entrega.json", "validacion.json"

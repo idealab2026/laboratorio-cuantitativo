@@ -195,6 +195,15 @@ def income(spec):
     require(len(bridge)==5 and [r[2] for r in bridge]==['total','delta','total','delta','total']
             and close(bridge[0][1],ebit),'Conciliación EBIT a neto no válida')
     other,pretax,tax,net=(bridge[i][1] for i in range(1,5))
+    if gross < 0:
+        # A negative gross result cannot be represented by a positive ribbon.
+        # Keep the economic mix on its own scale and preserve every signed subtotal.
+        parts = [('Ingresos',total,'total'),('Directos',-cogs,'delta'),('Bruto',gross,'total')]
+        parts.extend((name,-amount,'delta') for name,amount in expenses)
+        parts.extend(bridge)
+        head,end=band(p['origins'],total,114,'INGRESOS Y AYUDAS',span=110,unit=currency(spec))
+        detail,end=waterfall(dict(p,bridge=parts),end,'COSTES Y RESULTADOS CON SIGNO')
+        return wrap(spec,head+detail,end+48)
     if min(gross,ebit,pretax,net,-tax)<0:
         return income_signed(spec)
     scale=270/total
