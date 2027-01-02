@@ -230,10 +230,32 @@
       "quotes": 6,
       "ranked": 0,
       "statements": 0
+    },
+    {
+      "at": "2027-01-02T02:03:48Z",
+      "blockers": [
+        "universe_coverage"
+      ],
+      "company_only": "abstain",
+      "evidence_digest": "7c8bbddd3ee4d89c724262ca052d76a50d1fd054f74a3d2f116ec1a4b46aaa7b",
+      "full": "abstain",
+      "issues": {
+        "XASX.ALD.AX": "ValueError",
+        "XASX.VEA.AX": "ValueError"
+      },
+      "market_digest": "512646a033ee470aa2af800864bef4a4f8e39633010363540f02ab22254b1366",
+      "phases": {
+        "PACIFIC_REFINING": "insufficient",
+        "US_REFINING": "insufficient"
+      },
+      "physical": "2026-11-30",
+      "quotes": 6,
+      "ranked": 0,
+      "statements": 0
     }
   ],
   "mode": "paper",
   "schema": "midas.il-r003.prospective.v1",
-  "sha256": "ca90ce28196636027da280f9f754b94422905aa7de723009cf51ca6e5fe674d3",
+  "sha256": "017e407999d896572ecb024de3a83f0b47717e5bb57ca8f72edaa179d441b0a9",
   "stage": null
 }
