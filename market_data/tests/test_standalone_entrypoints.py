@@ -20,10 +20,13 @@ class StandaloneSourceTest(unittest.TestCase):
 
     def test_timesfm_standalone_filters_suspended_symbols(self):
         code = ("import sys; sys.path.insert(0, " + repr(str(ROOT / "timesfm_strategy")) + "); "
-                "import run; run.load_universe=lambda path: ['AES','TECH','AAPL']; "
-                "run._download=lambda tickers,*a,**k: tickers; "
-                "assert run._market_frame({'universe_file':'x','benchmark':'SPY'}, "
-                "'2026-12-04',signal=True)==['AAPL','SPY']")
+                "import run; run.load_universe=lambda path: ['AES','TECH','AAPL','BK']; "
+                "from unittest.mock import Mock; "
+                "run._download=Mock(side_effect=lambda tickers,*a,**k: {t:t for t in tickers}); "
+                "panel=run._market_frame({'universe_file':'x','benchmark':'SPY'}, "
+                "'2026-12-04',signal=True); "
+                "assert run._download.call_args.args[0]==['AAPL','BNY','SPY']; "
+                "assert panel=={'AAPL':'AAPL','BK':'BNY','SPY':'SPY'}")
         result = subprocess.run([sys.executable, "-I", "-c", code],
                                 text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
