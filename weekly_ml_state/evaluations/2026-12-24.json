@@ -1,0 +1,44 @@
+{
+  "actual_tickers": 489,
+  "coverage_pct": 100.0,
+  "evaluated_at_session": "2026-12-31",
+  "expected_tickers": 489,
+  "forecast_asof": "2026-12-24",
+  "metrics": {
+    "arima_return": {
+      "direction_accuracy": 0.6053169734151329,
+      "mae": 0.020232826539856568,
+      "rank_ic": 0.2930218572393254
+    },
+    "ensemble_consensus": {
+      "direction_accuracy": 0.2310838445807771,
+      "mae": 0.024080064089610203,
+      "rank_ic": 0.25760165350845293
+    },
+    "lgbm_direction": {
+      "accuracy": 0.14314928425357873,
+      "brier": 0.3708986552029364,
+      "rank_ic": 0.09491121252022545
+    },
+    "lgbm_ranker": {
+      "rank_ic": 0.016284300148252658
+    },
+    "lgbm_return": {
+      "direction_accuracy": 0.14314928425357873,
+      "mae": 0.024837813291145736,
+      "rank_ic": 0.2170816994320094
+    },
+    "lstm_return": {
+      "direction_accuracy": 0.15132924335378323,
+      "mae": 0.02445055795591994,
+      "rank_ic": -0.04335467265453904
+    },
+    "mlp_return": {
+      "direction_accuracy": 0.3476482617586912,
+      "mae": 0.0347761496333767,
+      "rank_ic": 0.04602602179361134
+    }
+  },
+  "missing_tickers": {},
+  "schema_version": 1
+}
