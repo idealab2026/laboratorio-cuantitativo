@@ -371,11 +371,18 @@ def _market_frame(config, date, *, signal):
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
     from market_data.revisions import unavailable_symbols
+    from market_data.snapshot import provider_symbol
     start = (datetime.fromisoformat(date) - timedelta(days=1200 if signal else 8)).date().isoformat()
     end = (datetime.fromisoformat(date) + timedelta(days=1)).date().isoformat()
     tickers = (load_universe(config["universe_file"]) + [config["benchmark"]]) if signal else []
-    return _download([ticker for ticker in tickers if ticker not in unavailable_symbols(date)],
-                     start, end, allow_missing=True)
+    suspended = unavailable_symbols(date)
+    # Match the dated same-security aliases used by the shared OHLC and live clock.
+    # Only the vendor request changes. Signals and books keep the frozen symbols.
+    sources = {ticker: provider_symbol(ticker, date) for ticker in tickers if ticker not in suspended}
+    if len(set(sources.values())) != len(sources):
+        raise ValueError("Duplicate provider symbol in TimesFM universe")
+    frames = _download(list(sources.values()), start, end, allow_missing=True)
+    return {ticker: frames[vendor] for ticker, vendor in sources.items() if vendor in frames}
 
 
 def get_forecasts(config, day):

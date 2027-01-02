@@ -10,6 +10,43 @@ import run
 
 
 class SharedYahooBatchTests(unittest.TestCase):
+    def test_forecast_download_uses_dated_aliases_but_returns_frozen_keys(self):
+        aliases = {"BK": "BNY", "FI": "FISV", "MMC": "MRSH", "PSKY": "SKYD"}
+        for filename in ("config.json", "config-daily.json"):
+            config = run.read(run.ROOT / "timesfm_strategy" / filename)
+            universe = run.load_universe(config["universe_file"])
+            frames = {vendor: object() for vendor in [*aliases.values(), "SPY"]}
+            with self.subTest(filename=filename), patch.object(
+                    run, "_download", return_value=frames) as download:
+                panel = run._market_frame(config, "2026-12-31", signal=True)
+                requested, _, end = download.call_args.args
+                self.assertEqual(end, "2027-01-01")
+                self.assertEqual(len(universe), 503)
+                self.assertNotIn("MKTX", requested)
+                self.assertEqual(set(panel), {*aliases, "SPY"})
+                self.assertIs(panel["SPY"], frames["SPY"])
+                for symbol, vendor in aliases.items():
+                    self.assertNotIn(symbol, requested)
+                    self.assertEqual(requested.count(vendor), 1)
+                    self.assertIs(panel[symbol], frames[vendor])
+
+    def test_no_early_rename_or_fallback_to_stale_symbol(self):
+        config = {"universe_file": "unused", "benchmark": "SPY"}
+        with patch.object(run, "load_universe", return_value=["BK"]), patch.object(
+                run, "_download", return_value={"BK": object()}) as download:
+            self.assertIn("BK", run._market_frame(config, "2026-12-01", signal=True))
+            self.assertIn("BK", download.call_args.args[0])
+            self.assertNotIn("BK", run._market_frame(config, "2026-12-02", signal=True))
+            self.assertIn("BNY", download.call_args.args[0])
+
+    def test_alias_collision_fails_before_download(self):
+        config = {"universe_file": "unused", "benchmark": "SPY"}
+        with patch.object(run, "load_universe", return_value=["BK", "BNY"]), patch.object(
+                run, "_download") as download:
+            with self.assertRaisesRegex(ValueError, "Duplicate provider symbol"):
+                run._market_frame(config, "2026-12-31", signal=True)
+            download.assert_not_called()
+
     def test_one_bad_symbol_does_not_drop_rest_of_forty(self):
         symbols = ["BAD"] + [f"S{i:03}" for i in range(39)]
         calls = []
