@@ -1,6 +1,6 @@
 # MIDAS: todas las ideas en paralelo
 
-Actualizado: 2027-01-02T03:43:27.665483+00:00. El tablero distingue resultados observados de ideas aún no ejecutadas.
+Actualizado: 2027-01-02T03:45:40.357235+00:00. El tablero distingue resultados observados de ideas aún no ejecutadas.
 
 La comparación principal sigue **rentabilidad acumulada + riesgo realizado**. Las campañas diarias, TFM, Weekly ML, TFG corregido, Capital Cycle, Buy The Dip y el diario genético antiguo **no forman una clasificación común** si sus fechas, divisas o reglas difieren.
 
@@ -44,7 +44,7 @@ La comparación principal sigue **rentabilidad acumulada + riesgo realizado**. L
 | ML semanal · ARIMA · liquidación diferida | TFM/ML · ARIMA adaptado al horizonte semanal · libro semanal independiente | weekly_settled_demo | Archivo · liquidación diferida retirada | 2026-10-02 | 2026-12-04 | — | -11.63 % | — | -16.75 % | — |
 | ML semanal · ensemble consenso | MIDAS nuevo 2026 · consenso de expertos semanales | demo_con_diario | 10 señales para próxima apertura paper · Inactividad sin operaciones: 2026-11-03, 2026-11-04, 2026-12-07 · Reanudación desde apertura: 2026-11-05 | 2026-10-09 | 2026-12-31 | -0.68 % | -16.45 % | 31.05 % | -19.24 % | -2.40 |
 | ML semanal · ensemble consenso · liquidación diferida | MIDAS nuevo 2026 · consenso de expertos semanales · libro semanal independiente | weekly_settled_demo | Archivo · liquidación diferida retirada | 2026-10-02 | 2026-12-04 | — | -20.91 % | — | -22.04 % | — |
-| TFG corregido 2026 · técnico + AHP + MAD | TFG 2021 · arquitectura portada y corregida para paper 2026 | demo_con_diario | Sin compras · esperando señal | 2026-10-02 | 2026-12-24 | 0.00 % | -4.41 % | 8.23 % | -4.74 % | -2.55 |
+| TFG corregido 2026 · técnico + AHP + MAD | TFG 2021 · arquitectura portada y corregida para paper 2026 | demo_con_diario | 15 compras para próxima apertura | 2026-10-02 | 2026-12-31 | 0.00 % | -4.41 % | 7.89 % | -4.74 % | -2.44 |
 | Capital Cycle Inflection · underinvestment + calidad + giro | MIDAS 2026 · estrategia cíclica derivada del marco Capital Cycle | demo_con_diario | 12 posiciones · 4 órdenes pendientes | 2026-09-30 | 2026-12-31 | -0.51 % | -2.81 % | 21.08 % | -13.07 % | -0.43 |
 | Buy The Dip corpus v0 · deep value + special situations | MIDAS 2026 · Buy The Dip corpus v0 · deep value + special situations | demo_con_diario | 10 posiciones · 4 órdenes pendientes | 2026-10-01 | 2026-12-31 | -0.53 % | -3.11 % | 23.44 % | -15.12 % | -0.42 |
 | TimesFM 2.5 · zero-shot semanal · EUR | MIDAS 2026 · TimesFM 2.5 5 sesiones · S&P 500 503 símbolos · EUR | demo_con_diario | Sin compras · en efectivo | 2026-10-16 | 2026-12-31 | -0.03 % | 0.20 % | 14.73 % | -5.53 % | 0.14 |
